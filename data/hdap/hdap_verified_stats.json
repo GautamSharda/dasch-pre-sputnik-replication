@@ -1,0 +1,74 @@
+{
+  "hdap_shadow_tierA_unexplained": {
+    "n_pairs": 50,
+    "sum_A": 4,
+    "sum_B": 8,
+    "rr": 0.5,
+    "z": -0.85,
+    "p_def": 0.3289,
+    "p_exc": 0.8254
+  },
+  "hdap_shadow_tierB_unexplained": {
+    "n_pairs": 50,
+    "sum_A": 10,
+    "sum_B": 13,
+    "rr": 0.769,
+    "z": -0.34,
+    "p_def": 0.4738,
+    "p_exc": 0.5748
+  },
+  "hdap_shadow_tierB_asteroids": {
+    "n_pairs": 50,
+    "sum_A": 0,
+    "sum_B": 0,
+    "rr": null,
+    "z": 0.0,
+    "p_def": 1.0,
+    "p_exc": 1.0
+  },
+  "hdap_shadow_tierB_persistent": {
+    "n_pairs": 50,
+    "sum_A": 14,
+    "sum_B": 18,
+    "rr": 0.778,
+    "z": -0.63,
+    "p_def": 0.3336,
+    "p_exc": 0.7698
+  },
+  "hdap_nuke_tierA_unexplained": {
+    "n_pairs": 7,
+    "sum_A": 0,
+    "sum_B": 1,
+    "rr": 0.0,
+    "z": -1.0,
+    "p_def": 0.5026,
+    "p_exc": 1.0
+  },
+  "hdap_nuke_tierB_unexplained": {
+    "n_pairs": 7,
+    "sum_A": 0,
+    "sum_B": 1,
+    "rr": 0.0,
+    "z": -1.0,
+    "p_def": 0.5026,
+    "p_exc": 1.0
+  },
+  "hdap_nuke_tierB_asteroids": {
+    "n_pairs": 7,
+    "sum_A": 0,
+    "sum_B": 0,
+    "rr": null,
+    "z": 0.0,
+    "p_def": 1.0,
+    "p_exc": 1.0
+  },
+  "hdap_nuke_tierB_persistent": {
+    "n_pairs": 7,
+    "sum_A": 4,
+    "sum_B": 6,
+    "rr": 0.667,
+    "z": -1.41,
+    "p_def": 0.2515,
+    "p_exc": 1.0
+  }
+}

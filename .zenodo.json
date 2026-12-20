@@ -1,0 +1,28 @@
+{
+  "title": "A Three-Archive Pre-Sputnik Audit of the Earth's-Shadow Transient Deficit and Nuclear-Test Correlation Across Palomar (POSS-I), Harvard (DASCH DR7), and Heidelberg Simultaneous Twin-Tube (HDAP) Glass Plates",
+  "upload_type": "publication",
+  "publication_type": "preprint",
+  "description": "Independent three-archive forensic audit and pre-registered replication of claimed pre-Sputnik Earth's-shadow optical transient deficits and atmospheric nuclear-test correlations across Palomar POSS-I (official STScI plate schedule + VASCO vetted Set R, N = 5,399), Harvard College Observatory DASCH DR7 (858 clean matched exposures across 54 Ecliptic patches and 14 telescopes, 1935-1989), and Landessternwarte Heidelberg-Konigstuhl's 16-inch Bruce Double Astrograph (228 clean simultaneous twin-tube plates, 1920-1957). Includes complete zero-dependency Python + C reproduction code, verified catalogs, raw FITS/DSS scan cutouts, simultaneous twin-plate pixel stamps, five publication figures, and full manuscript.",
+  "creators": [
+    {
+      "name": "Sharda, Gautam",
+      "affiliation": "Independent Researcher"
+    }
+  ],
+  "keywords": [
+    "astronomy",
+    "photographic plates",
+    "POSS-I",
+    "DASCH",
+    "HDAP",
+    "Heidelberg",
+    "optical transients",
+    "Earth's shadow",
+    "VASCO",
+    "pre-Sputnik",
+    "replication"
+  ],
+  "license": "MIT",
+  "access_right": "open",
+  "language": "eng"
+}

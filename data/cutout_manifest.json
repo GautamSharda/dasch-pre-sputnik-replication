@@ -1,0 +1,181 @@
+[
+  {
+    "tag": "ast1_Danmark",
+    "plate_id": "mf38327",
+    "ra": 237.722657,
+    "dec": -20.236661,
+    "path": "data/cutouts_fits/ast1_Danmark_mf38327.fits.gz",
+    "meta": {
+      "plate_id": "mf38327",
+      "expdate": "1949-05-25",
+      "mag": 16.83,
+      "vmag": 15.6,
+      "sep": 4.2,
+      "label": "(2117) Danmark (1949)",
+      "note": "IN_SHADOW real asteroid, sep=4.2\""
+    }
+  },
+  {
+    "tag": "ast2_Menzel",
+    "plate_id": "mf32488",
+    "ra": 237.6644,
+    "dec": -20.1887,
+    "path": "data/cutouts_fits/ast2_Menzel_mf32488.fits.gz",
+    "meta": {
+      "plate_id": "mf32488",
+      "expdate": "1944-05-17",
+      "mag": 16.31,
+      "vmag": 15.5,
+      "sep": 11.4,
+      "label": "(1967) Menzel (1944)",
+      "note": "Real asteroid precovery, sep=11.4\""
+    }
+  },
+  {
+    "tag": "ast3_1998KX48",
+    "plate_id": "mf22033",
+    "ra": 302.159,
+    "dec": -20.2712,
+    "path": "data/cutouts_fits/ast3_1998KX48_mf22033.fits.gz",
+    "meta": {
+      "plate_id": "mf22033",
+      "expdate": "1936-07-15",
+      "mag": 16.56,
+      "vmag": 16.6,
+      "sep": 4.4,
+      "label": "(11732) 1998 KX48 (1936)",
+      "note": "62-yr precovery, sep=4.4\""
+    }
+  },
+  {
+    "tag": "t2_shadow",
+    "plate_id": "b69963",
+    "ra": 47.460262,
+    "dec": 17.578992,
+    "path": "data/cutouts_fits/t2_shadow_b69963.fits.gz",
+    "meta": {
+      "pair_id": "SH_ECL_050_b_b69963",
+      "era": "pre_sputnik",
+      "status": "IN_SHADOW",
+      "plate_id": "b69963",
+      "patch_id": "ECL_050",
+      "series": "b",
+      "center_ra": 47.555,
+      "center_dec": 17.741,
+      "expdate": "1944-11-10T21:09:48.3Z",
+      "exptime": 20.0,
+      "jd": 2431405.38752,
+      "ra": 47.460262,
+      "dec": 17.578992,
+      "x_image": 11578.052,
+      "y_image": 15627.197,
+      "mag": 12.871,
+      "lim": 16.18,
+      "ell": 0.06,
+      "fwhm": 11.5,
+      "med_fwhm": 10.07,
+      "bit25": false,
+      "asteroid_match": "2000 SC274",
+      "asteroid_match_strict": null,
+      "asteroid_num": "105991",
+      "asteroid_sep_arcsec": 13.7,
+      "asteroid_vmag": 18.9
+    }
+  },
+  {
+    "tag": "t2_shadow2",
+    "plate_id": "mf40372",
+    "ra": 42.365589,
+    "dec": 16.163757,
+    "path": "data/cutouts_fits/t2_shadow2_mf40372.fits.gz",
+    "meta": {
+      "pair_id": "SH_ECL_045_mf_mf40372",
+      "era": "pre_sputnik",
+      "status": "IN_SHADOW",
+      "plate_id": "mf40372",
+      "patch_id": "ECL_045",
+      "series": "mf",
+      "center_ra": 42.5358,
+      "center_dec": 16.3361,
+      "expdate": "1952-11-09T21:07:58.7Z",
+      "exptime": 5.0,
+      "jd": 2434326.386244,
+      "ra": 42.365589,
+      "dec": 16.163757,
+      "x_image": 16046.314,
+      "y_image": 12543.065,
+      "mag": 13.529,
+      "lim": 15.739,
+      "ell": 0.2,
+      "fwhm": 10.38,
+      "med_fwhm": 8.73,
+      "bit25": false,
+      "asteroid_match": null,
+      "asteroid_match_strict": null,
+      "asteroid_num": null,
+      "asteroid_sep_arcsec": null,
+      "asteroid_vmag": null
+    }
+  },
+  {
+    "tag": "t2_sunlit",
+    "plate_id": "rb11796",
+    "ra": 296.941481,
+    "dec": -21.263501,
+    "path": "data/cutouts_fits/t2_sunlit_rb11796.fits.gz",
+    "meta": {
+      "pair_id": "SH_ECL_295_rb_rb11762",
+      "era": "pre_sputnik",
+      "status": "SUNLIT",
+      "plate_id": "rb11796",
+      "patch_id": "ECL_295",
+      "series": "rb",
+      "center_ra": 296.9418,
+      "center_dec": -21.1314,
+      "expdate": "1942-08-13T23:44:17.6Z",
+      "exptime": 120.0,
+      "jd": 2430585.494328,
+      "ra": 296.941481,
+      "dec": -21.263501,
+      "x_image": 11962.841,
+      "y_image": 17909.627,
+      "mag": 12.845,
+      "lim": 15.205,
+      "ell": 0.273,
+      "fwhm": 9.62,
+      "med_fwhm": 10.04,
+      "bit25": false,
+      "asteroid_match": null,
+      "asteroid_match_strict": null,
+      "asteroid_num": null,
+      "asteroid_sep_arcsec": null,
+      "asteroid_vmag": null
+    }
+  },
+  {
+    "tag": "art_double_exp",
+    "plate_id": "mf22035",
+    "ra": 302.1813,
+    "dec": -20.1504,
+    "path": "data/cutouts_fits/art_double_exp_mf22035.fits.gz",
+    "meta": {
+      "plate_id": "mf22035",
+      "expdate": "1936-07-16",
+      "label": "Double-Exp Artifact (mf22035)",
+      "note": "Unlogged double-exposure (+10.9,-1.9 px shift)"
+    }
+  },
+  {
+    "tag": "art_emulsion_1945",
+    "plate_id": "mf33844",
+    "ra": 237.669336,
+    "dec": -20.268648,
+    "path": "data/cutouts_fits/art_emulsion_1945_mf33844.fits.gz",
+    "meta": {
+      "plate_id": "mf33844",
+      "expdate": "1945-04-12",
+      "label": "1945 Emulsion Speck (mf33844)",
+      "note": "1945 emulsion batch faint bit-25 speck (mag 16.60)"
+    }
+  }
+]

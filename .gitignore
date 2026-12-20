@@ -1,0 +1,6 @@
+# Local raw API caches (reproducible via scripts/01-04)
+cache/
+__pycache__/
+*.pyc
+.DS_Store
+*.tmp

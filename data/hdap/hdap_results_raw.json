@@ -1,0 +1,294 @@
+{
+  "hdap_shadow": {
+    "Control: Twin Gaia DR3 Stars": {
+      "n_pairs": 50,
+      "sum_A": 2787,
+      "sum_B": 3153,
+      "rr": 0.884,
+      "ci95": [
+        0.78,
+        1.0
+      ],
+      "a_lt_b": 28,
+      "a_gt_b": 21,
+      "z": -1.85,
+      "p_def": 0.0297,
+      "p_exc": 0.971,
+      "p_2s": 0.062
+    },
+    "Control: Faint Twin Gaia (BP>=15)": {
+      "n_pairs": 50,
+      "sum_A": 1472,
+      "sum_B": 1699,
+      "rr": 0.866,
+      "ci95": [
+        0.735,
+        1.026
+      ],
+      "a_lt_b": 26,
+      "a_gt_b": 22,
+      "z": -1.6,
+      "p_def": 0.055,
+      "p_exc": 0.9468,
+      "p_2s": 0.1129
+    },
+    "Single-Plate Flaws Only (SNR>=4.5)": {
+      "n_pairs": 50,
+      "sum_A": 5691,
+      "sum_B": 6226,
+      "rr": 0.914,
+      "ci95": [
+        0.628,
+        1.318
+      ],
+      "a_lt_b": 24,
+      "a_gt_b": 26,
+      "z": -0.46,
+      "p_def": 0.3458,
+      "p_exc": 0.6549,
+      "p_2s": 0.6832
+    },
+    "Tier A [STRICT] Twin Coincidences": {
+      "n_pairs": 50,
+      "sum_A": 12,
+      "sum_B": 15,
+      "rr": 0.8,
+      "ci95": [
+        0.273,
+        2.5
+      ],
+      "a_lt_b": 7,
+      "a_gt_b": 8,
+      "z": -0.41,
+      "p_def": 0.431,
+      "p_exc": 0.651,
+      "p_2s": 0.8614
+    },
+    "Tier A: Shifted Random Background": {
+      "n_pairs": 50,
+      "sum_A": 8.25,
+      "sum_B": 12.25,
+      "rr": 0.673,
+      "ci95": [
+        0.266,
+        2.25
+      ],
+      "a_lt_b": 9,
+      "a_gt_b": 9,
+      "z": -0.66,
+      "p_def": 0.3469,
+      "p_exc": 0.6837,
+      "p_2s": 0.6876
+    },
+    "Tier A: Binary Presence (>=1)": {
+      "n_pairs": 50,
+      "sum_A": 9,
+      "sum_B": 9,
+      "rr": 1.0,
+      "ci95": [
+        0.4,
+        2.4
+      ],
+      "a_lt_b": 7,
+      "a_gt_b": 7,
+      "z": 0.0,
+      "p_def": 0.6065,
+      "p_exc": 0.6029,
+      "p_2s": 1.0
+    },
+    "Tier B [DEEP] Twin Coincidences": {
+      "n_pairs": 50,
+      "sum_A": 24,
+      "sum_B": 31,
+      "rr": 0.774,
+      "ci95": [
+        0.316,
+        2.0
+      ],
+      "a_lt_b": 11,
+      "a_gt_b": 10,
+      "z": -0.51,
+      "p_def": 0.4094,
+      "p_exc": 0.6369,
+      "p_2s": 0.8197
+    },
+    "Tier B: Shifted Random Background": {
+      "n_pairs": 50,
+      "sum_A": 14.75,
+      "sum_B": 19.75,
+      "rr": 0.747,
+      "ci95": [
+        0.333,
+        1.903
+      ],
+      "a_lt_b": 14,
+      "a_gt_b": 13,
+      "z": -0.58,
+      "p_def": 0.3969,
+      "p_exc": 0.6229,
+      "p_2s": 0.789
+    },
+    "Tier B: Binary Presence (>=1)": {
+      "n_pairs": 50,
+      "sum_A": 15,
+      "sum_B": 17,
+      "rr": 0.882,
+      "ci95": [
+        0.5,
+        1.545
+      ],
+      "a_lt_b": 11,
+      "a_gt_b": 9,
+      "z": -0.45,
+      "p_def": 0.411,
+      "p_exc": 0.7509,
+      "p_2s": 0.8206
+    }
+  },
+  "hdap_nuke": {
+    "Control: Twin Gaia DR3 Stars": {
+      "n_pairs": 7,
+      "sum_A": 1707,
+      "sum_B": 1609,
+      "rr": 1.061,
+      "ci95": [
+        0.849,
+        1.369
+      ],
+      "a_lt_b": 2,
+      "a_gt_b": 4,
+      "z": 0.49,
+      "p_def": 0.7013,
+      "p_exc": 0.3142,
+      "p_2s": 0.6228
+    },
+    "Control: Faint Twin Gaia (BP>=15)": {
+      "n_pairs": 7,
+      "sum_A": 1175,
+      "sum_B": 1113,
+      "rr": 1.056,
+      "ci95": [
+        0.757,
+        1.574
+      ],
+      "a_lt_b": 3,
+      "a_gt_b": 4,
+      "z": 0.3,
+      "p_def": 0.6527,
+      "p_exc": 0.3563,
+      "p_2s": 0.703
+    },
+    "Single-Plate Flaws Only (SNR>=4.5)": {
+      "n_pairs": 7,
+      "sum_A": 191,
+      "sum_B": 1024,
+      "rr": 0.187,
+      "ci95": [
+        0.126,
+        0.286
+      ],
+      "a_lt_b": 7,
+      "a_gt_b": 0,
+      "z": -2.11,
+      "p_def": 0.0089,
+      "p_exc": 1.0,
+      "p_2s": 0.0178
+    },
+    "Tier A [STRICT] Twin Coincidences": {
+      "n_pairs": 7,
+      "sum_A": 2,
+      "sum_B": 6,
+      "rr": 0.333,
+      "ci95": [
+        0.0,
+        0.5
+      ],
+      "a_lt_b": 4,
+      "a_gt_b": 0,
+      "z": -1.99,
+      "p_def": 0.0659,
+      "p_exc": 1.0,
+      "p_2s": 0.1294
+    },
+    "Tier A: Shifted Random Background": {
+      "n_pairs": 7,
+      "sum_A": 0.0,
+      "sum_B": 1.75,
+      "rr": 0.0,
+      "ci95": [
+        0.0,
+        0.0
+      ],
+      "a_lt_b": 3,
+      "a_gt_b": 0,
+      "z": -1.61,
+      "p_def": 0.1223,
+      "p_exc": 1.0,
+      "p_2s": 0.246
+    },
+    "Tier A: Binary Presence (>=1)": {
+      "n_pairs": 7,
+      "sum_A": 2,
+      "sum_B": 4,
+      "rr": 0.5,
+      "ci95": [
+        0.0,
+        1.0
+      ],
+      "a_lt_b": 2,
+      "a_gt_b": 0,
+      "z": -1.41,
+      "p_def": 0.2516,
+      "p_exc": 1.0,
+      "p_2s": 0.5057
+    },
+    "Tier B [DEEP] Twin Coincidences": {
+      "n_pairs": 7,
+      "sum_A": 4,
+      "sum_B": 7,
+      "rr": 0.571,
+      "ci95": [
+        0.333,
+        0.857
+      ],
+      "a_lt_b": 3,
+      "a_gt_b": 0,
+      "z": -1.72,
+      "p_def": 0.1276,
+      "p_exc": 1.0,
+      "p_2s": 0.2545
+    },
+    "Tier B: Shifted Random Background": {
+      "n_pairs": 7,
+      "sum_A": 0.0,
+      "sum_B": 2.25,
+      "rr": 0.0,
+      "ci95": [
+        0.0,
+        0.0
+      ],
+      "a_lt_b": 4,
+      "a_gt_b": 0,
+      "z": -1.74,
+      "p_def": 0.0605,
+      "p_exc": 1.0,
+      "p_2s": 0.1204
+    },
+    "Tier B: Binary Presence (>=1)": {
+      "n_pairs": 7,
+      "sum_A": 4,
+      "sum_B": 5,
+      "rr": 0.8,
+      "ci95": [
+        0.4,
+        1.0
+      ],
+      "a_lt_b": 1,
+      "a_gt_b": 0,
+      "z": -1.0,
+      "p_def": 0.4986,
+      "p_exc": 1.0,
+      "p_2s": 1.0
+    }
+  }
+}
