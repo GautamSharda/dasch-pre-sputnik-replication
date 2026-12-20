@@ -12,7 +12,7 @@ An independent, three-archive investigation of the 2025 papers claiming that mys
 
 ---
 
-## Plain-English Summary
+## Summary
 
 **The claim:** In 2025, researchers studying 1950s Palomar Observatory sky photos (taken before Sputnik, when nothing man-made was in orbit) reported thousands of one-off star-like flashes. They pointed to two patterns as evidence for reflective objects orbiting Earth: fewer flashes inside **Earth's shadow** (~65% drop), and more flashes within **±1 day of atmospheric nuclear tests** (~1.45×–3.98× spike).
 
