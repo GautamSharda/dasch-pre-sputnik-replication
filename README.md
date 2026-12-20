@@ -45,7 +45,7 @@ An independent, three-archive investigation of the 2025 papers claiming that mys
 4. **We reproduced the emulsion-batch false-positive trap.** On our first Harvard pass—before matching plates from the same years—tiny film defects produced a fake **−41% shadow drop (`p = 0.0045`)**, driven by flawed 1937/1945 glass batches compared against cleaner 1952 plates. Matching within ±3 years killed the mirage immediately (`70` vs. `70` pairs).
 5. **Twin telescopes wipe out film flaws completely.** Requiring a dot to appear on *both* simultaneous Heidelberg plates eliminated **13,132 single-plate flaws** down to **0 genuine unexplained star-like flashes**, tightening our 95% upper bound on bright pre-Sputnik sunlit flashes by **8×** (`≤ 0.15` flashes deg⁻² hr⁻¹).
 
-### One Honest Caveat
+### Limitations
 Palomar's 48-inch red plates saw fainter dots (`mag ~20`) than Harvard's (`mag 15–18.2`) and Heidelberg's (`mag 15.8–17.5`) blue plates. Our independent archives decisively rule out bright (`mag ≤ 16–17.7`) pre-Sputnik glints and nuclear spikes; testing strictly faint (`mag 18–20`) red-only candidates requires microscopic inspection of Caltech's **original** Palomar negatives (not 2nd/3rd-generation glass copies) or deeper pre-1957 archives once digitized.
 
 ---
