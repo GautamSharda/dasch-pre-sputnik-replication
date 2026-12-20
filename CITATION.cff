@@ -2,14 +2,15 @@ cff-version: 1.2.0
 message: "If you use this three-archive audit, dataset, code, or manuscript, please cite it as below."
 type: software
 title: "A Three-Archive Pre-Sputnik Audit of the Earth's-Shadow Transient Deficit and Nuclear-Test Correlation Across Palomar (POSS-I), Harvard (DASCH DR7), and Heidelberg Simultaneous Twin-Tube (HDAP) Glass Plates"
-version: 1.0.0
-doi: 10.5281/zenodo.25451745
+version: 1.0.1
+doi: 10.5281/zenodo.25451744
 date-released: 2026-12-20
 license: MIT
 authors:
   - family-names: "Sharda"
     given-names: "Gautam"
     affiliation: "Independent Researcher"
+  - name: "Neon (Antigravity, Google DeepMind)"
 repository-code: "https://github.com/GautamSharda/dasch-pre-sputnik-replication"
 keywords:
   - astronomy

@@ -1,7 +1,7 @@
 # A Three-Archive Pre-Sputnik Audit of the Earth's-Shadow Transient Deficit and Nuclear-Test Correlation Across Palomar (POSS-I), Harvard (DASCH DR7), and Heidelberg Simultaneous Twin-Tube (HDAP) Glass Plates
 
-**Author:** Gautam Sharda  
-**Zenodo Preprint DOI:** `10.5281/zenodo.25451745` (`https://doi.org/10.5281/zenodo.25451745`)  
+**Authors:** Gautam Sharda & Neon (Antigravity)  
+**Zenodo Preprint DOI:** `10.5281/zenodo.25451744` (`https://doi.org/10.5281/zenodo.25451744`)  
 **Short Title:** Three-Archive Pre-Sputnik Shadow & Nuclear Audit (Palomar + Harvard + Heidelberg)  
 **Repository & Data:** `https://github.com/GautamSharda/dasch-pre-sputnik-replication` — Complete zero-dependency reproduction pipeline (Python 3 stdlib + single-file C extractor), verified catalogs, FITS scan cutouts, DSS scans, and simultaneous twin-plate pixel stamps.  
 **Pre-Registration:** Core 3D topocentric shadow geometry, matching rules, and tier definitions frozen in [`docs/PROTOCOL.md`](../docs/PROTOCOL.md) prior to photometry retrieval.
@@ -213,10 +213,10 @@ Evaluating why POSS-I produced apparent signals that fail to appear across 1,086
 
 ## 5. Reproducibility
 
-Every number, table entry, and figure (Figures 1–4) can be reproduced using only **Python 3.9+ standard library** plus a standard C compiler (`clang`/`gcc`) for Heidelberg's `extract_fits.c` (`0` pip packages required):
+Every number, table entry, and figure (Figures 1–5) can be reproduced using only **Python 3.9+ standard library** plus a standard C compiler (`clang`/`gcc`) for Heidelberg's `extract_fits.c` (`0` pip packages required):
 
 ```bash
-# Re-generate all 4 publication figures immediately from archived data & FITS/twin stamps (no network):
+# Re-generate all 5 publication figures immediately from archived data & FITS/twin stamps (no network):
 python3 scripts/05_generate_figures.py
 
 # Archive 1: Full end-to-end Harvard DASCH DR7 replication

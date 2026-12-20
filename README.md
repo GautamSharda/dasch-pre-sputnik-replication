@@ -1,7 +1,7 @@
 # Testing the "Pre-Sputnik UFOs" Claim Across Three Archives (Palomar + Harvard + Heidelberg)
 
-**Author:** Gautam Sharda ([`@GautamSharda`](https://github.com/GautamSharda))  
-[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25451745.svg)](https://doi.org/10.5281/zenodo.25451745)
+**Authors:** Gautam Sharda ([`@GautamSharda`](https://github.com/GautamSharda)) & Neon (Antigravity)  
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25451744.svg)](https://doi.org/10.5281/zenodo.25451744)
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
 [![Python 3.9+ Stdlib Only](https://img.shields.io/badge/Python-3.9%2B%20stdlib%20only-green.svg)](scripts/)
 
