@@ -38,7 +38,7 @@ An independent, three-archive investigation of the 2025 papers claiming that mys
 | **Heidelberg Twin-Tube — Single-Plate Film Flaws** | 228 plates | — | — | — | — | **13,132 flaws → 99.7% killed by twin tubes** |
 | **Heidelberg Twin-Tube — Verified Unexplained Flashes** | **228 plates** | **0 (Shadow)** | **0 (Sunlit / Nuke)** | — | — | **Zero flashes (`≤ 0.15 /deg²/hr`, 8× tighter)** |
 
-### Five Key Takeaways
+### Conclusions
 1. **Palomar's nuclear-test spike is a telescope-schedule artifact.** Palomar only photographed the northern sky on **312 of 2,718 days** (and `93%–99.4%` of observing nights have detections). Coding ~2,406 closed-dome days as `"0 transients"` turns the test into measuring when Palomar opened its dome (`RR = 1.40, p = 0.0198` with zero transient data!). Per plate actually taken, `Set R` has **12% fewer** dots during nuclear windows (`7.52` vs. `8.55 / plate`).
 2. **On VASCO's own cleanest vetted Palomar set (`Set R`), the shadow drop reverses sign.** Only 10 northern Palomar plates even intersect Earth's 3D shadow—and `Set R` shows **64 dots vs. 35.8 expected (+79% excess)**, with **12.5× Poisson** batch clustering, a **1.43×** higher density near plate corners/edges, and a Jan 9–10, 1953 burst pair (`08L9` fully shadowed = 38 dots; next night `08BW` = 94 dots, #1 in the entire survey).
 3. **Neither pattern replicates on 1,086 independent original glass negatives (Harvard + Heidelberg).** Both pipelines proved real sensitivity: Harvard automatically recovered 1936–1949 asteroids within arcseconds—including `(11732) 1998 KX48` photographed **62 years before its discovery**—and Heidelberg recovered real Pan-STARRS stars/galaxies locked to `0.27"–0.96"` while catching 5 historic Max Wolf double/triple-exposure plates.
