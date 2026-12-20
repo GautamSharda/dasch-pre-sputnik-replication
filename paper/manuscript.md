@@ -1,6 +1,7 @@
 # A Three-Archive Pre-Sputnik Audit of the Earth's-Shadow Transient Deficit and Nuclear-Test Correlation Across Palomar (POSS-I), Harvard (DASCH DR7), and Heidelberg Simultaneous Twin-Tube (HDAP) Glass Plates
 
 **Author:** Gautam Sharda  
+**Zenodo Preprint DOI:** `10.5281/zenodo.25451745` (`https://doi.org/10.5281/zenodo.25451745`)  
 **Short Title:** Three-Archive Pre-Sputnik Shadow & Nuclear Audit (Palomar + Harvard + Heidelberg)  
 **Repository & Data:** `https://github.com/GautamSharda/dasch-pre-sputnik-replication` — Complete zero-dependency reproduction pipeline (Python 3 stdlib + single-file C extractor), verified catalogs, FITS scan cutouts, DSS scans, and simultaneous twin-plate pixel stamps.  
 **Pre-Registration:** Core 3D topocentric shadow geometry, matching rules, and tier definitions frozen in [`docs/PROTOCOL.md`](../docs/PROTOCOL.md) prior to photometry retrieval.
