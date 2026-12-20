@@ -37,8 +37,8 @@ Both independent archives confirm that no bright ($m \lesssim 16.0\text{–}17.7
 
 The Vanishing & Appearing Sources during a Century of Observations (VASCO) project mined digitized pre-Sputnik Palomar Observatory Sky Survey I (POSS-I, 1949–1957) red (`E`, Kodak `103a-E`, $R \lesssim 20.0$) glass-plate copies for single-epoch star-like transients missing from modern CCD surveys (Villarroel et al., 2020, 2021; Solano et al., 2022). Two striking statistical claims emerged from the resulting $\sim 107{,}875$-source POSS-I transient catalog:
 
-1. **Earth's-Shadow Deficit (Villarroel et al., 2025, *Scientific Reports*):** A reported $\sim 65\text{–}68\%$ drop in transient surface density inside Earth's geometric shadow at geosynchronous altitude ($r_{\mathrm{GEO}} = 42{,}164\text{ km}$, $\mathrm{RR} \approx 0.32\text{–}0.35$), interpreted as evidence for sunlight glinting off artificial objects in high Earth orbit before Sputnik 1 (October 4, 1957).
-2. **Atmospheric Nuclear-Test Correlation (Bruehl & Villarroel, 2025, *Scientific Reports*; Bruehl & Villarroel, 2026, `arXiv:2604.18799`):** A reported excess of transients within $\pm 1\text{ day}$ of 1949–1957 atmospheric nuclear tests ($\mathrm{IRR} \approx 1.45\text{–}1.80$ overall, rising to $\mathrm{IRR} \approx 3.53\text{–}3.98$ on sunlit plates).
+1. **Earth's-Shadow Deficit (Villarroel et al., 2025, *PASP*):** A reported $\sim 65\text{–}68\%$ drop in transient surface density inside Earth's geometric shadow at geosynchronous altitude ($r_{\mathrm{GEO}} = 42{,}164\text{ km}$, $\mathrm{RR} \approx 0.32\text{–}0.35$), interpreted as evidence for sunlight glinting off artificial objects in high Earth orbit before Sputnik 1 (October 4, 1957).
+2. **Atmospheric Nuclear-Test Correlation (Bruehl & Villarroel, 2025, *Scientific Reports*; Bruehl, Doherty, Streblyanska, & Villarroel, 2026, `arXiv:2604.18799`):** A reported excess of transients within $\pm 1\text{ day}$ of 1949–1957 atmospheric nuclear tests ($\mathrm{IRR} \approx 1.45\text{–}1.80$ overall, rising to $\mathrm{IRR} \approx 3.53\text{–}3.98$ on sunlit plates).
 
 In 2026, independent re-analyses of the same POSS-I dataset reached opposite conclusions:
 - **Watters, Dominé, Little, Pratt, Knuth, & Szenher (2026, `arXiv:2601.21946`)** demonstrated that the uniform-random spatial background assumption underlying the shadow test fails due to plate-edge gradients, voids, and clustered emulsion defects, and that the nuclear-test correlation becomes insignificant after properly normalizing by Palomar's observing schedule.
@@ -251,13 +251,14 @@ python3 scripts/palomar/03_fetch_palomar_cutouts.py
 
 - Berthier, J., Vachier, F., Thuillot, W., et al. (2006). *SkyBoT, a new VO service to identify Solar System objects.* ASP Conf. Ser., 351, 367.
 - Bruehl, S., & Villarroel, B. (2025). *Transients in the Palomar Observatory Sky Survey (POSS-I) may be associated with nuclear testing and reports of unidentified anomalous phenomena.* Scientific Reports, 15.
-- Bruehl, S., & Villarroel, B. (2026). *Machine-learning classification of POSS-I optical transients and temporal correlations.* `arXiv:2604.18799`.
+- Bruehl, S., Doherty, B., Streblyanska, A., & Villarroel, B. (2026). *Machine Learning Supports Existence of Previously Unrecognized Transient Astronomical Phenomena in Historical Observatory Images.* `arXiv:2604.18799`.
 - Doherty, B. (2026). *Independent Replication of Nuclear Test-Transient Correlations and Earth Shadow Deficit in POSS-I Photographic Plates.* `arXiv:2604.00056`.
-- Hambly, N. C., & Blair, A. (2024). *Microscopic inspection of POSS-I glass copy plates and emulsion defects.* Research Notes / Preprint.
+- Hambly, N. C., & Blair, A. (2024). *On the nature of apparent transient sources on the National Geographic Society–Palomar Observatory Sky Survey glass copy plates.* RAS Techniques and Instruments (`arXiv:2402.00497`).
 - Lang, D., Hogg, D. W., Mierle, K., Blanton, M., & Roweis, S. (2010). *Astrometry.net: Blind astrometric calibration of arbitrary astronomical images.* AJ, 139, 1782.
+- Sinkkonen, J. (2025). *Independent Bayesian re-analysis of POSS-I transient counts and nuclear-test covariates.* Public replication repository.
 - Solano, E., Villarroel, B., & Rodrigo, C. (2022). *Discovering vanishing objects in POSS-I red images using the Virtual Observatory.* MNRAS, 515, 1380.
 - Tang, S., Grindlay, J., Los, E., & Servillat, M. (2013). *Improved photometry for the DASCH pipeline.* PASP, 125, 857.
 - Villarroel, B., Soodla, J., Comerón, S., et al. (2020). *The Vanishing and Appearing Sources during a Century of Observations Project. I.* AJ, 159, 8.
 - Villarroel, B., Marcy, G. W., Geier, S., et al. (2021). *Exploring nine simultaneously vanishing stars on a 1950 POSS-I plate.* Scientific Reports, 11, 12794.
-- Villarroel, B., Solano, E., Guirado, H., et al. (2025). *Aligned, multiple-transient events in the First Palomar Sky Survey and a deficit of transients in Earth's shadow.* Scientific Reports, 15.
+- Villarroel, B., Solano, E., Guirado, H., et al. (2025). *Aligned, Multiple-transient Events in the First Palomar Sky Survey.* Publications of the Astronomical Society of the Pacific (PASP).
 - Watters, W. A., Dominé, L., Little, S., Pratt, C., Knuth, K. H., & Szenher, M. (2026). *Critical Evaluation of Studies Alleging Evidence for Technosignatures in the POSS1-E Photographic Plates.* `arXiv:2601.21946`.
