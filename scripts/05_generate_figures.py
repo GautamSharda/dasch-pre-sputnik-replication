@@ -1,7 +1,9 @@
 #!/usr/bin/env python3
 """
 05_generate_figures.py
-Generates three publication-grade figures (both vector .svg and high-DPI .png):
+Historical v1 figure renderer; outputs are not figures for the revised manuscript.
+
+Generates archival figures (vector .svg and high-DPI .png):
   1. figures/fig1_fits_cutouts.{png,svg}  - 2x4 gallery of real 1936-1952 Harvard DASCH FITS glass-plate cutouts
   2. figures/fig2_forest_plot.{png,svg}   - Forest plot of Rate Ratios & 95% CIs across all hardened replication arms
   3. figures/fig3_emulsion_trap.{png,svg} - Forensic breakdown of the emulsion-batch false-positive mechanism
@@ -24,7 +26,7 @@ import zlib
 
 REPO_DIR = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 DATA_DIR = os.path.join(REPO_DIR, "data")
-FIG_DIR = os.path.join(REPO_DIR, "figures")
+FIG_DIR = os.path.join(REPO_DIR, "figures", "legacy-v1")
 os.makedirs(FIG_DIR, exist_ok=True)
 
 

@@ -1,0 +1,1399 @@
+{
+  "inputs": "Archived pre-QC plan and final candidate table; no new selection made.",
+  "pairs": [
+    {
+      "arm": "shadow_pairs",
+      "side": "shadow",
+      "a": "B6132a",
+      "b": "B6133b",
+      "naive_nonoverlap": false,
+      "rollover": false,
+      "shared_s": 7188.0,
+      "shorter_overlap_fraction": 0.9983333333333333
+    },
+    {
+      "arm": "shadow_pairs",
+      "side": "sunlit",
+      "a": "B6112a",
+      "b": "B6113b",
+      "naive_nonoverlap": false,
+      "rollover": false,
+      "shared_s": 7193.0,
+      "shorter_overlap_fraction": 0.9983344899375434
+    },
+    {
+      "arm": "shadow_pairs",
+      "side": "shadow",
+      "a": "B6060a",
+      "b": "B6061b",
+      "naive_nonoverlap": false,
+      "rollover": false,
+      "shared_s": 9107.0,
+      "shorter_overlap_fraction": 0.9986840662353328
+    },
+    {
+      "arm": "shadow_pairs",
+      "side": "sunlit",
+      "a": "B6084a",
+      "b": "B6085b",
+      "naive_nonoverlap": false,
+      "rollover": false,
+      "shared_s": 9105.0,
+      "shorter_overlap_fraction": 0.9986837775584074
+    },
+    {
+      "arm": "shadow_pairs",
+      "side": "shadow",
+      "a": "B6022a",
+      "b": "B6023b",
+      "naive_nonoverlap": false,
+      "rollover": false,
+      "shared_s": 7810.0,
+      "shorter_overlap_fraction": 0.9984658655075428
+    },
+    {
+      "arm": "shadow_pairs",
+      "side": "sunlit",
+      "a": "B6054a",
+      "b": "B6055b",
+      "naive_nonoverlap": false,
+      "rollover": false,
+      "shared_s": 7550.0,
+      "shorter_overlap_fraction": 0.9984131182226924
+    },
+    {
+      "arm": "shadow_pairs",
+      "side": "shadow",
+      "a": "B5990a",
+      "b": "B5991b",
+      "naive_nonoverlap": false,
+      "rollover": false,
+      "shared_s": 8390.0,
+      "shorter_overlap_fraction": 0.9985717686265175
+    },
+    {
+      "arm": "shadow_pairs",
+      "side": "sunlit",
+      "a": "B5948a",
+      "b": "B5949b",
+      "naive_nonoverlap": false,
+      "rollover": false,
+      "shared_s": 7791.0,
+      "shorter_overlap_fraction": 0.9984621299500193
+    },
+    {
+      "arm": "shadow_pairs",
+      "side": "shadow",
+      "a": "B5984a",
+      "b": "B5985b",
+      "naive_nonoverlap": false,
+      "rollover": false,
+      "shared_s": 7189.0,
+      "shorter_overlap_fraction": 0.9983335647826691
+    },
+    {
+      "arm": "shadow_pairs",
+      "side": "sunlit",
+      "a": "B5996a",
+      "b": "B5997b",
+      "naive_nonoverlap": false,
+      "rollover": false,
+      "shared_s": 7310.0,
+      "shorter_overlap_fraction": 0.9983611035236274
+    },
+    {
+      "arm": "shadow_pairs",
+      "side": "shadow",
+      "a": "B5974a",
+      "b": "B5975b",
+      "naive_nonoverlap": false,
+      "rollover": false,
+      "shared_s": 7188.0,
+      "shorter_overlap_fraction": 0.9983333333333333
+    },
+    {
+      "arm": "shadow_pairs",
+      "side": "sunlit",
+      "a": "B5998a",
+      "b": "B5999b",
+      "naive_nonoverlap": false,
+      "rollover": false,
+      "shared_s": 7548.0,
+      "shorter_overlap_fraction": 0.9984126984126984
+    },
+    {
+      "arm": "shadow_pairs",
+      "side": "shadow",
+      "a": "B5968a",
+      "b": "B5969b",
+      "naive_nonoverlap": false,
+      "rollover": false,
+      "shared_s": 7668.0,
+      "shorter_overlap_fraction": 0.9984375
+    },
+    {
+      "arm": "shadow_pairs",
+      "side": "sunlit",
+      "a": "B5908a",
+      "b": "B5909b",
+      "naive_nonoverlap": false,
+      "rollover": false,
+      "shared_s": 7666.0,
+      "shorter_overlap_fraction": 0.9984370929929669
+    },
+    {
+      "arm": "shadow_pairs",
+      "side": "shadow",
+      "a": "B5964a",
+      "b": "B5965b",
+      "naive_nonoverlap": false,
+      "rollover": false,
+      "shared_s": 6586.0,
+      "shorter_overlap_fraction": 0.9981812670506214
+    },
+    {
+      "arm": "shadow_pairs",
+      "side": "sunlit",
+      "a": "B5982a",
+      "b": "B5983b",
+      "naive_nonoverlap": false,
+      "rollover": false,
+      "shared_s": 6589.0,
+      "shorter_overlap_fraction": 0.9981820936221785
+    },
+    {
+      "arm": "shadow_pairs",
+      "side": "shadow",
+      "a": "B5896a",
+      "b": "B5897b",
+      "naive_nonoverlap": false,
+      "rollover": false,
+      "shared_s": 14393.0,
+      "shorter_overlap_fraction": 0.999166955918084
+    },
+    {
+      "arm": "shadow_pairs",
+      "side": "sunlit",
+      "a": "B5646a",
+      "b": "B5647b",
+      "naive_nonoverlap": false,
+      "rollover": false,
+      "shared_s": 12585.0,
+      "shorter_overlap_fraction": 0.9990473922362467
+    },
+    {
+      "arm": "shadow_pairs",
+      "side": "shadow",
+      "a": "B5892a",
+      "b": "B5893b",
+      "naive_nonoverlap": false,
+      "rollover": false,
+      "shared_s": 9119.0,
+      "shorter_overlap_fraction": 0.9986857956412222
+    },
+    {
+      "arm": "shadow_pairs",
+      "side": "sunlit",
+      "a": "B5912a",
+      "b": "B5913b",
+      "naive_nonoverlap": false,
+      "rollover": false,
+      "shared_s": 9167.0,
+      "shorter_overlap_fraction": 0.9986926680466282
+    },
+    {
+      "arm": "shadow_pairs",
+      "side": "shadow",
+      "a": "B5884a",
+      "b": "B5885b",
+      "naive_nonoverlap": false,
+      "rollover": false,
+      "shared_s": 13432.0,
+      "shorter_overlap_fraction": 0.9991074085093722
+    },
+    {
+      "arm": "shadow_pairs",
+      "side": "sunlit",
+      "a": "B5650a",
+      "b": "B5651b",
+      "naive_nonoverlap": false,
+      "rollover": false,
+      "shared_s": 11685.0,
+      "shorter_overlap_fraction": 0.9989740959220312
+    },
+    {
+      "arm": "shadow_pairs",
+      "side": "shadow",
+      "a": "B5882a",
+      "b": "B5883b",
+      "naive_nonoverlap": false,
+      "rollover": false,
+      "shared_s": 11032.0,
+      "shorter_overlap_fraction": 0.9989134371604491
+    },
+    {
+      "arm": "shadow_pairs",
+      "side": "sunlit",
+      "a": "B5890a",
+      "b": "B5891b",
+      "naive_nonoverlap": false,
+      "rollover": false,
+      "shared_s": 9899.0,
+      "shorter_overlap_fraction": 0.9987892240944405
+    },
+    {
+      "arm": "shadow_pairs",
+      "side": "shadow",
+      "a": "B5876a",
+      "b": "B5877b",
+      "naive_nonoverlap": false,
+      "rollover": false,
+      "shared_s": 9608.0,
+      "shorter_overlap_fraction": 0.9997918834547347
+    },
+    {
+      "arm": "shadow_pairs",
+      "side": "sunlit",
+      "a": "B6036a",
+      "b": "B6037b",
+      "naive_nonoverlap": false,
+      "rollover": false,
+      "shared_s": 9609.0,
+      "shorter_overlap_fraction": 0.9987527284066106
+    },
+    {
+      "arm": "shadow_pairs",
+      "side": "shadow",
+      "a": "B5771a",
+      "b": "B5772b",
+      "naive_nonoverlap": false,
+      "rollover": false,
+      "shared_s": 8988.0,
+      "shorter_overlap_fraction": 0.9986666666666667
+    },
+    {
+      "arm": "shadow_pairs",
+      "side": "sunlit",
+      "a": "B5690a",
+      "b": "B5691b",
+      "naive_nonoverlap": false,
+      "rollover": false,
+      "shared_s": 9586.0,
+      "shorter_overlap_fraction": 0.9987497395290685
+    },
+    {
+      "arm": "shadow_pairs",
+      "side": "shadow",
+      "a": "B5751a",
+      "b": "B5752b",
+      "naive_nonoverlap": false,
+      "rollover": false,
+      "shared_s": 7850.0,
+      "shorter_overlap_fraction": 0.9984736708216738
+    },
+    {
+      "arm": "shadow_pairs",
+      "side": "sunlit",
+      "a": "B5729a",
+      "b": "B5730b",
+      "naive_nonoverlap": false,
+      "rollover": false,
+      "shared_s": 7795.0,
+      "shorter_overlap_fraction": 0.9984629178941975
+    },
+    {
+      "arm": "shadow_pairs",
+      "side": "shadow",
+      "a": "B5747a",
+      "b": "B5748b",
+      "naive_nonoverlap": false,
+      "rollover": false,
+      "shared_s": 7789.0,
+      "shorter_overlap_fraction": 0.9984617356749135
+    },
+    {
+      "arm": "shadow_pairs",
+      "side": "sunlit",
+      "a": "B5712a",
+      "b": "B5713b",
+      "naive_nonoverlap": false,
+      "rollover": false,
+      "shared_s": 8027.0,
+      "shorter_overlap_fraction": 0.9985072770245056
+    },
+    {
+      "arm": "shadow_pairs",
+      "side": "shadow",
+      "a": "B5735a",
+      "b": "B5736b",
+      "naive_nonoverlap": false,
+      "rollover": false,
+      "shared_s": 7188.0,
+      "shorter_overlap_fraction": 0.9983333333333333
+    },
+    {
+      "arm": "shadow_pairs",
+      "side": "sunlit",
+      "a": "B5710a",
+      "b": "B5711b",
+      "naive_nonoverlap": false,
+      "rollover": false,
+      "shared_s": 8385.0,
+      "shorter_overlap_fraction": 0.998570918185066
+    },
+    {
+      "arm": "shadow_pairs",
+      "side": "shadow",
+      "a": "B5682a",
+      "b": "B5683b",
+      "naive_nonoverlap": false,
+      "rollover": false,
+      "shared_s": 6585.0,
+      "shorter_overlap_fraction": 0.998180991359709
+    },
+    {
+      "arm": "shadow_pairs",
+      "side": "sunlit",
+      "a": "B5688a",
+      "b": "B5689b",
+      "naive_nonoverlap": false,
+      "rollover": false,
+      "shared_s": 7185.0,
+      "shorter_overlap_fraction": 0.9983326385994165
+    },
+    {
+      "arm": "shadow_pairs",
+      "side": "shadow",
+      "a": "B5599a",
+      "b": "B5600b",
+      "naive_nonoverlap": false,
+      "rollover": false,
+      "shared_s": 8988.0,
+      "shorter_overlap_fraction": 0.9986666666666667
+    },
+    {
+      "arm": "shadow_pairs",
+      "side": "sunlit",
+      "a": "B5579a",
+      "b": "B5580b",
+      "naive_nonoverlap": false,
+      "rollover": false,
+      "shared_s": 8685.0,
+      "shorter_overlap_fraction": 0.9986202138668506
+    },
+    {
+      "arm": "shadow_pairs",
+      "side": "shadow",
+      "a": "B5597a",
+      "b": "B5598b",
+      "naive_nonoverlap": false,
+      "rollover": false,
+      "shared_s": 7368.0,
+      "shorter_overlap_fraction": 0.9983739837398374
+    },
+    {
+      "arm": "shadow_pairs",
+      "side": "sunlit",
+      "a": "B5585a",
+      "b": "B5586b",
+      "naive_nonoverlap": false,
+      "rollover": false,
+      "shared_s": 7788.0,
+      "shorter_overlap_fraction": 0.9984615384615385
+    },
+    {
+      "arm": "shadow_pairs",
+      "side": "shadow",
+      "a": "B5581a",
+      "b": "B5582b",
+      "naive_nonoverlap": false,
+      "rollover": false,
+      "shared_s": 8808.0,
+      "shorter_overlap_fraction": 0.998639455782313
+    },
+    {
+      "arm": "shadow_pairs",
+      "side": "sunlit",
+      "a": "B5511a",
+      "b": "B5512b",
+      "naive_nonoverlap": false,
+      "rollover": false,
+      "shared_s": 8624.0,
+      "shorter_overlap_fraction": 0.998610467809171
+    },
+    {
+      "arm": "shadow_pairs",
+      "side": "shadow",
+      "a": "B5515a",
+      "b": "B5516b",
+      "naive_nonoverlap": false,
+      "rollover": false,
+      "shared_s": 9883.0,
+      "shorter_overlap_fraction": 0.9987872662961091
+    },
+    {
+      "arm": "shadow_pairs",
+      "side": "sunlit",
+      "a": "B5504a",
+      "b": "B5505b",
+      "naive_nonoverlap": false,
+      "rollover": false,
+      "shared_s": 10843.0,
+      "shorter_overlap_fraction": 0.9988945186549977
+    },
+    {
+      "arm": "shadow_pairs",
+      "side": "shadow",
+      "a": "B5509a",
+      "b": "B5510b",
+      "naive_nonoverlap": false,
+      "rollover": false,
+      "shared_s": 9284.0,
+      "shorter_overlap_fraction": 0.9987091222030982
+    },
+    {
+      "arm": "shadow_pairs",
+      "side": "sunlit",
+      "a": "B5527a",
+      "b": "B5528b",
+      "naive_nonoverlap": false,
+      "rollover": false,
+      "shared_s": 9223.0,
+      "shorter_overlap_fraction": 0.9987005955603682
+    },
+    {
+      "arm": "shadow_pairs",
+      "side": "shadow",
+      "a": "B5502a",
+      "b": "B5503b",
+      "naive_nonoverlap": false,
+      "rollover": false,
+      "shared_s": 12587.0,
+      "shorter_overlap_fraction": 0.9990475434558298
+    },
+    {
+      "arm": "shadow_pairs",
+      "side": "sunlit",
+      "a": "B5611a",
+      "b": "B5612b",
+      "naive_nonoverlap": false,
+      "rollover": false,
+      "shared_s": 11502.0,
+      "shorter_overlap_fraction": 0.9989577905158937
+    },
+    {
+      "arm": "shadow_pairs",
+      "side": "shadow",
+      "a": "B5500a",
+      "b": "B5501b",
+      "naive_nonoverlap": false,
+      "rollover": false,
+      "shared_s": 8988.0,
+      "shorter_overlap_fraction": 0.9986666666666667
+    },
+    {
+      "arm": "shadow_pairs",
+      "side": "sunlit",
+      "a": "B5498a",
+      "b": "B5499b",
+      "naive_nonoverlap": false,
+      "rollover": false,
+      "shared_s": 9631.0,
+      "shorter_overlap_fraction": 0.9968947313942657
+    },
+    {
+      "arm": "shadow_pairs",
+      "side": "shadow",
+      "a": "B5486a",
+      "b": "B5487b",
+      "naive_nonoverlap": false,
+      "rollover": false,
+      "shared_s": 11808.0,
+      "shorter_overlap_fraction": 0.9989847715736041
+    },
+    {
+      "arm": "shadow_pairs",
+      "side": "sunlit",
+      "a": "B5676a",
+      "b": "B5677b",
+      "naive_nonoverlap": false,
+      "rollover": false,
+      "shared_s": 11204.0,
+      "shorter_overlap_fraction": 0.9989300998573466
+    },
+    {
+      "arm": "shadow_pairs",
+      "side": "shadow",
+      "a": "B5484a",
+      "b": "B5485b",
+      "naive_nonoverlap": false,
+      "rollover": false,
+      "shared_s": 8986.0,
+      "shorter_overlap_fraction": 0.9986663703045121
+    },
+    {
+      "arm": "shadow_pairs",
+      "side": "sunlit",
+      "a": "B5455a",
+      "b": "B5456b",
+      "naive_nonoverlap": false,
+      "rollover": false,
+      "shared_s": 8505.0,
+      "shorter_overlap_fraction": 0.9985910531877422
+    },
+    {
+      "arm": "shadow_pairs",
+      "side": "shadow",
+      "a": "B5482a",
+      "b": "B5483b",
+      "naive_nonoverlap": false,
+      "rollover": false,
+      "shared_s": 10186.0,
+      "shorter_overlap_fraction": 0.9988232986860168
+    },
+    {
+      "arm": "shadow_pairs",
+      "side": "sunlit",
+      "a": "B5567a",
+      "b": "B5568b",
+      "naive_nonoverlap": false,
+      "rollover": false,
+      "shared_s": 9588.0,
+      "shorter_overlap_fraction": 0.99875
+    },
+    {
+      "arm": "shadow_pairs",
+      "side": "shadow",
+      "a": "B5442a",
+      "b": "B5443b",
+      "naive_nonoverlap": false,
+      "rollover": false,
+      "shared_s": 9825.0,
+      "shorter_overlap_fraction": 0.9987801158889905
+    },
+    {
+      "arm": "shadow_pairs",
+      "side": "sunlit",
+      "a": "B5413a",
+      "b": "B5414b",
+      "naive_nonoverlap": false,
+      "rollover": false,
+      "shared_s": 9345.0,
+      "shorter_overlap_fraction": 0.9987175376723308
+    },
+    {
+      "arm": "shadow_pairs",
+      "side": "shadow",
+      "a": "B5426a",
+      "b": "B5427b",
+      "naive_nonoverlap": false,
+      "rollover": false,
+      "shared_s": 10005.0,
+      "shorter_overlap_fraction": 0.9988020365378856
+    },
+    {
+      "arm": "shadow_pairs",
+      "side": "sunlit",
+      "a": "B5436a",
+      "b": "B5437b",
+      "naive_nonoverlap": false,
+      "rollover": false,
+      "shared_s": 9585.0,
+      "shorter_overlap_fraction": 0.9987496092528916
+    },
+    {
+      "arm": "shadow_pairs",
+      "side": "shadow",
+      "a": "B5373a",
+      "b": "B5374b",
+      "naive_nonoverlap": false,
+      "rollover": false,
+      "shared_s": 8987.0,
+      "shorter_overlap_fraction": 0.9986665185020558
+    },
+    {
+      "arm": "shadow_pairs",
+      "side": "sunlit",
+      "a": "B5343a",
+      "b": "B5344b",
+      "naive_nonoverlap": false,
+      "rollover": false,
+      "shared_s": 8986.0,
+      "shorter_overlap_fraction": 0.9986663703045121
+    },
+    {
+      "arm": "shadow_pairs",
+      "side": "shadow",
+      "a": "B5361a",
+      "b": "B5362b",
+      "naive_nonoverlap": false,
+      "rollover": false,
+      "shared_s": 7787.0,
+      "shorter_overlap_fraction": 0.9984613411975894
+    },
+    {
+      "arm": "shadow_pairs",
+      "side": "sunlit",
+      "a": "B5430a",
+      "b": "B5431b",
+      "naive_nonoverlap": false,
+      "rollover": false,
+      "shared_s": 7905.0,
+      "shorter_overlap_fraction": 0.9984842743463433
+    },
+    {
+      "arm": "shadow_pairs",
+      "side": "shadow",
+      "a": "B5335a",
+      "b": "B5336b",
+      "naive_nonoverlap": false,
+      "rollover": false,
+      "shared_s": 9886.0,
+      "shorter_overlap_fraction": 0.9987876338654273
+    },
+    {
+      "arm": "shadow_pairs",
+      "side": "sunlit",
+      "a": "B5359a",
+      "b": "B5360b",
+      "naive_nonoverlap": false,
+      "rollover": false,
+      "shared_s": 9587.0,
+      "shorter_overlap_fraction": 0.9987498697781019
+    },
+    {
+      "arm": "shadow_pairs",
+      "side": "shadow",
+      "a": "B5245a",
+      "b": "B5246b",
+      "naive_nonoverlap": false,
+      "rollover": false,
+      "shared_s": 7186.0,
+      "shorter_overlap_fraction": 0.9983328702417338
+    },
+    {
+      "arm": "shadow_pairs",
+      "side": "sunlit",
+      "a": "B5353a",
+      "b": "B5354b",
+      "naive_nonoverlap": false,
+      "rollover": false,
+      "shared_s": 7846.0,
+      "shorter_overlap_fraction": 0.9984728938661237
+    },
+    {
+      "arm": "shadow_pairs",
+      "side": "shadow",
+      "a": "B5222a",
+      "b": "B5223b",
+      "naive_nonoverlap": false,
+      "rollover": false,
+      "shared_s": 9586.0,
+      "shorter_overlap_fraction": 0.9987497395290685
+    },
+    {
+      "arm": "shadow_pairs",
+      "side": "sunlit",
+      "a": "B5226a",
+      "b": "B5227b",
+      "naive_nonoverlap": false,
+      "rollover": false,
+      "shared_s": 9586.0,
+      "shorter_overlap_fraction": 0.9987497395290685
+    },
+    {
+      "arm": "shadow_pairs",
+      "side": "shadow",
+      "a": "B5209a",
+      "b": "B5210b",
+      "naive_nonoverlap": false,
+      "rollover": false,
+      "shared_s": 9586.0,
+      "shorter_overlap_fraction": 0.9987497395290685
+    },
+    {
+      "arm": "shadow_pairs",
+      "side": "sunlit",
+      "a": "B5194a",
+      "b": "B5195b",
+      "naive_nonoverlap": false,
+      "rollover": false,
+      "shared_s": 9587.0,
+      "shorter_overlap_fraction": 0.9987498697781019
+    },
+    {
+      "arm": "shadow_pairs",
+      "side": "shadow",
+      "a": "B5113a",
+      "b": "B5114b",
+      "naive_nonoverlap": false,
+      "rollover": false,
+      "shared_s": 9887.0,
+      "shorter_overlap_fraction": 0.9987877563390242
+    },
+    {
+      "arm": "shadow_pairs",
+      "side": "sunlit",
+      "a": "B5085a",
+      "b": "B5086b",
+      "naive_nonoverlap": false,
+      "rollover": false,
+      "shared_s": 9892.0,
+      "shorter_overlap_fraction": 0.9987883683360258
+    },
+    {
+      "arm": "shadow_pairs",
+      "side": "shadow",
+      "a": "B5058a",
+      "b": "B5059b",
+      "naive_nonoverlap": false,
+      "rollover": false,
+      "shared_s": 8384.0,
+      "shorter_overlap_fraction": 0.9985707479752263
+    },
+    {
+      "arm": "shadow_pairs",
+      "side": "sunlit",
+      "a": "B5056a",
+      "b": "B5057b",
+      "naive_nonoverlap": false,
+      "rollover": false,
+      "shared_s": 8984.0,
+      "shorter_overlap_fraction": 0.9986660738105825
+    },
+    {
+      "arm": "shadow_pairs",
+      "side": "shadow",
+      "a": "B5045a",
+      "b": "B5046b",
+      "naive_nonoverlap": false,
+      "rollover": false,
+      "shared_s": 6886.0,
+      "shorter_overlap_fraction": 0.9982603653232821
+    },
+    {
+      "arm": "shadow_pairs",
+      "side": "sunlit",
+      "a": "B4989a",
+      "b": "B4990b",
+      "naive_nonoverlap": false,
+      "rollover": false,
+      "shared_s": 6887.0,
+      "shorter_overlap_fraction": 0.9982606174807943
+    },
+    {
+      "arm": "shadow_pairs",
+      "side": "shadow",
+      "a": "B4948a",
+      "b": "B4949b",
+      "naive_nonoverlap": false,
+      "rollover": false,
+      "shared_s": 8994.0,
+      "shorter_overlap_fraction": 0.9986675549633578
+    },
+    {
+      "arm": "shadow_pairs",
+      "side": "sunlit",
+      "a": "B4950a",
+      "b": "B4951b",
+      "naive_nonoverlap": false,
+      "rollover": false,
+      "shared_s": 8990.0,
+      "shorter_overlap_fraction": 0.998666962897134
+    },
+    {
+      "arm": "shadow_pairs",
+      "side": "shadow",
+      "a": "B4906a",
+      "b": "B4907b",
+      "naive_nonoverlap": false,
+      "rollover": false,
+      "shared_s": 9592.0,
+      "shorter_overlap_fraction": 0.9987505206164098
+    },
+    {
+      "arm": "shadow_pairs",
+      "side": "sunlit",
+      "a": "B4919a",
+      "b": "B4920b",
+      "naive_nonoverlap": false,
+      "rollover": false,
+      "shared_s": 8991.0,
+      "shorter_overlap_fraction": 0.9986671109630123
+    },
+    {
+      "arm": "shadow_pairs",
+      "side": "shadow",
+      "a": "B4863a",
+      "b": "B4864b",
+      "naive_nonoverlap": false,
+      "rollover": false,
+      "shared_s": 9592.0,
+      "shorter_overlap_fraction": 0.9987505206164098
+    },
+    {
+      "arm": "shadow_pairs",
+      "side": "sunlit",
+      "a": "B4848a",
+      "b": "B4849b",
+      "naive_nonoverlap": false,
+      "rollover": false,
+      "shared_s": 9590.0,
+      "shorter_overlap_fraction": 0.9987502603624245
+    },
+    {
+      "arm": "shadow_pairs",
+      "side": "shadow",
+      "a": "B4861a",
+      "b": "B4862b",
+      "naive_nonoverlap": false,
+      "rollover": false,
+      "shared_s": 9592.0,
+      "shorter_overlap_fraction": 0.9987505206164098
+    },
+    {
+      "arm": "shadow_pairs",
+      "side": "sunlit",
+      "a": "B4840a",
+      "b": "B4841b",
+      "naive_nonoverlap": false,
+      "rollover": false,
+      "shared_s": 8990.0,
+      "shorter_overlap_fraction": 0.998666962897134
+    },
+    {
+      "arm": "shadow_pairs",
+      "side": "shadow",
+      "a": "B4856a",
+      "b": "B4857b",
+      "naive_nonoverlap": false,
+      "rollover": false,
+      "shared_s": 10791.0,
+      "shorter_overlap_fraction": 0.9988891974451541
+    },
+    {
+      "arm": "shadow_pairs",
+      "side": "sunlit",
+      "a": "B4801a",
+      "b": "B4802b",
+      "naive_nonoverlap": false,
+      "rollover": false,
+      "shared_s": 10913.0,
+      "shorter_overlap_fraction": 0.9989016018306636
+    },
+    {
+      "arm": "shadow_pairs",
+      "side": "shadow",
+      "a": "B4834a",
+      "b": "B4835b",
+      "naive_nonoverlap": false,
+      "rollover": false,
+      "shared_s": 8391.0,
+      "shorter_overlap_fraction": 0.9985719385933595
+    },
+    {
+      "arm": "shadow_pairs",
+      "side": "sunlit",
+      "a": "B4782a",
+      "b": "B4783b",
+      "naive_nonoverlap": false,
+      "rollover": false,
+      "shared_s": 7793.0,
+      "shorter_overlap_fraction": 0.9984625240230621
+    },
+    {
+      "arm": "shadow_pairs",
+      "side": "shadow",
+      "a": "B4734a",
+      "b": "B4735b",
+      "naive_nonoverlap": false,
+      "rollover": false,
+      "shared_s": 10789.0,
+      "shorter_overlap_fraction": 0.9988889917600222
+    },
+    {
+      "arm": "shadow_pairs",
+      "side": "sunlit",
+      "a": "B4792a",
+      "b": "B4793b",
+      "naive_nonoverlap": false,
+      "rollover": false,
+      "shared_s": 10798.0,
+      "shorter_overlap_fraction": 0.9988899167437558
+    },
+    {
+      "arm": "shadow_pairs",
+      "side": "shadow",
+      "a": "B4708a",
+      "b": "B4709b",
+      "naive_nonoverlap": false,
+      "rollover": false,
+      "shared_s": 10792.0,
+      "shorter_overlap_fraction": 0.9988893002591632
+    },
+    {
+      "arm": "shadow_pairs",
+      "side": "sunlit",
+      "a": "B4653a",
+      "b": "B4654b",
+      "naive_nonoverlap": false,
+      "rollover": false,
+      "shared_s": 10794.0,
+      "shorter_overlap_fraction": 0.9988895058300944
+    },
+    {
+      "arm": "shadow_pairs",
+      "side": "shadow",
+      "a": "B4697a",
+      "b": "B4698b",
+      "naive_nonoverlap": false,
+      "rollover": false,
+      "shared_s": 9591.0,
+      "shorter_overlap_fraction": 0.9987503905029679
+    },
+    {
+      "arm": "shadow_pairs",
+      "side": "sunlit",
+      "a": "B4647a",
+      "b": "B4648b",
+      "naive_nonoverlap": false,
+      "rollover": false,
+      "shared_s": 9593.0,
+      "shorter_overlap_fraction": 0.9987506507027589
+    },
+    {
+      "arm": "shadow_pairs",
+      "side": "shadow",
+      "a": "B4627a",
+      "b": "B4628b",
+      "naive_nonoverlap": false,
+      "rollover": false,
+      "shared_s": 9171.0,
+      "shorter_overlap_fraction": 0.9986932375040837
+    },
+    {
+      "arm": "shadow_pairs",
+      "side": "sunlit",
+      "a": "B4631a",
+      "b": "B4632b",
+      "naive_nonoverlap": false,
+      "rollover": false,
+      "shared_s": 9829.0,
+      "shorter_overlap_fraction": 0.9987806117264506
+    },
+    {
+      "arm": "shadow_pairs",
+      "side": "shadow",
+      "a": "B4605a",
+      "b": "B4606b",
+      "naive_nonoverlap": false,
+      "rollover": false,
+      "shared_s": 9592.0,
+      "shorter_overlap_fraction": 0.9987505206164098
+    },
+    {
+      "arm": "shadow_pairs",
+      "side": "sunlit",
+      "a": "B4556a",
+      "b": "B4557b",
+      "naive_nonoverlap": false,
+      "rollover": false,
+      "shared_s": 9593.0,
+      "shorter_overlap_fraction": 0.9987506507027589
+    },
+    {
+      "arm": "shadow_pairs",
+      "side": "shadow",
+      "a": "B4587a",
+      "b": "B4588b",
+      "naive_nonoverlap": false,
+      "rollover": false,
+      "shared_s": 9593.0,
+      "shorter_overlap_fraction": 0.9987506507027589
+    },
+    {
+      "arm": "shadow_pairs",
+      "side": "sunlit",
+      "a": "B4601a",
+      "b": "B4602b",
+      "naive_nonoverlap": false,
+      "rollover": false,
+      "shared_s": 9591.0,
+      "shorter_overlap_fraction": 0.9987503905029679
+    },
+    {
+      "arm": "shadow_pairs",
+      "side": "shadow",
+      "a": "B4574a",
+      "b": "B4575b",
+      "naive_nonoverlap": false,
+      "rollover": false,
+      "shared_s": 8993.0,
+      "shorter_overlap_fraction": 0.9986674069961132
+    },
+    {
+      "arm": "shadow_pairs",
+      "side": "sunlit",
+      "a": "B4547a",
+      "b": "B4548b",
+      "naive_nonoverlap": false,
+      "rollover": false,
+      "shared_s": 9592.0,
+      "shorter_overlap_fraction": 0.9987505206164098
+    },
+    {
+      "arm": "shadow_pairs",
+      "side": "shadow",
+      "a": "B4570a",
+      "b": "B4571b",
+      "naive_nonoverlap": false,
+      "rollover": false,
+      "shared_s": 9594.0,
+      "shorter_overlap_fraction": 0.9987507807620237
+    },
+    {
+      "arm": "shadow_pairs",
+      "side": "sunlit",
+      "a": "B4607a",
+      "b": "B4608b",
+      "naive_nonoverlap": false,
+      "rollover": false,
+      "shared_s": 10791.0,
+      "shorter_overlap_fraction": 0.9988891974451541
+    },
+    {
+      "arm": "shadow_pairs",
+      "side": "shadow",
+      "a": "B4481a",
+      "b": "B4482b",
+      "naive_nonoverlap": false,
+      "rollover": false,
+      "shared_s": 8989.0,
+      "shorter_overlap_fraction": 0.9986668147983557
+    },
+    {
+      "arm": "shadow_pairs",
+      "side": "sunlit",
+      "a": "B4490a",
+      "b": "B4491b",
+      "naive_nonoverlap": false,
+      "rollover": false,
+      "shared_s": 9589.0,
+      "shorter_overlap_fraction": 0.9987501301947713
+    },
+    {
+      "arm": "shadow_pairs",
+      "side": "shadow",
+      "a": "B4475a",
+      "b": "B4476b",
+      "naive_nonoverlap": false,
+      "rollover": false,
+      "shared_s": 10188.0,
+      "shorter_overlap_fraction": 0.9988235294117647
+    },
+    {
+      "arm": "shadow_pairs",
+      "side": "sunlit",
+      "a": "B4479a",
+      "b": "B4480b",
+      "naive_nonoverlap": false,
+      "rollover": false,
+      "shared_s": 10489.0,
+      "shorter_overlap_fraction": 0.9988572516903153
+    },
+    {
+      "arm": "shadow_pairs",
+      "side": "shadow",
+      "a": "B4471a",
+      "b": "B4472b",
+      "naive_nonoverlap": false,
+      "rollover": false,
+      "shared_s": 9590.0,
+      "shorter_overlap_fraction": 0.9987502603624245
+    },
+    {
+      "arm": "shadow_pairs",
+      "side": "sunlit",
+      "a": "B4441a",
+      "b": "B4442b",
+      "naive_nonoverlap": false,
+      "rollover": false,
+      "shared_s": 9588.0,
+      "shorter_overlap_fraction": 0.99875
+    },
+    {
+      "arm": "shadow_pairs",
+      "side": "shadow",
+      "a": "B4451a",
+      "b": "B4452b",
+      "naive_nonoverlap": false,
+      "rollover": false,
+      "shared_s": 9686.0,
+      "shorter_overlap_fraction": 0.9987626314704062
+    },
+    {
+      "arm": "shadow_pairs",
+      "side": "sunlit",
+      "a": "B4508a",
+      "b": "B4509b",
+      "naive_nonoverlap": false,
+      "rollover": false,
+      "shared_s": 9890.0,
+      "shorter_overlap_fraction": 0.9987881236113917
+    },
+    {
+      "arm": "shadow_pairs",
+      "side": "shadow",
+      "a": "B4435a",
+      "b": "B4436b",
+      "naive_nonoverlap": false,
+      "rollover": false,
+      "shared_s": 6853.0,
+      "shorter_overlap_fraction": 0.9982520029133285
+    },
+    {
+      "arm": "shadow_pairs",
+      "side": "sunlit",
+      "a": "B4447a",
+      "b": "B4448b",
+      "naive_nonoverlap": false,
+      "rollover": false,
+      "shared_s": 8388.0,
+      "shorter_overlap_fraction": 0.9985714285714286
+    },
+    {
+      "arm": "shadow_pairs",
+      "side": "shadow",
+      "a": "B4418a",
+      "b": "B4419b",
+      "naive_nonoverlap": false,
+      "rollover": false,
+      "shared_s": 10785.0,
+      "shorter_overlap_fraction": 0.9988885801611559
+    },
+    {
+      "arm": "shadow_pairs",
+      "side": "sunlit",
+      "a": "B4426a",
+      "b": "B4427b",
+      "naive_nonoverlap": false,
+      "rollover": false,
+      "shared_s": 10790.0,
+      "shorter_overlap_fraction": 0.9988890946121088
+    },
+    {
+      "arm": "shadow_pairs",
+      "side": "shadow",
+      "a": "B4404a",
+      "b": "B4405b",
+      "naive_nonoverlap": false,
+      "rollover": false,
+      "shared_s": 10788.0,
+      "shorter_overlap_fraction": 0.9988888888888889
+    },
+    {
+      "arm": "shadow_pairs",
+      "side": "sunlit",
+      "a": "B4363a",
+      "b": "B4364b",
+      "naive_nonoverlap": false,
+      "rollover": false,
+      "shared_s": 10787.0,
+      "shorter_overlap_fraction": 0.9988887859987036
+    },
+    {
+      "arm": "nuke_pairs",
+      "side": "in_nuke",
+      "a": "B7317a",
+      "b": "B7318b",
+      "naive_nonoverlap": false,
+      "rollover": false,
+      "shared_s": 5980.0,
+      "shorter_overlap_fraction": 0.9966666666666667
+    },
+    {
+      "arm": "nuke_pairs",
+      "side": "out_nuke",
+      "a": "B7343a",
+      "b": "B7344b",
+      "naive_nonoverlap": false,
+      "rollover": false,
+      "shared_s": 5388.0,
+      "shorter_overlap_fraction": 0.9977777777777778
+    },
+    {
+      "arm": "nuke_pairs",
+      "side": "in_nuke",
+      "a": "B7573a",
+      "b": "B7574b",
+      "naive_nonoverlap": true,
+      "rollover": true,
+      "shared_s": 8148.0,
+      "shorter_overlap_fraction": 0.9985294117647059
+    },
+    {
+      "arm": "nuke_pairs",
+      "side": "out_nuke",
+      "a": "B7445a",
+      "b": "B7446b",
+      "naive_nonoverlap": true,
+      "rollover": true,
+      "shared_s": 5988.0,
+      "shorter_overlap_fraction": 0.998
+    },
+    {
+      "arm": "nuke_pairs",
+      "side": "in_nuke",
+      "a": "B7689a",
+      "b": "B7690b",
+      "naive_nonoverlap": false,
+      "rollover": false,
+      "shared_s": 3422.0,
+      "shorter_overlap_fraction": 0.9505555555555556
+    },
+    {
+      "arm": "nuke_pairs",
+      "side": "out_nuke",
+      "a": "B7662a",
+      "b": "B7663b",
+      "naive_nonoverlap": false,
+      "rollover": false,
+      "shared_s": 1670.0,
+      "shorter_overlap_fraction": 0.5985663082437276
+    },
+    {
+      "arm": "nuke_pairs",
+      "side": "in_nuke",
+      "a": "B7703a",
+      "b": "B7704b",
+      "naive_nonoverlap": true,
+      "rollover": true,
+      "shared_s": 3608.0,
+      "shorter_overlap_fraction": 1.0
+    },
+    {
+      "arm": "nuke_pairs",
+      "side": "out_nuke",
+      "a": "B7636a",
+      "b": "B7637b",
+      "naive_nonoverlap": false,
+      "rollover": false,
+      "shared_s": 3588.0,
+      "shorter_overlap_fraction": 0.9966666666666667
+    },
+    {
+      "arm": "nuke_pairs",
+      "side": "in_nuke",
+      "a": "B7705a",
+      "b": "B7706b",
+      "naive_nonoverlap": false,
+      "rollover": false,
+      "shared_s": 3588.0,
+      "shorter_overlap_fraction": 0.9966666666666667
+    },
+    {
+      "arm": "nuke_pairs",
+      "side": "out_nuke",
+      "a": "B7622a",
+      "b": "B7623b",
+      "naive_nonoverlap": true,
+      "rollover": true,
+      "shared_s": 3588.0,
+      "shorter_overlap_fraction": 0.9966666666666667
+    },
+    {
+      "arm": "nuke_pairs",
+      "side": "in_nuke",
+      "a": "B7713a",
+      "b": "B7714b",
+      "naive_nonoverlap": false,
+      "rollover": false,
+      "shared_s": 3588.0,
+      "shorter_overlap_fraction": 0.9966666666666667
+    },
+    {
+      "arm": "nuke_pairs",
+      "side": "out_nuke",
+      "a": "B7646a",
+      "b": "B7647b",
+      "naive_nonoverlap": false,
+      "rollover": false,
+      "shared_s": 3588.0,
+      "shorter_overlap_fraction": 0.9966666666666667
+    },
+    {
+      "arm": "nuke_pairs",
+      "side": "in_nuke",
+      "a": "B7725a",
+      "b": "B7726b",
+      "naive_nonoverlap": true,
+      "rollover": true,
+      "shared_s": 3588.0,
+      "shorter_overlap_fraction": 0.9966666666666667
+    },
+    {
+      "arm": "nuke_pairs",
+      "side": "out_nuke",
+      "a": "B7652a",
+      "b": "B7653b",
+      "naive_nonoverlap": false,
+      "rollover": false,
+      "shared_s": 2400.0,
+      "shorter_overlap_fraction": 0.6666666666666666
+    },
+    {
+      "arm": "nuke_pairs",
+      "side": "in_nuke",
+      "a": "B7731a",
+      "b": "B7732b",
+      "naive_nonoverlap": true,
+      "rollover": true,
+      "shared_s": 3588.0,
+      "shorter_overlap_fraction": 0.9966666666666667
+    },
+    {
+      "arm": "nuke_pairs",
+      "side": "out_nuke",
+      "a": "B7624a",
+      "b": "B7625b",
+      "naive_nonoverlap": false,
+      "rollover": false,
+      "shared_s": 3588.0,
+      "shorter_overlap_fraction": 0.9966666666666667
+    },
+    {
+      "arm": "nuke_pairs",
+      "side": "in_nuke",
+      "a": "B7733a",
+      "b": "B7734b",
+      "naive_nonoverlap": false,
+      "rollover": false,
+      "shared_s": 3588.0,
+      "shorter_overlap_fraction": 0.9966666666666667
+    },
+    {
+      "arm": "nuke_pairs",
+      "side": "out_nuke",
+      "a": "B7660a",
+      "b": "B7661b",
+      "naive_nonoverlap": true,
+      "rollover": true,
+      "shared_s": 3762.0,
+      "shorter_overlap_fraction": 0.9968203497615262
+    }
+  ],
+  "tier_a": {
+    "PERSISTENT_ASTRO": 22,
+    "UNEXPLAINED_TWIN_FLASH": 13
+  },
+  "strict": {
+    "PERSISTENT_ASTRO": 6
+  },
+  "tier_b_only_unexplained": [
+    {
+      "plate_a": "B5984a",
+      "plate_b": "B5985b",
+      "snr_joint": 5.83
+    }
+  ]
+}
