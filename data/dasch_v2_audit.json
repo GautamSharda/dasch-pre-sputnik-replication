@@ -1,0 +1,88 @@
+{
+  "source_csv": "data/hardened_exposures.csv",
+  "note": "Raw T2_starlike counts prior to SkyBoT asteroid subtraction (which removes 3 known asteroids in Arm 1).",
+  "code_vs_v1_manuscript_discrepancies": {
+    "airmass_matching": "scripts/01_survey_54_patches.py does not enforce |Delta airmass| <= 0.35; 9/241 Arm 1, 2/148 Arm 2, and 4/40 Arm 3 pairs exceed 0.35.",
+    "nuclear_quiet_buffer": "scripts/01_survey_54_patches.py:317 uses range(-7, 8) (>7 d), not >10 d.",
+    "tier2_fwhm_window": "scripts/03_hardened_analysis.py:149 uses 0.50-2.00x median FWHM (matching docs/PROTOCOL.md:35), not 0.55-1.85x.",
+    "undocumented_pair_drop": "scripts/03_hardened_analysis.py:295 excludes pairs where T2_starlike > 10 on either plate (not in docs/PROTOCOL.md; exact share of dropped pairs unverified without cache/platephot).",
+    "shadow_geometry_in_dasch": "scripts/01_survey_54_patches.py uses a conical umbra across 5 exposure epochs and >25 deg sunlit separation (matching docs/PROTOCOL.md), not cylindrical 3-epoch >20 deg."
+  },
+  "arms": {
+    "pre_shadow": {
+      "status_A": "IN_SHADOW",
+      "status_B": "SUNLIT",
+      "n_pairs_total": 241,
+      "n_pairs_d_airmass_gt_0p35": 9,
+      "max_d_airmass": 1.043,
+      "all_pairs_raw_T2": {
+        "n_pairs": 241,
+        "stars_A": 8725,
+        "stars_B": 8901,
+        "T2_A": 94,
+        "T2_B": 100,
+        "T2_rr": 0.94,
+        "T2_perm_p": 0.4086
+      },
+      "airmass_le_0p35_subset_raw_T2": {
+        "n_pairs": 232,
+        "stars_A": 8325,
+        "stars_B": 8469,
+        "T2_A": 89,
+        "T2_B": 99,
+        "T2_rr": 0.899,
+        "T2_perm_p": 0.34
+      }
+    },
+    "post_shadow": {
+      "status_A": "IN_SHADOW",
+      "status_B": "SUNLIT",
+      "n_pairs_total": 148,
+      "n_pairs_d_airmass_gt_0p35": 2,
+      "max_d_airmass": 1.264,
+      "all_pairs_raw_T2": {
+        "n_pairs": 148,
+        "stars_A": 1956,
+        "stars_B": 1980,
+        "T2_A": 13,
+        "T2_B": 3,
+        "T2_rr": 4.3333,
+        "T2_perm_p": 0.9728
+      },
+      "airmass_le_0p35_subset_raw_T2": {
+        "n_pairs": 146,
+        "stars_A": 1915,
+        "stars_B": 1944,
+        "T2_A": 13,
+        "T2_B": 3,
+        "T2_rr": 4.3333,
+        "T2_perm_p": 0.9735
+      }
+    },
+    "nuke": {
+      "status_A": "IN_NUKE",
+      "status_B": "OUT_NUKE",
+      "n_pairs_total": 40,
+      "n_pairs_d_airmass_gt_0p35": 4,
+      "max_d_airmass": 0.584,
+      "all_pairs_raw_T2": {
+        "n_pairs": 40,
+        "stars_A": 959,
+        "stars_B": 942,
+        "T2_A": 12,
+        "T2_B": 10,
+        "T2_rr": 1.2,
+        "T2_perm_p": 0.4393
+      },
+      "airmass_le_0p35_subset_raw_T2": {
+        "n_pairs": 36,
+        "stars_A": 896,
+        "stars_B": 889,
+        "T2_A": 12,
+        "T2_B": 10,
+        "T2_rr": 1.2,
+        "T2_perm_p": 0.4417
+      }
+    }
+  }
+}

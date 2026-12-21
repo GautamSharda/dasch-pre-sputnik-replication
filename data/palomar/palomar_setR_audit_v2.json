@@ -1,0 +1,165 @@
+{
+  "clock_mode": "decimal_hour",
+  "note": "Sample-specific Set R audit (N=5,399 vanishing-star subset); not a direct replication of the ~107,875 POSS-I transient catalog.",
+  "study_window": {
+    "start": "1949-11-19",
+    "end": "1957-04-28",
+    "calendar_days": 2718,
+    "nuclear_window_days": 326
+  },
+  "plates_north_total": 645,
+  "plates_north_empty_in_setR": 93,
+  "plates_north_populated_in_setR": 552,
+  "setR_matched": 5398,
+  "setR_unassigned": 1,
+  "nuclear_audit": {
+    "A1_naive_setR": {
+      "in_events": 49,
+      "in_total": 326,
+      "out_events": 241,
+      "out_total": 2392,
+      "rr": 1.4918412544866735,
+      "z": 2.718764525024421,
+      "p": 0.006552623781588008
+    },
+    "A2_pure_schedule_north": {
+      "in_events": 50,
+      "in_total": 326,
+      "out_events": 262,
+      "out_total": 2392,
+      "rr": 1.4002716245960756,
+      "z": 2.329613773173016,
+      "p": 0.01982657354088244
+    },
+    "A2b_pure_schedule_all_dec": {
+      "in_events": 54,
+      "in_total": 326,
+      "out_events": 314,
+      "out_total": 2392,
+      "rr": 1.2618498690946036,
+      "z": 1.701676915202678,
+      "p": 0.08881595018171085
+    },
+    "A3_obs_days_only": {
+      "in_events": 49,
+      "in_total": 50,
+      "out_events": 241,
+      "out_total": 262,
+      "rr": 1.0653941908713693,
+      "z": 1.5225007923041303,
+      "p": 0.12788364703666016
+    },
+    "A4_per_plate": {
+      "in_count": 812,
+      "in_plates": 108,
+      "in_mean": 7.518518518518518,
+      "out_count": 4572,
+      "out_plates": 535,
+      "out_mean": 8.545794392523364,
+      "irr": 0.8797916464145685,
+      "perm_p_exc": 0.8237176282371763
+    }
+  },
+  "shadow_audit": {
+    "shadow_plates_count": 9,
+    "observed_in_shadow": 63,
+    "geom_frac_all_645": 0.005932474854250753,
+    "expected_all_645": 32.02349926324556,
+    "rr_all_645": 1.9673053054607057,
+    "geom_frac_populated": 0.006931967900347347,
+    "expected_populated": 37.41876272607498,
+    "rr_populated": 1.683647331184976,
+    "sky_coverage_shift_pct": 16.84782608695652,
+    "omit_08L9": {
+      "observed": 25,
+      "expected": 23.52445972999333,
+      "rr": 1.0627236623898053
+    },
+    "fano_factor": 12.54412032061564,
+    "plate_clustered_mc_p_def": 0.9507024648767561,
+    "outer_inner_ratio": 1.4270274156469311,
+    "shadow_plates": [
+      {
+        "plateID": "08L9",
+        "date": "1953-01-09",
+        "ut": "1953-01-09T06:67:00.",
+        "ra": 110.06109,
+        "dec": 17.699264,
+        "sh_frac": 1.0,
+        "setR_count": 38
+      },
+      {
+        "plateID": "08RS",
+        "date": "1949-11-19",
+        "ut": "1949-11-19T06:50:00.",
+        "ra": 49.952384,
+        "dec": 12.441293,
+        "sh_frac": 0.8512,
+        "setR_count": 7
+      },
+      {
+        "plateID": "08L2",
+        "date": "1955-12-10",
+        "ut": "1955-12-10T07:25:00.",
+        "ra": 68.098241,
+        "dec": 18.216097,
+        "sh_frac": 0.6446,
+        "setR_count": 10
+      },
+      {
+        "plateID": "090W",
+        "date": "1955-11-15",
+        "ut": "1955-11-15T06:45:00.",
+        "ra": 49.855086,
+        "dec": 6.4611639,
+        "sh_frac": 0.5785,
+        "setR_count": 7
+      },
+      {
+        "plateID": "0728",
+        "date": "1951-02-03",
+        "ut": "1951-02-03T07:17:00.",
+        "ra": 138.54349,
+        "dec": 23.414394,
+        "sh_frac": 0.5372,
+        "setR_count": 10
+      },
+      {
+        "plateID": "070Q",
+        "date": "1951-11-29",
+        "ut": "1951-11-29T06:65:00.",
+        "ra": 54.114706,
+        "dec": 24.415952,
+        "sh_frac": 0.0909,
+        "setR_count": 9
+      },
+      {
+        "plateID": "08I0",
+        "date": "1951-11-30",
+        "ut": "1951-11-30T05:88:00.",
+        "ra": 56.050137,
+        "dec": 18.549371,
+        "sh_frac": 0.0826,
+        "setR_count": 15
+      },
+      {
+        "plateID": "08RV",
+        "date": "1955-12-11",
+        "ut": "1955-12-11T07:05:00.",
+        "ra": 67.983626,
+        "dec": 12.360439,
+        "sh_frac": 0.0248,
+        "setR_count": 13
+      },
+      {
+        "plateID": "070P",
+        "date": "1954-11-22",
+        "ut": "1954-11-22T06:17:00.",
+        "ra": 47.546803,
+        "dec": 24.563747,
+        "sh_frac": 0.0165,
+        "setR_count": 10
+      }
+    ]
+  }
+}
