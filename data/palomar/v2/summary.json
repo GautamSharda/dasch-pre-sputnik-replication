@@ -1,0 +1,274 @@
+{
+  "provenance": {
+    "vasco_commit": "dca-doherty/VASCO-ML/da491087de97de4e024bb6ba4f7dbe850118e64a",
+    "hill_commit": "donalhill/poss-transients/8f2fde1fa7f5f69d32e1e3f348ae59f247ae9d48",
+    "all_10_inputs_sha256_verified": true
+  },
+  "set_r": {
+    "rows": 5399,
+    "unassigned": 1,
+    "multi_box": 2255,
+    "empty_north_plates": 93,
+    "low_galactic_lat_lt18": 2081,
+    "within_1arcsec_of_vasco": 1874,
+    "distinct_matches": 1874,
+    "discordant_plate_id": 90
+  },
+  "vasco": {
+    "rows": 107875,
+    "represented_plates": 635,
+    "absent_north_plates": [
+      "XE001A",
+      "XE001B",
+      "XE203",
+      "XE357",
+      "XE370",
+      "XE528",
+      "XE544",
+      "XE547",
+      "XE632",
+      "XE876"
+    ],
+    "low_galactic_lat_lt18": 15928,
+    "controls": 63500,
+    "post_sputnik_plates": [
+      "XE115",
+      "XE198"
+    ],
+    "date_shifts_days": {
+      "-829": 1,
+      "-729": 1,
+      "0": 159,
+      "1": 471,
+      "62": 2,
+      "365": 1
+    },
+    "five_large_date_shifts": [
+      {
+        "region": "XE098",
+        "plateID": "07NT",
+        "stsci_ut": "1955-03-16T11:25:00.",
+        "vasco_new_ut": "1955-05-17T07:15",
+        "shift_days": 62,
+        "hill_mid_ut": "1955-05-17 07:38:45.494353002",
+        "hill_time_source": "header+label+log_time+survey_clock",
+        "label_num": "1425.0",
+        "label_human_checked": "True",
+        "label_offset_days": "62.0",
+        "palomar_log_offset_days": "1.0",
+        "label_vs_log_agree": false,
+        "n_candidates": 355
+      },
+      {
+        "region": "XE128",
+        "plateID": "07PB",
+        "stsci_ut": "1955-02-13T09:23:00.",
+        "vasco_new_ut": "1953-02-14T09:14",
+        "shift_days": -729,
+        "hill_mid_ut": "1953-02-14 09:33:03.086658330",
+        "hill_time_source": "header+label+survey_clock",
+        "label_num": "673.0",
+        "label_human_checked": "True",
+        "label_offset_days": "-729.0",
+        "palomar_log_offset_days": "1.0",
+        "label_vs_log_agree": false,
+        "n_candidates": 234
+      },
+      {
+        "region": "XE217",
+        "plateID": "082U",
+        "stsci_ut": "1952-08-22T05:53:00.",
+        "vasco_new_ut": "1950-05-16T05:03:00",
+        "shift_days": -829,
+        "hill_mid_ut": "1950-05-16 05:53:30.955781502",
+        "hill_time_source": "header+label+survey_clock",
+        "label_num": "115.0",
+        "label_human_checked": "True",
+        "label_offset_days": "-829.0",
+        "palomar_log_offset_days": "-829.0",
+        "label_vs_log_agree": true,
+        "n_candidates": 174
+      },
+      {
+        "region": "XE498",
+        "plateID": "08WU",
+        "stsci_ut": "1954-03-31T08:80:00.",
+        "vasco_new_ut": "1954-06-01T04:48:00",
+        "shift_days": 62,
+        "hill_mid_ut": "1954-06-01 05:10:22.588763460",
+        "hill_time_source": "header+label+log_time+survey_clock",
+        "label_num": "1079.0",
+        "label_human_checked": "True",
+        "label_offset_days": "62.0",
+        "palomar_log_offset_days": "62.0",
+        "label_vs_log_agree": true,
+        "n_candidates": 256
+      },
+      {
+        "region": "XE603",
+        "plateID": "0A2J",
+        "stsci_ut": "1953-01-01T08:72:00.",
+        "vasco_new_ut": "1954-01-01T08:43:00",
+        "shift_days": 365,
+        "hill_mid_ut": "1954-01-01 09:05:41.751577200",
+        "hill_time_source": "header+label+own_asteroids",
+        "label_num": "933.0",
+        "label_human_checked": "True",
+        "label_offset_days": "365.0",
+        "palomar_log_offset_days": "365.0",
+        "label_vs_log_agree": true,
+        "n_candidates": 22
+      }
+    ],
+    "disputed_XE098_XE128_nb_sensitivity": {
+      "US_days_0_2": {
+        "adjusted": 1.0071,
+        "ci95": [
+          0.7456,
+          1.3603
+        ]
+      },
+      "US_days_pm1": {
+        "adjusted": 1.1398,
+        "ci95": [
+          0.922,
+          1.4091
+        ]
+      }
+    },
+    "d9_threshold": 0.780376,
+    "d9_plate_fano_factor": 171.57,
+    "d9_zero_plates": 175,
+    "d9_top5_plates": [
+      {
+        "region": "XE564",
+        "d9": 806,
+        "total": 1148,
+        "d9_pct": 70.2
+      },
+      {
+        "region": "XE435",
+        "d9": 635,
+        "total": 1218,
+        "d9_pct": 52.1
+      },
+      {
+        "region": "XE499",
+        "d9": 494,
+        "total": 799,
+        "d9_pct": 61.8
+      },
+      {
+        "region": "XE476",
+        "d9": 438,
+        "total": 510,
+        "d9_pct": 85.9
+      },
+      {
+        "region": "XE524",
+        "d9": 347,
+        "total": 4166,
+        "d9_pct": 8.3
+      }
+    ],
+    "d9_top5_share_pct": 25.21
+  },
+  "shadow_density_placebo_cv": {
+    "n_draws": 1000,
+    "n_training_plates": 562,
+    "n_masks": 6,
+    "median": 0.9941,
+    "iqr": [
+      0.9229,
+      1.0619
+    ],
+    "p95_band": [
+      0.7334,
+      1.211
+    ]
+  },
+  "taurus_perseus_sparsity": {
+    "XE472": {
+      "n": 13,
+      "ebv": 0.395,
+      "completeness": 0.629
+    },
+    "XE532": {
+      "n": 12,
+      "ebv": 0.258,
+      "completeness": 0.61
+    },
+    "survey_median_n": 131,
+    "survey_mean_n": 169.88,
+    "unshadowed_neighbors_within_9deg_count": 9,
+    "neighbors_median_n": 18,
+    "neighbors_mean_n": 60.78,
+    "neighbors_le_35": 7,
+    "neighbors": [
+      {
+        "region": "XE411",
+        "sep_deg": 8.34,
+        "n": 5,
+        "completeness": 0.691,
+        "ebv": 0.234
+      },
+      {
+        "region": "XE471",
+        "sep_deg": 5.87,
+        "n": 7,
+        "completeness": 0.667,
+        "ebv": 0.199
+      },
+      {
+        "region": "XE591",
+        "sep_deg": 8.48,
+        "n": 15,
+        "completeness": 0.68,
+        "ebv": 0.072
+      },
+      {
+        "region": "XE531",
+        "sep_deg": 5.97,
+        "n": 16,
+        "completeness": 0.687,
+        "ebv": 0.188
+      },
+      {
+        "region": "XE592",
+        "sep_deg": 6.0,
+        "n": 18,
+        "completeness": 0.841,
+        "ebv": 0.093
+      },
+      {
+        "region": "XE593",
+        "sep_deg": 8.48,
+        "n": 19,
+        "completeness": 0.5,
+        "ebv": 0.157
+      },
+      {
+        "region": "XE412",
+        "sep_deg": 6.0,
+        "n": 32,
+        "completeness": 0.75,
+        "ebv": 0.171
+      },
+      {
+        "region": "XE473",
+        "sep_deg": 5.87,
+        "n": 73,
+        "completeness": 0.795,
+        "ebv": 0.364
+      },
+      {
+        "region": "XE533",
+        "sep_deg": 5.97,
+        "n": 362,
+        "completeness": 0.553,
+        "ebv": 0.256
+      }
+    ]
+  },
+  "changed_72h_vs_days_0_2": 26
+}

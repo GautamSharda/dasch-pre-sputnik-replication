@@ -4,3 +4,7 @@ __pycache__/
 *.pyc
 .DS_Store
 *.tmp
+
+# Compiled C binaries (built automatically from *.c sources)
+scripts/palomar/v2_shadow_geom
+scripts/hdap/extract_fits

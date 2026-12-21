@@ -1,0 +1,13 @@
+arm,tier,selection,pairs,a,b,ratio,low,high,undefined,paired_tail
+shadow,A,all,50,12,15,0.8,0.272727,2.6,1,0.427795
+shadow,A,unexplained,50,4,8,0.5,0.076923,3.0,53,0.328125
+shadow,A,unexplained_extra,50,0,0,,,,10000,
+shadow,B_inclusive,all,50,24,31,0.774194,0.313433,2.0,0,0.406082
+shadow,B_inclusive,unexplained,50,10,13,0.769231,0.214286,5.333333,19,0.47168
+shadow,B_inclusive,unexplained_extra,50,1,0,,,,10000,1.0
+in_nuke,A,all,7,2,6,0.333333,0.0,0.5,27,1.0
+in_nuke,A,unexplained,7,0,1,0.0,0.0,0.0,3358,1.0
+in_nuke,A,unexplained_extra,7,0,0,,,,10000,
+in_nuke,B_inclusive,all,7,4,7,0.571429,0.333333,0.857143,0,1.0
+in_nuke,B_inclusive,unexplained,7,0,1,0.0,0.0,0.0,3358,1.0
+in_nuke,B_inclusive,unexplained_extra,7,0,0,,,,10000,

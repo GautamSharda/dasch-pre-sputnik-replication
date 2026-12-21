@@ -1,0 +1,9 @@
+side,tier,twins,matches,unexplained,passing_extra,passing_unexplained
+shadow,A,50,12,4,2,0
+shadow,B_only,50,12,6,4,1
+sunlit,A,50,15,8,1,0
+sunlit,B_only,50,16,5,2,0
+in_nuke,A,7,2,0,0,0
+in_nuke,B_only,7,2,0,2,0
+out_nuke,A,7,6,1,3,0
+out_nuke,B_only,7,1,0,0,0

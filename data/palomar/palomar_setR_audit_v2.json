@@ -1,0 +1,154 @@
+{
+  "clock_mode": "decimal_hour",
+  "precess_j2000": false,
+  "scope_note": "Set R (N=5,399 vanishing-star subset) is a selection/clustering stress test, NOT a direct replication of the 107,875-object VASCO catalog.",
+  "plates_north_total": 645,
+  "plates_north_populated": 552,
+  "plates_north_empty": 93,
+  "sky_coverage_shift_pct": 16.848,
+  "setR_matched": 5398,
+  "setR_unassigned": 1,
+  "setR_multi_box_ambiguous": 2255,
+  "nuclear_stsci_log": {
+    "A1_naive_setR": {
+      "in_events": 49,
+      "in_total": 326,
+      "out_events": 241,
+      "out_total": 2392,
+      "rr": 1.4918412544866735,
+      "z": 2.718764525024421,
+      "p": 0.0065526237815880075
+    },
+    "A2_pure_schedule_north": {
+      "in_events": 50,
+      "in_total": 326,
+      "out_events": 262,
+      "out_total": 2392,
+      "rr": 1.4002716245960756,
+      "z": 2.329613773173016,
+      "p": 0.019826573540882436
+    },
+    "A2b_pure_schedule_all_dec": {
+      "in_events": 54,
+      "in_total": 326,
+      "out_events": 314,
+      "out_total": 2392,
+      "rr": 1.2618498690946036,
+      "z": 1.701676915202678,
+      "p": 0.08881595018171085
+    },
+    "A3_obs_days_only": {
+      "in_events": 49,
+      "in_total": 50,
+      "out_events": 241,
+      "out_total": 262,
+      "rr": 1.0653941908713693,
+      "z": 1.5225007923041303,
+      "p": 0.12788364703666016
+    },
+    "A4_per_plate": {
+      "in_count": 812,
+      "in_plates": 108,
+      "out_count": 4572,
+      "out_plates": 535,
+      "irr": 0.8797916464145685
+    }
+  },
+  "shadow_setR": {
+    "shadow_plates_count": 9,
+    "observed_in_shadow": 63,
+    "expected_all_645": 32.0235,
+    "rr_all_645": 1.9673,
+    "expected_populated_552": 37.4188,
+    "rr_populated_552": 1.6836,
+    "omit_08L9": {
+      "observed": 25,
+      "expected": 23.5245,
+      "rr": 1.0627
+    },
+    "fano_factor": 12.544,
+    "shadow_plates": [
+      {
+        "plateID": "08L9",
+        "region": "XE422",
+        "date": "1953-01-09",
+        "ut": "1953-01-09T06:67:00.",
+        "sh_frac": 1.0,
+        "setR_count": 38,
+        "obs_in_shadow": 38
+      },
+      {
+        "plateID": "08RS",
+        "region": "XE472",
+        "date": "1949-11-19",
+        "ut": "1949-11-19T06:50:00.",
+        "sh_frac": 0.8512,
+        "setR_count": 7,
+        "obs_in_shadow": 6
+      },
+      {
+        "plateID": "08L2",
+        "region": "XE415",
+        "date": "1955-12-10",
+        "ut": "1955-12-10T07:25:00.",
+        "sh_frac": 0.6446,
+        "setR_count": 10,
+        "obs_in_shadow": 7
+      },
+      {
+        "plateID": "090W",
+        "region": "XE532",
+        "date": "1955-11-15",
+        "ut": "1955-11-15T06:45:00.",
+        "sh_frac": 0.5785,
+        "setR_count": 7,
+        "obs_in_shadow": 4
+      },
+      {
+        "plateID": "0728",
+        "region": "XE369",
+        "date": "1951-02-03",
+        "ut": "1951-02-03T07:17:00.",
+        "sh_frac": 0.5372,
+        "setR_count": 10,
+        "obs_in_shadow": 6
+      },
+      {
+        "plateID": "070Q",
+        "region": "XE356",
+        "date": "1951-11-29",
+        "ut": "1951-11-29T06:65:00.",
+        "sh_frac": 0.0909,
+        "setR_count": 9,
+        "obs_in_shadow": 2
+      },
+      {
+        "plateID": "08I0",
+        "region": "XE413",
+        "date": "1951-11-30",
+        "ut": "1951-11-30T05:88:00.",
+        "sh_frac": 0.0826,
+        "setR_count": 15,
+        "obs_in_shadow": 0
+      },
+      {
+        "plateID": "08RV",
+        "region": "XE475",
+        "date": "1955-12-11",
+        "ut": "1955-12-11T07:05:00.",
+        "sh_frac": 0.0248,
+        "setR_count": 13,
+        "obs_in_shadow": 0
+      },
+      {
+        "plateID": "070P",
+        "region": "XE355",
+        "date": "1954-11-22",
+        "ut": "1954-11-22T06:17:00.",
+        "sh_frac": 0.0165,
+        "setR_count": 10,
+        "obs_in_shadow": 0
+      }
+    ]
+  }
+}

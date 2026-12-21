@@ -1,0 +1,3 @@
+input,candidates,positive_days,in_days,out_days,in_score,out_score,ratio,permutation_p,d9_n,d9_shadow
+distributed_zip,99933,276,26,344,4901.1561,34552.9774,1.876714,0.0189,9994,22
+release_scores_log_dates,99933,276,26,344,4528.1836,32527.5634,1.841864,0.0214,9994,31

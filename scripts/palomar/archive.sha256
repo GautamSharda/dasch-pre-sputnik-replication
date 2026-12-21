@@ -1,0 +1,14 @@
+# Pinned SHA-256 manifest for external Palomar POSS-I v2 audit inputs
+# Upstream repositories:
+#   VASCO-ML (v2.0.0):       dca-doherty/VASCO-ML @ da491087de97de4e024bb6ba4f7dbe850118e64a
+#   Hill (v1.4 calibration): donalhill/poss-transients @ 8f2fde1fa7f5f69d32e1e3f348ae59f247ae9d48
+1bcc450108aaad1a50776e3852ccef2b40235dfcc648ba3a35713e5e6f852b2d  vasco_catalog_v2.0.0.csv
+3cc879af1edd8d0a401663bd00505dcc8b93785d676deab0c81b09f79bfdf8ea  alina_control_sample_v2.0.0.csv
+7a2e71827bcf3780e71b6121fe923886718d7deb2f661efcbf54e54b887be177  merged_validation_data_2.csv
+da600c77bf84184591ac4ce3abbf61e34dcf8b7434534dd1e68a2dcb58b6e7a7  poss_i_observing_dates_strict.csv
+bfdce719631682c86a6a2456a689b7ad32c56333a52560ceebf2842b748c8694  nuclear_tests_1949_1957.csv
+47ed006dcb5c337659507e5ebed3295d3bd047d66a112ddf5d035ad1003a14df  scored_catalog.zip
+f19d7e2aff817becebbdab105d5df30f2403ebf5a1aa7ec91911f06449965e15  plate_times_all.csv
+3b70d4546aae88f644826cefb0bbba043a9a60f321b9a06f4e1a8d4ac7bd3822  plate_depth.csv
+9d9945a8dae26e3bee8dbbd70c7119030a709887ff36a4d85637082cd40f8db1  plate_dust.csv
+73f6572d1ab6b14f824a248fde97764a2a2e52751b9f0c552312568f0a46c056  us_shot_times.csv

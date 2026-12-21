@@ -1,10 +1,15 @@
 #!/usr/bin/env python3
 """
 03_fetch_palomar_cutouts.py
-Pulls 6 real raw Palomar POSS-I Red (E) and Blue (O) 3'x3' FITS cutouts directly from
-STScI MAST DSS for 3 Set R objects on fully-shadowed plate 08L9 (1953-01-09) and
-3 Set R objects on sunlit burst plates (including 1952-07-19 plate 07WD & 1953-01-10 plate 08BW),
-and renders a side-by-side Red vs Blue inspection PNG!
+Pulls 6 real raw Palomar POSS-I Red (E) and Blue (O) 2.5'x2.5' FITS cutouts directly from
+STScI MAST DSS for 3 Set R objects on fully-shadowed plate 08L9/XE422 (1953-01-09) and
+3 additional Set R objects (`SU_SetR_1`..`3`).
+
+v2 Audit Note: In v1.0.2, `SU_SetR_1` was queried near `(49.95, 12.44)` — the center of
+plate `08RS/XE472` (`1949-11-19`), which is actually 98.6% obscured by Earth's shadow rather
+than sunlit. Coordinates are kept unchanged here so the archived FITS files remain reproducible;
+v2 figures (`figures/fig6_palomar_red_cutouts_v2.png`) and `data/palomar/v2/cutouts.csv`
+explicitly report the true FITS header plate ID and modeled obscuration of every cutout.
 """
 
 import math

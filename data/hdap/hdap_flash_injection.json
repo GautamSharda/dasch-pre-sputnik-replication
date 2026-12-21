@@ -1,0 +1,238 @@
+{
+  "B5113a_B5114b": {
+    "med_fwhm_a": 10.22,
+    "med_fwhm_b": 11.13,
+    "n_injected": 80,
+    "regimes": {
+      "stellar_1p0x": {
+        "1.5": {
+          "med_meas_snr": 4.41,
+          "med_min_fwhm_ratio": 0.41,
+          "rec_tierB": 0.013,
+          "rec_tierA": 0.0,
+          "rec_strict": 0.0
+        },
+        "2.5": {
+          "med_meas_snr": 4.96,
+          "med_min_fwhm_ratio": 0.58,
+          "rec_tierB": 0.225,
+          "rec_tierA": 0.138,
+          "rec_strict": 0.037
+        },
+        "4.0": {
+          "med_meas_snr": 6.65,
+          "med_min_fwhm_ratio": 0.72,
+          "rec_tierB": 0.762,
+          "rec_tierA": 0.738,
+          "rec_strict": 0.512
+        },
+        "6.5": {
+          "med_meas_snr": 10.05,
+          "med_min_fwhm_ratio": 0.81,
+          "rec_tierB": 0.912,
+          "rec_tierA": 0.912,
+          "rec_strict": 0.787
+        },
+        "10.0": {
+          "med_meas_snr": 14.83,
+          "med_min_fwhm_ratio": 0.87,
+          "rec_tierB": 0.95,
+          "rec_tierA": 0.95,
+          "rec_strict": 0.838
+        }
+      },
+      "moderate_0p70x": {
+        "1.5": {
+          "med_meas_snr": 0.0,
+          "med_min_fwhm_ratio": 0.0,
+          "rec_tierB": 0.0,
+          "rec_tierA": 0.0,
+          "rec_strict": 0.0
+        },
+        "2.5": {
+          "med_meas_snr": 4.57,
+          "med_min_fwhm_ratio": 0.44,
+          "rec_tierB": 0.062,
+          "rec_tierA": 0.025,
+          "rec_strict": 0.0
+        },
+        "4.0": {
+          "med_meas_snr": 5.89,
+          "med_min_fwhm_ratio": 0.5,
+          "rec_tierB": 0.5,
+          "rec_tierA": 0.475,
+          "rec_strict": 0.05
+        },
+        "6.5": {
+          "med_meas_snr": 8.88,
+          "med_min_fwhm_ratio": 0.59,
+          "rec_tierB": 0.787,
+          "rec_tierA": 0.787,
+          "rec_strict": 0.312
+        },
+        "10.0": {
+          "med_meas_snr": 13.21,
+          "med_min_fwhm_ratio": 0.64,
+          "rec_tierB": 0.912,
+          "rec_tierA": 0.912,
+          "rec_strict": 0.7
+        }
+      },
+      "brief_glint_0p45x": {
+        "1.5": {
+          "med_meas_snr": 0.0,
+          "med_min_fwhm_ratio": 0.0,
+          "rec_tierB": 0.0,
+          "rec_tierA": 0.0,
+          "rec_strict": 0.0
+        },
+        "2.5": {
+          "med_meas_snr": 0.0,
+          "med_min_fwhm_ratio": 0.0,
+          "rec_tierB": 0.0,
+          "rec_tierA": 0.0,
+          "rec_strict": 0.0
+        },
+        "4.0": {
+          "med_meas_snr": 4.81,
+          "med_min_fwhm_ratio": 0.4,
+          "rec_tierB": 0.037,
+          "rec_tierA": 0.025,
+          "rec_strict": 0.0
+        },
+        "6.5": {
+          "med_meas_snr": 6.78,
+          "med_min_fwhm_ratio": 0.41,
+          "rec_tierB": 0.362,
+          "rec_tierA": 0.362,
+          "rec_strict": 0.0
+        },
+        "10.0": {
+          "med_meas_snr": 9.63,
+          "med_min_fwhm_ratio": 0.44,
+          "rec_tierB": 0.637,
+          "rec_tierA": 0.637,
+          "rec_strict": 0.0
+        }
+      }
+    }
+  },
+  "B7807a_B7808b": {
+    "med_fwhm_a": 12.62,
+    "med_fwhm_b": 14.13,
+    "n_injected": 80,
+    "regimes": {
+      "stellar_1p0x": {
+        "1.5": {
+          "med_meas_snr": 4.65,
+          "med_min_fwhm_ratio": 0.56,
+          "rec_tierB": 0.013,
+          "rec_tierA": 0.0,
+          "rec_strict": 0.0
+        },
+        "2.5": {
+          "med_meas_snr": 4.64,
+          "med_min_fwhm_ratio": 0.57,
+          "rec_tierB": 0.338,
+          "rec_tierA": 0.188,
+          "rec_strict": 0.062
+        },
+        "4.0": {
+          "med_meas_snr": 6.6,
+          "med_min_fwhm_ratio": 0.69,
+          "rec_tierB": 0.912,
+          "rec_tierA": 0.887,
+          "rec_strict": 0.762
+        },
+        "6.5": {
+          "med_meas_snr": 9.94,
+          "med_min_fwhm_ratio": 0.79,
+          "rec_tierB": 1.0,
+          "rec_tierA": 0.988,
+          "rec_strict": 0.988
+        },
+        "10.0": {
+          "med_meas_snr": 14.59,
+          "med_min_fwhm_ratio": 0.84,
+          "rec_tierB": 1.0,
+          "rec_tierA": 1.0,
+          "rec_strict": 1.0
+        }
+      },
+      "moderate_0p70x": {
+        "1.5": {
+          "med_meas_snr": 0.0,
+          "med_min_fwhm_ratio": 0.0,
+          "rec_tierB": 0.0,
+          "rec_tierA": 0.0,
+          "rec_strict": 0.0
+        },
+        "2.5": {
+          "med_meas_snr": 4.63,
+          "med_min_fwhm_ratio": 0.43,
+          "rec_tierB": 0.138,
+          "rec_tierA": 0.062,
+          "rec_strict": 0.0
+        },
+        "4.0": {
+          "med_meas_snr": 6.03,
+          "med_min_fwhm_ratio": 0.5,
+          "rec_tierB": 0.725,
+          "rec_tierA": 0.7,
+          "rec_strict": 0.025
+        },
+        "6.5": {
+          "med_meas_snr": 9.18,
+          "med_min_fwhm_ratio": 0.57,
+          "rec_tierB": 0.975,
+          "rec_tierA": 0.975,
+          "rec_strict": 0.212
+        },
+        "10.0": {
+          "med_meas_snr": 13.75,
+          "med_min_fwhm_ratio": 0.61,
+          "rec_tierB": 1.0,
+          "rec_tierA": 1.0,
+          "rec_strict": 0.762
+        }
+      },
+      "brief_glint_0p45x": {
+        "1.5": {
+          "med_meas_snr": 0.0,
+          "med_min_fwhm_ratio": 0.0,
+          "rec_tierB": 0.0,
+          "rec_tierA": 0.0,
+          "rec_strict": 0.0
+        },
+        "2.5": {
+          "med_meas_snr": 0.0,
+          "med_min_fwhm_ratio": 0.0,
+          "rec_tierB": 0.0,
+          "rec_tierA": 0.0,
+          "rec_strict": 0.0
+        },
+        "4.0": {
+          "med_meas_snr": 6.0,
+          "med_min_fwhm_ratio": 0.42,
+          "rec_tierB": 0.037,
+          "rec_tierA": 0.037,
+          "rec_strict": 0.0
+        },
+        "6.5": {
+          "med_meas_snr": 7.66,
+          "med_min_fwhm_ratio": 0.41,
+          "rec_tierB": 0.4,
+          "rec_tierA": 0.4,
+          "rec_strict": 0.0
+        },
+        "10.0": {
+          "med_meas_snr": 10.96,
+          "med_min_fwhm_ratio": 0.42,
+          "rec_tierB": 0.95,
+          "rec_tierA": 0.95,
+          "rec_strict": 0.0
+        }
+      }
+    }
+  }
+}

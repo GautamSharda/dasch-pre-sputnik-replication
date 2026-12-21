@@ -1,0 +1,64 @@
+{
+  "window": "1949-11-19 to 1957-04-28 (2,718 calendar days)",
+  "possi_e_total": 937,
+  "possi_e_win_north_plates": 643,
+  "possi_e_win_north_days": 312,
+  "setR_total": 5399,
+  "setR_matched": 5398,
+  "setR_obs_days_with_ge1": 290,
+  "nuclear": {
+    "naive_2718_setR": {
+      "in_num": 49,
+      "in_den": 326,
+      "out_num": 241,
+      "out_den": 2392,
+      "rr": 1.492,
+      "z": 2.72,
+      "p": 0.0066
+    },
+    "pure_schedule_north": {
+      "in_num": 50,
+      "in_den": 326,
+      "out_num": 262,
+      "out_den": 2392,
+      "rr": 1.4,
+      "z": 2.33,
+      "p": 0.0198
+    },
+    "obs_days_only_binary": {
+      "in_num": 49,
+      "in_den": 50,
+      "out_num": 241,
+      "out_den": 262,
+      "rr": 1.065,
+      "z": 1.52,
+      "p": 0.1279
+    },
+    "per_plate_rate": {
+      "in_sum": 812,
+      "in_plates": 108,
+      "in_mean": 7.52,
+      "out_sum": 4572,
+      "out_plates": 535,
+      "out_mean": 8.55,
+      "irr": 0.88,
+      "p_exc": 0.8237
+    }
+  },
+  "shadow": {
+    "n_north_plates": 645,
+    "n_shadow_intersecting_plates": 10,
+    "geom_shadow_frac_pct": 0.662,
+    "expected_uniform": 35.8,
+    "observed_in_shadow": 64,
+    "observed_frac_pct": 1.186,
+    "naive_rr": 1.79,
+    "plate_clustered_p_def": 0.9307,
+    "fano_var_over_mean": 12.5,
+    "edge_to_center_ratio": 1.43,
+    "inner_density_deg2": 98.28,
+    "outer_density_deg2": 140.25,
+    "plate_08L9_1953_01_09_shadow_100pct": 38,
+    "plate_08BW_1953_01_10_burst_max": 94
+  }
+}

@@ -1,0 +1,125 @@
+{
+  "replacements": [
+    {
+      "pair_id": "NK_ECL_135_mf_mf40574",
+      "in_plate": "mf40574",
+      "in_T2": 0,
+      "old_out_plate": "mf40556",
+      "old_gap_d": 9,
+      "old_out_T2": 1,
+      "new_out_plate": "mf40479",
+      "new_out_date": "1953-01-19",
+      "new_gap_d": 57,
+      "new_out_lim": 17.204,
+      "new_out_stars": 56,
+      "new_out_T0": 1,
+      "new_out_T2": 1,
+      "new_out_T2c": 1
+    },
+    {
+      "pair_id": "NK_ECL_210_rb_rb14500",
+      "in_plate": "rb14500",
+      "in_T2": 0,
+      "old_out_plate": "rb14471",
+      "old_gap_d": 9,
+      "old_out_T2": 0,
+      "new_out_plate": "rb14964",
+      "new_out_date": "1947-03-31",
+      "new_gap_d": 250,
+      "new_out_lim": 15.595,
+      "new_out_stars": 5,
+      "new_out_T0": 20,
+      "new_out_T2": 7,
+      "new_out_T2c": 6
+    },
+    {
+      "pair_id": "NK_ECL_300_b_b71007",
+      "in_plate": "b71007",
+      "in_T2": 3,
+      "old_out_plate": "b70929",
+      "old_gap_d": 8,
+      "old_out_T2": 7,
+      "new_out_plate": "b71539",
+      "new_out_date": "1946-04-06",
+      "new_gap_d": 85,
+      "new_out_lim": 14.898,
+      "new_out_stars": 16,
+      "new_out_T0": 1,
+      "new_out_T2": 0,
+      "new_out_T2c": 0
+    },
+    {
+      "pair_id": "NK_ECL_335_rb_rb16987",
+      "in_plate": "rb16987",
+      "in_T2": 1,
+      "old_out_plate": "rb16980",
+      "old_gap_d": 10,
+      "old_out_T2": 0,
+      "new_out_plate": "rb16519",
+      "new_out_date": "1949-10-13",
+      "new_gap_d": 45,
+      "new_out_lim": 14.95,
+      "new_out_stars": 12,
+      "new_out_T0": 7,
+      "new_out_T2": 0,
+      "new_out_T2c": 0
+    },
+    {
+      "pair_id": "NK_ECL_340_ir_ir11751",
+      "in_plate": "ir11751",
+      "in_T2": 0,
+      "old_out_plate": "ir12195",
+      "old_gap_d": 9,
+      "old_out_T2": 0,
+      "new_out_plate": null
+    }
+  ],
+  "T_stars_bright": {
+    "n": 39,
+    "sum_A": 935,
+    "sum_B": 918,
+    "rr": 1.019,
+    "ci95": [
+      0.972,
+      1.074
+    ],
+    "undef": 0,
+    "exact_p_exc": 0.2451
+  },
+  "T0_all_unm": {
+    "n": 39,
+    "sum_A": 113,
+    "sum_B": 107,
+    "rr": 1.056,
+    "ci95": [
+      0.526,
+      2.103
+    ],
+    "undef": 0,
+    "exact_p_exc": 0.4432
+  },
+  "T2_starlike": {
+    "n": 39,
+    "sum_A": 12,
+    "sum_B": 10,
+    "rr": 1.2,
+    "ci95": [
+      0.222,
+      10.0
+    ],
+    "undef": 154,
+    "exact_p_exc": 0.4668
+  },
+  "T2c_nobit25": {
+    "n": 39,
+    "sum_A": 5,
+    "sum_B": 8,
+    "rr": 0.625,
+    "ci95": [
+      0.0,
+      5.0
+    ],
+    "undef": 449,
+    "exact_p_exc": 0.6875
+  }
+}

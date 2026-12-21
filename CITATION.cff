@@ -2,9 +2,9 @@ cff-version: 1.2.0
 message: "If you use this three-archive audit, dataset, code, or manuscript, please cite it as below."
 type: software
 title: "A Three-Archive Pre-Sputnik Audit of the Earth's-Shadow Transient Deficit and Nuclear-Test Correlation Across Palomar (POSS-I), Harvard (DASCH DR7), and Heidelberg Simultaneous Twin-Tube (HDAP) Glass Plates"
-version: 1.0.2
+version: 2.0.0
 doi: 10.5281/zenodo.25451744
-date-released: 2026-12-20
+date-released: 2026-12-21
 license: MIT
 authors:
   - family-names: "Sharda"
@@ -24,9 +24,12 @@ keywords:
   - pre-Sputnik
   - replication
 abstract: >-
-  Three-archive, two-continent forensic audit and pre-registered replication of claimed
-  pre-Sputnik Earth's-shadow optical transient deficits and atmospheric nuclear-test
-  correlations across Palomar POSS-I (vetted Set R and STScI plate schedule), Harvard
-  Observatory DASCH DR7 (858 clean matched exposures), and Heidelberg Observatory's
-  simultaneous twin-tube 16-inch Bruce Double Astrograph (228 clean plates, eliminating
-  99.7% of 13,132 single-plate emulsion flaws down to zero unexplained star-like flashes).
+  Version 2 zero-dependency three-archive audit of claimed pre-Sputnik Earth's-shadow
+  optical transient deficits and atmospheric nuclear-test correlations across the full
+  107,875-candidate Palomar POSS-I catalog (VASCO-ML v2.0.0 + Hill v1.4 calibrated plate
+  times, J2000 21-bin solar-disc geometry, gnomonic density-matched placebo CV, and
+  month-clustered NB2/Poisson regressions), Harvard Observatory DASCH DR7 (858 clean
+  matched exposures with J2000 precession audit and live >10 d nuclear-window rematch),
+  and Heidelberg Observatory's simultaneous twin-tube 16-inch Bruce Double Astrograph
+  (228 clean plates with exact unmasked shutter overlap, Legacy DR10 halo resolution of
+  B5984a/b, and 2,400-source real FITS synthetic flash injection/recovery curves).
