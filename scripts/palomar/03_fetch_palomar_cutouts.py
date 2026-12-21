@@ -1,10 +1,9 @@
 #!/usr/bin/env python3
 """
 03_fetch_palomar_cutouts.py
-Pulls 6 real raw Palomar POSS-I Red (E) and Blue (O) 3'x3' FITS cutouts directly from
-STScI MAST DSS for 3 Set R objects on fully-shadowed plate 08L9 (1953-01-09) and
-3 Set R objects on sunlit burst plates (including 1952-07-19 plate 07WD & 1953-01-10 plate 08BW),
-and renders a side-by-side Red vs Blue inspection PNG!
+Fetch six pairs of 2.5 arcmin DSS cutouts at the historical Set R positions.
+The original file prefixes identify targets, not illumination. In particular
+SU_SetR_1 is on XE472. See the header-based audit in scripts/v2/shadow.py.
 """
 
 import math
@@ -107,10 +106,8 @@ def save_png(path, w, h, pix):
 
 
 def main():
-    # 3 targets on 100%-shadowed plate 08L9 (1953-01-09, ra=110.06, dec=+17.70)
-    # 3 targets on sunlit burst plate 08BW (1953-01-10, ra=94.7?, let's pick near 07WD 1952-07-19 & 08L9)
+    # Keep the historical coordinates and cache names for reproducibility.
     sh_pts = get_setR_near(110.06, 17.70, 3)
-    # Also find center of 08BW and 07WD from SurveyPlateList.txt
     su_pts = get_setR_near(49.95, 12.44, 1) + get_setR_near(200.0, 30.0, 2)
     targets = [(f"SH_08L9_{i+1}", ra, dec) for i, (ra, dec) in enumerate(sh_pts)] + \
               [(f"SU_SetR_{i+1}", ra, dec) for i, (ra, dec) in enumerate(su_pts)]

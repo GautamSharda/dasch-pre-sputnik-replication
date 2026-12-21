@@ -24,9 +24,8 @@ keywords:
   - pre-Sputnik
   - replication
 abstract: >-
-  Three-archive, two-continent forensic audit and pre-registered replication of claimed
-  pre-Sputnik Earth's-shadow optical transient deficits and atmospheric nuclear-test
-  correlations across Palomar POSS-I (vetted Set R and STScI plate schedule), Harvard
-  Observatory DASCH DR7 (858 clean matched exposures), and Heidelberg Observatory's
-  simultaneous twin-tube 16-inch Bruce Double Astrograph (228 clean plates, eliminating
-  99.7% of 13,132 single-plate emulsion flaws down to zero unexplained star-like flashes).
+  The v1.0.2 release records a study of candidate optical transients in
+  photographic archives. It includes a Palomar Set R and observing-log
+  analysis, paired Harvard DASCH DR7 records and Heidelberg Bruce
+  twin-tube coincidences. The release DOI identifies the historical
+  baseline. Cite the specific code revision for subsequent analyses.

@@ -1,27 +1,20 @@
 #!/usr/bin/env python3
 """
 02_audit_palomar_setR.py
-Direct independent audit of Palomar POSS-I using:
-  - Official STScI SurveyPlateList.txt (exact Palomar POSS-I E plate schedule & footprints)
-  - Public VASCO Set R (5,399 cleanest vetted Palomar red candidates from SVO CAB)
-  - Exact 1949-1957 atmospheric nuclear-test dates (+/-1 day window)
-
-Tests:
-  A1. Naive 2,718-day calendar-day nuclear correlation on Set R (reproducing Bruehl/Doherty design)
-  A2. Pure Palomar telescope-schedule nuclear correlation (ZERO transient data!)
-  A3. Properly normalized nuclear correlation restricted to actual Palomar observing days / plates!
-  B1. Exact 3D topocentric Earth's-shadow test on Set R (naive Poisson vs plate-level overdispersion)
-  B2. Plate-level count distribution (Fano factor, top outlier plates, radial edge gradient)
+Set R selection diagnostic on the original STScI dates and repository test list.
+Use --legacy-clock to reproduce the v1.0.2 timestamp error. For corrected dates,
+the full catalogue, exposure integration and clustered intervals run python -m scripts.v2.
 """
 
-import json
+import argparse
+import ast
 import math
 import os
 import random
 import re
 import statistics
 import xml.etree.ElementTree as ET
-from collections import Counter, defaultdict
+from collections import Counter
 from datetime import datetime, timedelta, timezone
 
 REPO_DIR = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
@@ -74,13 +67,29 @@ def in_3d_geo_shadow(ra_deg, dec_deg, jd):
     return math.sqrt(perp2) < R_EARTH
 
 
-def parse_plate_list():
+def parse_possi_time(value, *, legacy_clock=False):
+    """STScI POSS-I E 'HH:hh' encodes hundredths of an hour, even below 60.
+
+    This convention is specific to the log. VASCO NEW_UT is ordinary ISO time.
+    See Hill's dates/plate_times.py and the VI/25 red exposure starts.
+    """
+    match = re.fullmatch(r"(\d{4}-\d{2}-\d{2})T(\d{2}):(\d{2})(?::00(?:\.0*)?)?", value.strip())
+    if not match:
+        raise ValueError(f"Unexpected POSS-I log timestamp {value!r}")
+    day, hour, fraction = match.groups()
+    start = datetime.fromisoformat(day).replace(hour=int(hour), tzinfo=timezone.utc)
+    seconds_per_unit = 60 if legacy_clock else 36
+    return start + timedelta(seconds=int(fraction) * seconds_per_unit)
+
+
+def parse_plate_list(*, legacy_clock=False, archived_csv=False):
     import csv
     raw_txt = os.path.join(BASE, "SurveyPlateList.txt")
     csv_path = os.path.join(BASE, "possi_e_plates.csv")
     rows_iter = []
-    if os.path.exists(raw_txt):
-        raw = open(raw_txt, "rb").read()
+    if not archived_csv and os.path.exists(raw_txt):
+        with open(raw_txt, "rb") as f:
+            raw = f.read()
         txt = raw.decode("utf-16", errors="ignore")
         lines = txt.splitlines()
         hdr_line, dash_line = lines[0], lines[1]
@@ -107,13 +116,7 @@ def parse_plate_list():
             ra = float(row["RightAscension"])
             dec = float(row["Declination"])
             ut = row["UTobservation"].strip()
-            m = re.match(r"(\d{4}-\d{2}-\d{2})T(\d{2}):(\d{2})", ut)
-            if not m:
-                continue
-            dstr, hh, mm = m.group(1), int(m.group(2)), int(m.group(3))
-            if mm >= 60:
-                hh += mm // 60; mm = mm % 60
-            dt = datetime.strptime(dstr, "%Y-%m-%d").replace(tzinfo=timezone.utc) + timedelta(hours=hh, minutes=mm)
+            dt = parse_possi_time(ut, legacy_clock=legacy_clock)
             jd = dt.timestamp() / 86400.0 + 2440587.5
             plates.append({
                 "plateID": row["plateID"],
@@ -125,8 +128,8 @@ def parse_plate_list():
                 "year": float(row["Epoch"]),
                 "grade": row.get("plateGrade", ""),
             })
-        except Exception:
-            continue
+        except (ValueError, KeyError) as exc:
+            raise ValueError(f"Invalid POSSI-E plate {row.get('plateID')}: {exc}") from exc
     print("Survey counts:", dict(surveys.most_common(10)))
     return plates
 
@@ -145,8 +148,12 @@ def parse_setR():
 
 
 def load_nuke_dates():
-    txt = open(NUKE_SRC).read()
-    return sorted(set(re.findall(r'"(19[45]\d-\d\d-\d\d)"', txt)))
+    # Only the date set defines the calendar. Other date literals are selection cuts.
+    with open(NUKE_SRC) as source:
+        for node in ast.parse(source.read()).body:
+            if isinstance(node, ast.Assign) and getattr(node.targets[0], "id", None) == "NUKE_DATES":
+                return sorted(ast.literal_eval(node.value))
+    raise ValueError("Missing NUKE_DATES")
 
 
 def ang_offset_deg(ra1, dec1, ra2, dec2):
@@ -158,8 +165,34 @@ def ang_offset_deg(ra1, dec1, ra2, dec2):
     return x, y
 
 
+def plate_matches(ra, dec, plates):
+    """Approximate 6.7-degree boxes. Preserve input order for equal distances."""
+    hits = []
+    for plate in plates:
+        if abs(dec - plate["dec"]) > 3.35:
+            continue
+        dx, dy = ang_offset_deg(ra, dec, plate["ra"], plate["dec"])
+        if abs(dx) <= 3.35:
+            hits.append((math.hypot(dx, dy), plate))
+    return sorted(hits, key=lambda hit: hit[0])
+
+
+def plate_grid(plate):
+    """The original 11 by 11 approximation, including its polar clipping."""
+    cosd = max(0.05, math.cos(math.radians(plate["dec"])))
+    for ix in range(-5, 6):
+        for iy in range(-5, 6):
+            ra = (plate["ra"] + ix * 0.6 / cosd) % 360.0
+            dec = max(-89.9, min(89.9, plate["dec"] + iy * 0.6))
+            yield ra, dec
+
+
 def main():
-    plates_all = parse_plate_list()
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--legacy-clock", action="store_true", help="v1.0.2 minute interpretation")
+    args = parser.parse_args()
+    print("STScI dates with", "v1.0.2 clock" if args.legacy_clock else "hundredths-of-hour clock")
+    plates_all = parse_plate_list(legacy_clock=args.legacy_clock)
     setR = parse_setR()
     print(f"Loaded {len(plates_all)} POSSI-E plates total; {len(setR)} Set R candidates.")
 
@@ -169,37 +202,30 @@ def main():
     n_cal_days = (d_end - d_start).days + 1
     print(f"Bruehl/Doherty study window: 1949-11-19 to 1957-04-28 = {n_cal_days} calendar days.")
 
-    # Filter POSSI-E plates: (a) all in study window, (b) northern-overlapping (Dec >= -3.5 deg, matching Set R/W/V coverage!)
-    p_win_all = [p for p in plates_all if d_start <= p["dt"] <= d_end + timedelta(days=1)]
+    # The historical schedule uses a northern declination cut as a footprint proxy.
+    p_win_all = [p for p in plates_all if d_start <= p["dt"] < d_end + timedelta(days=1)]
     p_win_north = [p for p in p_win_all if p["dec"] >= -3.5]
-    # Note: check Set R Dec min!
     min_r_dec = min(dec for _, dec in setR)
     print(f"POSSI-E plates in study window: ALL={len(p_win_all)} ({len({p['date'] for p in p_win_all})} days) | NORTH(Dec>=-3.5)={len(p_win_north)} ({len({p['date'] for p in p_win_north})} days)")
     print(f"Set R Declination range: {min_r_dec:.2f} to {max(dec for _, dec in setR):.2f} deg (N={len(setR)})")
 
-    # Assign each Set R object to its nearest POSSI-E plate (within 3.4 deg box half-width)
-    # Use ALL POSSI-E plates with Dec >= -4.0 (pre-1958)
+    # Use the closest eligible centre, retaining a count of ambiguous assignments.
     p_north_all = [p for p in plates_all if p["dec"] >= -4.0]
     counts_by_plate = Counter()
     r_assignments = []
     unassigned = 0
+    ambiguous = 0
     for ra, dec in setR:
-        best_r, best_p = 999.0, None
-        for p in p_north_all:
-            if abs(dec - p["dec"]) > 3.6:
-                continue
-            dx, dy = ang_offset_deg(ra, dec, p["ra"], p["dec"])
-            if abs(dx) <= 3.35 and abs(dy) <= 3.35:
-                r = math.hypot(dx, dy)
-                if r < best_r:
-                    best_r, best_p = r, p
-        if best_p is not None:
+        hits = plate_matches(ra, dec, p_north_all)
+        if hits:
+            ambiguous += len(hits) > 1
+            best_r, best_p = hits[0]
             counts_by_plate[best_p["plateID"]] += 1
             r_assignments.append((ra, dec, best_p, best_r))
         else:
             unassigned += 1
 
-    print(f"Matched {len(r_assignments)}/{len(setR)} Set R objects to northern POSSI-E plates (unassigned={unassigned}).")
+    print(f"Assigned {len(r_assignments)}/{len(setR)} Set R objects (ambiguous={ambiguous}, unassigned={unassigned}).")
 
     # =========================================================================
     # TEST A: NUCLEAR-TEST CORRELATION — NAIVE 2,718 DAYS vs TELESCOPE SCHEDULE vs NORMALIZED
@@ -212,9 +238,7 @@ def main():
 
     obs_days_north = {p["date"] for p in p_win_north}
     obs_days_all = {p["date"] for p in p_win_all}
-    setR_days = {p["date"] for _, _, p, _ in r_assignments if d_start <= p["dt"] <= d_end + timedelta(days=1)}
-    setR_count_by_day = Counter(p["date"] for _, _, p, _ in r_assignments if d_start <= p["dt"] <= d_end + timedelta(days=1))
-    plates_by_day = Counter(p["date"] for p in p_win_north)
+    setR_days = {p["date"] for p in p_win_north if counts_by_plate[p["plateID"]]}
 
     cal_days = [(d_start + timedelta(days=i)).strftime("%Y-%m-%d") for i in range(n_cal_days)]
 
@@ -226,7 +250,7 @@ def main():
         r1 = a / (a + b) if (a + b) else 0
         r0 = c / (c + dd) if (c + dd) else 0
         rr = r1 / r0 if r0 else 0
-        # Exact chi-square z
+        # Unclustered historical approximation
         n = a + b + c + dd
         num = (a * dd - b * c)
         den = math.sqrt((a + b) * (c + dd) * (a + c) * (b + dd)) if (a + b) * (c + dd) * (a + c) * (b + dd) > 0 else 1
@@ -238,11 +262,12 @@ def main():
 
     print("\n================ TEST A: PALOMAR NUCLEAR-TEST AUDIT (1949-11-19 to 1957-04-28) ================")
     print(f"  Total calendar days={n_cal_days} | In +/-1d nuke window={sum(1 for d in cal_days if d in nuke_win_days)}")
-    print(f"  Northern POSSI-E observing days={len(obs_days_north)} | Days with >=1 Set R object={len(setR_days)} ({100*len(setR_days)/len(obs_days_north):.1f}% of obs days!)")
-    two_by_two(cal_days, setR_days, nuke_win_days, "A1. NAIVE 2,718 days: >=1 Set R vs Nuke (+/-1d)")
-    two_by_two(cal_days, obs_days_north, nuke_win_days, "A2. PURE PALOMAR SCHEDULE (0 transients!): ObsDay")
-    two_by_two(cal_days, obs_days_all, nuke_win_days, "A2b. PURE PALOMAR SCHEDULE (All Dec): ObsDay")
-    two_by_two(sorted(obs_days_north), setR_days, nuke_win_days, "A3. PROPER (Obs Days ONLY): >=1 Set R vs Nuke")
+    print(f"  Northern POSSI-E observing days={len(obs_days_north)} | Days with >=1 Set R object={len(setR_days)} ({100*len(setR_days)/len(obs_days_north):.1f}% of observing dates)")
+    print("  Historical unclustered two-sided tests on log dates")
+    two_by_two(cal_days, setR_days, nuke_win_days, "A1. Calendar days with >=1 Set R candidate")
+    two_by_two(cal_days, obs_days_north, nuke_win_days, "A2. Dates with eligible northern survey plates")
+    two_by_two(cal_days, obs_days_all, nuke_win_days, "A2b. Dates with survey plates at any declination")
+    two_by_two(sorted(obs_days_north), setR_days, nuke_win_days, "A3. Observing dates: >=1 Set R vs Nuke")
 
     # Rate per plate on actual northern observing days (in nuke window vs out of nuke window)
     p_in = [p for p in p_win_north if p["date"] in nuke_win_days]
@@ -262,33 +287,24 @@ def main():
         d = (sum(all_cnts[:n_in]) / n_in) - (sum(all_cnts[n_in:]) / len(cnt_out))
         if d >= obs_diff - 1e-12:
             ge += 1
-    print(f"  A4. PROPER PER-PLATE RATE (Obs Plates ONLY): InNuke={sum(cnt_in)}/{len(cnt_in)} plates (mean {m_in:.2f}, med {statistics.median(cnt_in):.1f}) vs Out={sum(cnt_out)}/{len(cnt_out)} (mean {m_out:.2f}, med {statistics.median(cnt_out):.1f}) | IRR={m_in/m_out:.3f} perm_p_exc={(ge+1)/10001:.4f}")
+    print(f"  A4. Per-plate count: {sum(cnt_in)}/{len(cnt_in)} vs {sum(cnt_out)}/{len(cnt_out)}"
+          f" | IRR={m_in/m_out:.3f} perm_p_exc={(ge+1)/10001:.4f}")
 
     # =========================================================================
     # TEST B: PALOMAR 3D EARTH'S SHADOW AUDIT + OVERDISPERSION + RADIAL GRADIENT
     # =========================================================================
     print("\n================ TEST B: PALOMAR 3D EARTH'S-SHADOW & OVERDISPERSION AUDIT (Set R) ================")
-    # Sample 11x11 uniform sky grid across every northern POSSI-E plate to measure exact geometric shadow fraction!
+    # Start-time, cylindrical shadow proxy.
     grid_tot = 0
     grid_sh = 0
     plates_with_shadow = []
-    plate_shadow_frac = {}
     for p in p_north_all:
-        # 45-min exposure midpoint (approx UTobservation + 22m; test at exact UTobservation)
-        sh_g = 0
-        tot_g = 0
-        cosd = max(0.05, math.cos(math.radians(p["dec"])))
-        for ix in range(-5, 6):
-            for iy in range(-5, 6):
-                gra = (p["ra"] + (ix * 0.6) / cosd) % 360.0
-                gdec = max(-89.9, min(89.9, p["dec"] + iy * 0.6))
-                tot_g += 1
-                if in_3d_geo_shadow(gra, gdec, p["jd"]):
-                    sh_g += 1
+        grid = list(plate_grid(p))
+        tot_g = len(grid)
+        sh_g = sum(in_3d_geo_shadow(ra, dec, p["jd"]) for ra, dec in grid)
         grid_tot += tot_g
         grid_sh += sh_g
         frac = sh_g / tot_g
-        plate_shadow_frac[p["plateID"]] = frac
         if sh_g > 0:
             plates_with_shadow.append((p, frac, counts_by_plate[p["plateID"]]))
 
@@ -304,15 +320,16 @@ def main():
     fano = var_p / mean_p
     top_plates = sorted([(counts_by_plate[p["plateID"]], p["plateID"], p["date"], p["dec"]) for p in p_north_all], reverse=True)
 
-    print(f"  Northern POSSI-E plates: {len(p_north_all)} | Plates intersecting 3D Earth's shadow: ONLY {len(plates_with_shadow)} plates!")
-    print(f"  Geometric 3D shadow area fraction: {100*geom_frac:.3f}% (expected Set R in shadow if uniform = {exp_sh:.1f})")
+    print(f"  Northern POSSI-E plates: {len(p_north_all)} | Plates with a shadowed grid point: {len(plates_with_shadow)}")
+    print(f"  Shadowed grid fraction: {100*geom_frac:.3f}% (expected Set R in shadow if uniform = {exp_sh:.1f})")
     print(f"  Observed Set R in 3D shadow: {n_obj_sh} / {len(r_assignments)} ({100*obs_frac:.3f}%) -> Naive RR = {obs_frac/geom_frac:.3f}")
-    print(f"  PLATE OVERDISPERSION (Fano = Var/Mean): mean={mean_p:.2f}, med={statistics.median(all_p_cnts):.1f}, max={max(all_p_cnts)}, Var/Mean = {fano:.1f}x Poisson!!")
-    print("  Top 5 Set R burst plates:", top_plates[:5])
-    print(f"  Top 10 plates hold {sum(x[0] for x in top_plates[:10])}/{len(r_assignments)} ({100*sum(x[0] for x in top_plates[:10])/len(r_assignments):.1f}%) of Set R!")
+    print(f"  Counts by plate: mean={mean_p:.2f}, median={statistics.median(all_p_cnts):.1f},"
+          f" max={max(all_p_cnts)}, variance/mean={fano:.1f}")
+    print("  Top 5 Set R plates:", top_plates[:5])
+    top_count = sum(x[0] for x in top_plates[:10])
+    print(f"  Top 10 plates hold {top_count}/{len(r_assignments)} ({100*top_count/len(r_assignments):.1f}%) of assigned Set R")
 
-    # Proper Plate-Level Monte Carlo Null: randomly assign the exact shadow fractions of the shadow plates
-    # to random northern POSSI-E plates (preserving real plate-to-plate clustering!) — 20,000 draws!
+    # Historical exchangeable-plate diagnostic. Omits within-plate sampling variance.
     sh_fracs = [f for _, f, _ in plates_with_shadow]
     n_sh_p = len(sh_fracs)
     le_mc = 0
@@ -324,17 +341,15 @@ def main():
         mc_vals.append(sim_sh)
         if sim_sh <= n_obj_sh + 1e-9:
             le_mc += 1
-    print(f"  PROPER PLATE-CLUSTERED NULL (20,000 random plate placements): median_sim={statistics.median(mc_vals):.1f}, p5={sorted(mc_vals)[1000]:.1f}, obs={n_obj_sh} -> TRUE p_def = {(le_mc+1)/20001:.4f}")
+    print(f"  Historical plate placement (20,000 draws): median_sim={statistics.median(mc_vals):.1f},"
+          f" obs={n_obj_sh} p_def = {(le_mc+1)/20001:.4f}")
 
-    # Radial density (center r <= 2.0 deg vs outer r > 2.0 deg)
+    # Report counts only, since the archive lacks usable areas by radius.
     n_inner = sum(1 for _, _, _, r in r_assignments if r <= 2.0)
     n_outer = len(r_assignments) - n_inner
-    area_in = math.pi * 2.0**2
-    area_out = 6.5**2 - area_in
-    print(f"  RADIAL PLATE GRADIENT: Inner (r<=2 deg)={n_inner/area_in:.2f}/deg^2 vs Outer (r>2 deg)={n_outer/area_out:.2f}/deg^2 (Outer/Inner = {(n_outer/area_out)/(n_inner/area_in):.2f}x!)")
+    print(f"  Radial counts (usable areas unknown): r<=2 deg {n_inner}, r>2 deg {n_outer}")
 
-    # List the actual shadow plates and their counts
-    print("\n  Shadow-intersecting POSSI-E plates (sorted by shadow fraction):")
+    print("\n  POSSI-E plates with modeled shadow on the grid (sorted by shadow fraction):")
     for p, f, c in sorted(plates_with_shadow, key=lambda x: x[1], reverse=True)[:12]:
         print(f"    {p['plateID']:6s} {p['date']} ra={p['ra']:6.2f} dec={p['dec']:+6.2f} sh_frac={100*f:5.1f}% | SetR_on_plate={c:3d}")
 

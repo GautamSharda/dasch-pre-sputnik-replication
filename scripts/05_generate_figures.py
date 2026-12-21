@@ -1,10 +1,8 @@
 #!/usr/bin/env python3
 """
 05_generate_figures.py
-Generates three publication-grade figures (both vector .svg and high-DPI .png):
-  1. figures/fig1_fits_cutouts.{png,svg}  - 2x4 gallery of real 1936-1952 Harvard DASCH FITS glass-plate cutouts
-  2. figures/fig2_forest_plot.{png,svg}   - Forest plot of Rate Ratios & 95% CIs across all hardened replication arms
-  3. figures/fig3_emulsion_trap.{png,svg} - Forensic breakdown of the emulsion-batch false-positive mechanism
+Historical v1 plots with revised labels. For the original annotations see
+v1.0.2. Use python -m scripts.v2.figures for the revised paper.
 
 Pure Python stdlib generates the FITS crops and standalone SVGs; on macOS, Swift CoreGraphics/CoreText
 renders crisp anti-aliased high-DPI PNGs with zero third-party Python dependencies.
@@ -108,7 +106,7 @@ def read_fits_crop(fits_gz_path, cx=417, cy=417, half=55):
 
 
 def build_figure_data():
-    """Assembles exact verified numbers and FITS crops for all 3 figures."""
+    """Assemble the archived v1 statistics and image crops."""
     with open(os.path.join(DATA_DIR, "hardened_results.json")) as f:
         res = json.load(f)
     with open(os.path.join(DATA_DIR, "skybot_and_upper_bounds.json")) as f:
@@ -149,8 +147,8 @@ def build_figure_data():
         ("t2_shadow2",        417, 417, 52, True,  "(d) Shadow Tier 2 Candidate", "mf40372 · 1952-11-09 · IN SHADOW", "m = 13.53 (lim 15.7) · bit25 = 0", "#1d4ed8"),
         ("t2_shadow",         417, 417, 52, True,  "(e) Bright Shadow Tier 2",    "b69963 · 1944-11-10 · IN SHADOW",  "m = 12.87 (lim 16.2) · bit25 = 0", "#1d4ed8"),
         ("t2_sunlit",         417, 417, 52, True,  "(f) Sunlit Tier 2 (Coarse PSF)", "rb11796 · 1942-08-13 · SUNLIT",   "m = 12.85 · broad smudge / 3-in lens", "#b45309"),
-        ("art_double_exp",    373, 581, 66, False, "(g) Caught Double-Exposure",  "mf22035 · 1936-07-16 · REJECTED",  "Unlogged (+10.9, -1.9) px ghosting", "#b91c1c"),
-        ("art_emulsion_1945", 417, 417, 52, True,  "(h) 1945 Emulsion Speck",     "mf33844 · 1945-04-12 · SUNLIT",    "m = 16.60 · faint bit25 defect batch", "#b91c1c"),
+        ("art_double_exp",    373, 581, 66, False, "(g) Vector-shift rejection",  "mf22035 · 1936-07-16 · REJECTED",  "Unlogged (+10.9, -1.9) px ghosting", "#b91c1c"),
+        ("art_emulsion_1945", 417, 417, 52, True,  "(h) 1945 flagged detection",     "mf33844 · 1945-04-12 · SUNLIT",    "m = 16.60 · bit 25 set", "#b91c1c"),
     ]
 
     crops = []
@@ -174,34 +172,34 @@ def build_figure_data():
     st = sb["stats"]
 
     forest_rows = [
-        {"kind": "header", "label": "PHOTOMETRIC CALIBRATION CONTROLS (Arm 1, N = 241 unique-night pairs, 482 plates)"},
+        {"kind": "header", "label": "PHOTOMETRIC CALIBRATION CONTROLS (Arm 1, N = 241 matched pairs, 482 plates)"},
         {"kind": "row", "label": "Matched ATLAS Reference Stars", "n": "8,725 / 8,901", "rr": pre["Control: Matched ATLAS Stars"]["rr"], "lo": pre["Control: Matched ATLAS Stars"]["ci95_lo"], "hi": pre["Control: Matched ATLAS Stars"]["ci95_hi"], "p": "p = 0.21 (2s)", "color": "#475569", "bold": False},
         {"kind": "row", "label": "Matched Faint Stars (≤ 1 mag above limit)", "n": "3,009 / 3,075", "rr": pre["Control: Matched FAINT Stars"]["rr"], "lo": pre["Control: Matched FAINT Stars"]["ci95_lo"], "hi": pre["Control: Matched FAINT Stars"]["ci95_hi"], "p": "p = 0.50 (2s)", "color": "#475569", "bold": False},
 
         {"kind": "header", "label": "ARM 1: PRE-SPUTNIK 3D TOPOCENTRIC EARTH'S SHADOW (1935–1953, lim ≥ 15.0, N = 241 pairs)"},
         {"kind": "row", "label": "Tier 0: All Unmatched Detections", "n": "1,431 / 1,453", "rr": pre["Tier 0: All Unmatched"]["rr"], "lo": pre["Tier 0: All Unmatched"]["ci95_lo"], "hi": pre["Tier 0: All Unmatched"]["ci95_hi"], "p": "p = 0.459", "color": "#2563eb", "bold": False},
-        {"kind": "row", "label": "Tier 1b: Unmatched Non-Defect (bit25 = 0)", "n": "522 / 440", "rr": pre["Tier 1b: Unmatched (No bit25)"]["rr"], "lo": pre["Tier 1b: Unmatched (No bit25)"]["ci95_lo"], "hi": pre["Tier 1b: Unmatched (No bit25)"]["ci95_hi"], "p": "p = 0.804", "color": "#2563eb", "bold": False},
+        {"kind": "row", "label": "Tier 1b: Unmatched (bit25 = 0)", "n": "522 / 440", "rr": pre["Tier 1b: Unmatched (No bit25)"]["rr"], "lo": pre["Tier 1b: Unmatched (No bit25)"]["ci95_lo"], "hi": pre["Tier 1b: Unmatched (No bit25)"]["ci95_hi"], "p": "p = 0.804", "color": "#2563eb", "bold": False},
         {"kind": "row", "label": "Tier 2 [PRIMARY]: Bright Round PSF (Ast-Sub)", "n": "93 / 100", "rr": st["pre_shadow_all_non_ast"]["rr"], "lo": st["pre_shadow_all_non_ast"]["rr_ci95"][0], "hi": st["pre_shadow_all_non_ast"]["rr_ci95"][1], "p": "p = 0.395", "color": "#0f172a", "bold": True},
         {"kind": "row", "label": "Tier 2: Binary Plate Presence (≥ 1 detection)", "n": "48 / 49", "rr": pre["Tier 2: Binary Presence (>=1)"]["rr"], "lo": pre["Tier 2: Binary Presence (>=1)"]["ci95_lo"], "hi": pre["Tier 2: Binary Presence (>=1)"]["ci95_hi"], "p": "p = 0.498", "color": "#2563eb", "bold": False},
-        {"kind": "row", "label": "Tier 2c: Star-like + Non-Defect (bit25 = 0)", "n": "36 / 43", "rr": pre["Tier 2c: Starlike + No bit25"]["rr"], "lo": pre["Tier 2c: Starlike + No bit25"]["ci95_lo"], "hi": pre["Tier 2c: Starlike + No bit25"]["ci95_hi"], "p": "p = 0.351", "color": "#2563eb", "bold": False},
+        {"kind": "row", "label": "Tier 2c: Star-like (bit25 = 0)", "n": "36 / 43", "rr": pre["Tier 2c: Starlike + No bit25"]["rr"], "lo": pre["Tier 2c: Starlike + No bit25"]["ci95_lo"], "hi": pre["Tier 2c: Starlike + No bit25"]["ci95_hi"], "p": "p = 0.351", "color": "#2563eb", "bold": False},
         {"kind": "row", "label": "Tier 2b: Ultra-Bright (≥ 1 mag, ell ≤ 0.25)", "n": "17 / 20", "rr": pre["Tier 2b: Ultra-Bright (>=1m,e<.25)"]["rr"], "lo": pre["Tier 2b: Ultra-Bright (>=1m,e<.25)"]["ci95_lo"], "hi": pre["Tier 2b: Ultra-Bright (>=1m,e<.25)"]["ci95_hi"], "p": "p = 0.385", "color": "#2563eb", "bold": False},
 
-        {"kind": "header", "label": "ARM 1 ULTRA-DEEP SUBSETS (Approaching POSS-I Depth, Asteroid-Subtracted Tier 2)"},
+        {"kind": "header", "label": "ARM 1 SUBSETS BY SHADOW PLATE DEPTH (Asteroid-Subtracted Tier 2)"},
         {"kind": "row", "label": "Deep Plates: lim ≥ 16.0 (N = 86 pairs)", "n": "43 / 47", "rr": st["pre_shadow_160_non_ast"]["rr"], "lo": st["pre_shadow_160_non_ast"]["rr_ci95"][0], "hi": st["pre_shadow_160_non_ast"]["rr_ci95"][1], "p": "p = 0.415", "color": "#0d9488", "bold": False},
         {"kind": "row", "label": "Ultra-Deep: lim ≥ 16.5 up to 18.2 (N = 56)", "n": "37 / 39", "rr": st["pre_shadow_165_non_ast"]["rr"], "lo": st["pre_shadow_165_non_ast"]["rr_ci95"][0], "hi": st["pre_shadow_165_non_ast"]["rr_ci95"][1], "p": "p = 0.471", "color": "#0d9488", "bold": False},
 
-        {"kind": "header", "label": "ARM 3: 1945–1957 SUNLIT ATMOSPHERIC NUCLEAR-TEST WINDOWS (±1 day, N = 40 pairs)"},
+        {"kind": "header", "label": "ARM 3: 1945–1956 SUNLIT ATMOSPHERIC NUCLEAR-TEST WINDOWS (±1 day, N = 40 pairs)"},
         {"kind": "row", "label": "Matched ATLAS Stars (Nuclear Control)", "n": "959 / 942", "rr": nuke["Control: Matched ATLAS Stars"]["rr"], "lo": nuke["Control: Matched ATLAS Stars"]["ci95_lo"], "hi": nuke["Control: Matched ATLAS Stars"]["ci95_hi"], "p": "p = 0.49 (2s)", "color": "#475569", "bold": False},
         {"kind": "row", "label": "Tier 0: All Unmatched (In vs Out Window)", "n": "113 / 154", "rr": nuke["Tier 0: All Unmatched"]["rr"], "lo": nuke["Tier 0: All Unmatched"]["ci95_lo"], "hi": nuke["Tier 0: All Unmatched"]["ci95_hi"], "p": "p_exc = 0.802", "color": "#d97706", "bold": False},
         {"kind": "row", "label": "Tier 2 [PRIMARY]: Bright Round PSF", "n": "12 / 10", "rr": nuke["Tier 2 [PRIMARY]: Bright Round PSF"]["rr"], "lo": nuke["Tier 2 [PRIMARY]: Bright Round PSF"]["ci95_lo"], "hi": min(nuke["Tier 2 [PRIMARY]: Bright Round PSF"]["ci95_hi"], 5.8), "hi_clip": True, "hi_true": nuke["Tier 2 [PRIMARY]: Bright Round PSF"]["ci95_hi"], "p": "p_exc = 0.441", "color": "#b45309", "bold": True},
-        {"kind": "row", "label": "Tier 2c: Star-like + Non-Defect (bit25 = 0)", "n": "5 / 8", "rr": nuke["Tier 2c: Starlike + No bit25"]["rr"], "lo": max(nuke["Tier 2c: Starlike + No bit25"]["ci95_lo"], 0.16), "lo_clip": True, "hi": min(nuke["Tier 2c: Starlike + No bit25"]["ci95_hi"], 5.8), "hi_clip": True, "hi_true": nuke["Tier 2c: Starlike + No bit25"]["ci95_hi"], "p": "p_exc = 0.626", "color": "#d97706", "bold": False},
+        {"kind": "row", "label": "Tier 2c: Star-like (bit25 = 0)", "n": "5 / 8", "rr": nuke["Tier 2c: Starlike + No bit25"]["rr"], "lo": max(nuke["Tier 2c: Starlike + No bit25"]["ci95_lo"], 0.16), "lo_clip": True, "hi": min(nuke["Tier 2c: Starlike + No bit25"]["ci95_hi"], 5.8), "hi_clip": True, "hi_true": nuke["Tier 2c: Starlike + No bit25"]["ci95_hi"], "p": "p_exc = 0.626", "color": "#d97706", "bold": False},
     ]
 
     trap_steps = [
         {"title": "1. Naive Pairing (Pilot)", "sub": "Multi-plate nights + cross-decade pairs (N = 135)", "counts": "167 vs 285", "rr": 0.586, "lo": 0.41, "hi": 0.84, "stat": "z = −2.63, p = 0.0045*", "color": "#dc2626"},
         {"title": "2. Unique-Night + |Δyr| ≤ 3 yr", "sub": "Same pilot data, deduplicated (N = 100)", "counts": "90 vs 104", "rr": 0.865, "lo": 0.57, "hi": 1.31, "stat": "z = −0.65, p = 0.28 (NS)", "color": "#2563eb"},
-        {"title": "3. Hardened 54-Patch Survey", "sub": "Out-of-sample unique-night pairs (N = 241)", "counts": "315 vs 373", "rr": 0.845, "lo": 0.632, "hi": 1.127, "stat": "70/70 pairs, p = 0.134 (NS)", "color": "#0d9488"},
-        {"title": "4. Deep Subset Binary Presence", "sub": "Plates with ≥ 1 speck, lim ≥ 16.0 (N = 86)", "counts": "49/86 vs 46/86", "rr": 1.065, "lo": 0.83, "hi": 1.37, "stat": "Sh > Su, 30 vs 28 pairs (NS)", "color": "#0f766e"},
+        {"title": "3. Hardened 54-Patch Survey", "sub": "Retained pairs (N = 241)", "counts": "315 vs 373", "rr": 0.845, "lo": 0.632, "hi": 1.127, "stat": "70/70 pairs, p = 0.134 (NS)", "color": "#0d9488"},
+        {"title": "4. Deep Subset Binary Presence", "sub": "Plates with ≥ 1 speck, lim ≥ 16.0 (N = 86)", "counts": "49/86 vs 46/86", "rr": 1.065, "lo": 0.83, "hi": 1.37, "stat": "Su > Sh in 30 pairs, Sh > Su in 28", "color": "#0f766e"},
     ]
 
     # Figure 4: Heidelberg simultaneous twin-tube stamps (Plate A vs Plate B)
@@ -234,21 +232,21 @@ def build_figure_data():
 
         specs4 = [
             ("real_1", hs["real_1"]["stamp"]["stamp_a"], hs["real_1"]["stamp"]["stamp_b"], True,
-             "1. Real Sky Object (Verified Pan-STARRS)",
+             "1. Pan-STARRS counterpart",
              "B4475a vs. B4476b · 1921 · IN SHADOW",
              "m = 12.3 · locked to 0.27\" on BOTH plates", "#0b6e4f"),
             ("real_2", hs["real_2"]["stamp"]["stamp_a"], hs["real_2"]["stamp"]["stamp_b"], True,
-             "2. Real Persistent Binary / Galaxy",
+             "2. Repeated source",
              "B7662a vs. B7663b · 1957 · SUNLIT",
              "Confirmed on 2 nights · locked to 0.96\"", "#0b6e4f"),
             ("flaw_rej", hs["flaw_rejection"]["stamp_a"], hs["flaw_rejection"]["stamp_b"], False,
-             "3. Film Flaws Killed by Twin Hardware",
+             "3. Single-plate features",
              "B5113a vs. B5114b · 1926 · 5' × 5' crop",
-             "Giant scratch + specks on A vanish on B; real stars match", "#1d4ed8"),
+             "Linear feature and dots visible only on A", "#1d4ed8"),
             ("pinhole", hs["pinhole"]["stamp"]["stamp_a"], hs["pinhole"]["stamp"]["stamp_b"], True,
-             "4. Rejected Loose Pinhole Overlap",
-             "B4447a vs. B4448b · 1921 · Orion (886 flaws)",
-             "Tiny 4-px pinholes (2.9\" off) · matches shifted bg (5.3)", "#b91c1c"),
+             "4. Rejected candidate pair",
+             "B4447a vs. B4448b · December 1920",
+             "Separation 2.9\" exceeds the extra 2.5\" cut", "#b91c1c"),
         ]
         for tag, ga, gb, ret, title, sub1, sub2, accent in specs4:
             pa = os.path.join(crop_dir, f"hdap_{tag}_a.png")
@@ -293,10 +291,10 @@ def build_figure_data():
             write_png_gray(out_png, w, w, pix)
 
         pspecs = [
-            ("SH_08L9_1", "1. Set R Inside 100% Shadow", "Plate 08L9 · 1953-01-09 · IN SHADOW", "Sharp Red-only dot; absent on Blue O", "#1d4ed8"),
-            ("SH_08L9_2", "2. Set R Inside 100% Shadow", "Plate 08L9 · 1953-01-09 · 38 dots on plate", "Identical Red-only speck in umbra", "#1d4ed8"),
-            ("SU_SetR_1", "3. Set R in Full Sunlight",   "Sunlit POSS-I field · Set R vetted", "Crisp isolated Red-only dot; empty Blue O", "#b45309"),
-            ("SU_SetR_2", "4. Set R in Full Sunlight",   "Sunlit POSS-I field · Set R vetted", "Indistinguishable from shadowed 08L9", "#b45309"),
+            ("SH_08L9_1", "1. Set R on 08L9", "XE422 · 1953-01-09", "Red target in modeled shadow", "#1d4ed8"),
+            ("SH_08L9_2", "2. Set R on 08L9", "XE422 · 1953-01-09", "Red target in modeled shadow", "#1d4ed8"),
+            ("SU_SetR_2", "3. Set R on 06DF", "XE322", "Red target in modeled sunlight", "#b45309"),
+            ("SU_SetR_3", "4. Set R on 06OE", "XE323", "Red target in modeled sunlight", "#b45309"),
         ]
         for tag, title, sub1, sub2, accent in pspecs:
             fr = os.path.join(pal_dir, f"{tag}_red.fits")
@@ -315,7 +313,7 @@ def build_figure_data():
 
 
 def write_svgs(fdata):
-    """Writes standalone vector SVG versions of all 3 figures (zero dependencies)."""
+    """Write the standalone FITS gallery SVG."""
     # 1. SVG Figure 1 (FITS gallery)
     W, H = 1600, 940
     parts = [
@@ -509,9 +507,9 @@ do {
         drawText(ctx, c["sub1"] as! String, x: x0 + 18, y: iy + imgSz + 52, size: 14, bold: false, color: "#334155")
         drawText(ctx, c["sub2"] as! String, x: x0 + 18, y: iy + imgSz + 74, size: 13.5, bold: false, color: "#64748b")
     }
-    drawText(ctx, "Top row: Three recovered pre-Sputnik main-belt asteroids proving WCS/epoch accuracy (a–c) and a clean in-shadow Tier 2 detection (d).",
+    drawText(ctx, "The top row shows three archived asteroid matches (a–c) and a Tier 2 detection in modeled shadow (d).",
              x: 56, y: 1114, size: 14, bold: false, color: "#475569")
-    drawText(ctx, "Bottom row: Bright shadow detection (e), coarse sunlit smudge on 3-inch patrol plate rb11796 (f), unlogged double-exposure mf22035 rejected by vector-shift QC (g), and 1945 emulsion-batch speck mf33844 (h).",
+    drawText(ctx, "The bottom row shows two Tier 2 detections (e, f), a vector-shift rejection (g) and a flagged detection (h).",
              x: 56, y: 1138, size: 14, bold: false, color: "#475569")
     savePNG(ctx, figDir + "/fig1_fits_cutouts.png")
 }
@@ -522,9 +520,9 @@ do {
 do {
     let W = 1920, H = 1040
     let ctx = makeCtx(W, H)
-    drawText(ctx, "Figure 2. Pre-Sputnik Shadow & Nuclear-Window Replication on Harvard DASCH DR7",
+    drawText(ctx, "Figure 2. Historical Harvard DASCH DR7 shadow and nuclear-window comparisons",
              x: 56, y: 54, size: 28, bold: true, color: "#0f172a")
-    drawText(ctx, "Paired Rate Ratios (RR = Condition A / Control B) with 95% paired bootstrap confidence intervals across 54 Ecliptic patches (858 unique exposures, 108.7 deg²·hr).",
+    drawText(ctx, "Historical paired count ratios and 95% bootstrap intervals. The survey retained 858 exposure records across arms, representing 852 distinct plate identifiers.",
              x: 56, y: 84, size: 15.5, bold: false, color: "#475569")
 
     // Plot box x-axis (log scale from 0.16 to 6.0)
@@ -539,18 +537,6 @@ do {
     let rows = root["forest_rows"] as! [[String: Any]]
     let yTop: CGFloat = 142
     let yBot: CGFloat = 878
-
-    // Shaded benchmark bands: POSS-I Shadow Deficit (0.27-0.58) & Nuclear Excess (3.53-3.98)
-    ctx.setFillColor(hexColor("#fee2e2", alpha: 0.65))
-    ctx.fill(CGRect(x: xOf(0.27), y: yTop, width: xOf(0.58) - xOf(0.27), height: yBot - yTop))
-    ctx.setFillColor(hexColor("#fef3c7", alpha: 0.75))
-    ctx.fill(CGRect(x: xOf(3.53), y: yTop, width: xOf(3.98) - xOf(3.53), height: yBot - yTop))
-
-    // Band labels at top
-    drawText(ctx, "POSS-I Claimed", x: (xOf(0.27)+xOf(0.58))/2, y: yTop - 22, size: 12.5, bold: true, color: "#b91c1c", align: "center")
-    drawText(ctx, "Shadow Deficit", x: (xOf(0.27)+xOf(0.58))/2, y: yTop - 7, size: 12, bold: false, color: "#b91c1c", align: "center")
-    drawText(ctx, "POSS-I Claimed", x: (xOf(3.53)+xOf(3.98))/2, y: yTop - 22, size: 12.5, bold: true, color: "#b45309", align: "center")
-    drawText(ctx, "Nuclear IRR", x: (xOf(3.53)+xOf(3.98))/2, y: yTop - 7, size: 12, bold: false, color: "#b45309", align: "center")
 
     // Vertical gridlines
     let ticks: [Double] = [0.2, 0.35, 0.5, 1.0, 2.0, 4.0]
@@ -647,28 +633,28 @@ do {
 
     // Bottom summary box (2 clean lines, zero clipping)
     drawRoundRect(ctx, CGRect(x: 48, y: 944, width: 1824, height: 70), r: 8, fill: "#f8fafc", stroke: "#cbd5e1", lw: 1.2)
-    drawText(ctx, "Key Quantitative Bound (95% CL): Pre-Sputnik sunlit transient excess at m ≤ 16.5 is ≤ 1.22 glints deg⁻² hr⁻¹ (max shadow deficit ≤ 36.4%, ruling out a 65% POSS-I deficit at m ~ 15–17).",
+    drawText(ctx, "The 241 early shadow pairs probe bright detections. Only 56 shadow plates reach limiting magnitude 16.5. Sensitivity to short red flashes is uncalibrated.",
              x: 68, y: 972, size: 14.5, bold: true, color: "#0f172a")
-    drawText(ctx, "Arm 2 post-1965 Damon patrol control (N = 148 pairs, shallow lim ~ 14.5): 13 vs 3 detections (RR = 4.33, p_def = 0.973; sparse single-plate counts on dsb00264).",
+    drawText(ctx, "The 148 later pairs yield 13 versus 3 detections (RR = 4.33). The nuclear comparison depends on the minimum distance of quiet dates from tests.",
              x: 68, y: 998, size: 14, bold: false, color: "#475569")
     savePNG(ctx, figDir + "/fig2_forest_plot.png")
 }
 
 // =========================================================================
-// FIGURE 3: Emulsion-Batch False-Positive Trap (2-Panel Forensic Breakdown)
+// FIGURE 3: Comparison of flagged detections
 // =========================================================================
 do {
     let W = 1920, H = 990
     let ctx = makeCtx(W, H)
-    drawText(ctx, "Figure 3. Anatomy of a False Positive: How Plate-Clustered Emulsion Defects Mimic an Earth's-Shadow Deficit",
+    drawText(ctx, "Figure 3. Harvard flagged detections across selections and plates",
              x: 56, y: 54, size: 26, bold: true, color: "#0f172a")
-    drawText(ctx, "Forensic analysis of faint near-limit SUSPECTED_DEFECT (bit 25) sharp-round specks across pilot and hardened Harvard DASCH samples.",
+    drawText(ctx, "Faint near-limit detections with bit 25 set, using the historical pilot and final selections.",
              x: 56, y: 84, size: 15.5, bold: false, color: "#475569")
 
-    // --- LEFT PANEL: Escalating Controls Collapse the Mirage ---
+    // --- LEFT PANEL: Historical selections ---
     let lx0: CGFloat = 56, ly0: CGFloat = 122, lw: CGFloat = 880, lh: CGFloat = 760
     drawRoundRect(ctx, CGRect(x: lx0, y: ly0, width: lw, height: lh), r: 10, fill: "#f8fafc", stroke: "#cbd5e1", lw: 1.4)
-    drawText(ctx, "A. Mirage Collapse Under Unique-Night & Epoch Controls", x: lx0 + 24, y: ly0 + 38, size: 19, bold: true, color: "#0f172a")
+    drawText(ctx, "A. Sensitivity to selection and endpoint", x: lx0 + 24, y: ly0 + 38, size: 19, bold: true, color: "#0f172a")
     drawText(ctx, "Shadow / Sunlit Rate Ratio (RR) with 95% CI on faint bit-25 specks", x: lx0 + 24, y: ly0 + 62, size: 14, bold: false, color: "#64748b")
 
     let pL = lx0 + 48, pR = lx0 + lw - 48, pTop = ly0 + 105, pBot = ly0 + lh - 90
@@ -703,7 +689,7 @@ do {
         let lo = st["lo"] as! Double
         let hi = st["hi"] as! Double
 
-        // Highlight box for row 0 (false positive)
+        // Highlight box for row 0 (pilot)
         if i == 0 {
             drawRoundRect(ctx, CGRect(x: lx0 + 22, y: cy - 46, width: lw - 44, height: 112), r: 8, fill: "#fef2f2", stroke: "#fecaca", lw: 1.4)
         }
@@ -727,7 +713,7 @@ do {
     let rx0: CGFloat = 968, ry0: CGFloat = 122, rw: CGFloat = 896, rh: CGFloat = 760
     drawRoundRect(ctx, CGRect(x: rx0, y: ry0, width: rw, height: rh), r: 10, fill: "#f8fafc", stroke: "#cbd5e1", lw: 1.4)
     drawText(ctx, "B. Plate-Clustered Overdispersion in Deep Pairs (lim ≥ 16.0, N = 86)", x: rx0 + 24, y: ry0 + 38, size: 19, bold: true, color: "#0f172a")
-    drawText(ctx, "Ranked (Sunlit − Shadow) faint bit-25 speck difference per pair. 4 outlier plates create 78% of the count sum!", x: rx0 + 24, y: ry0 + 62, size: 14, bold: false, color: "#64748b")
+    drawText(ctx, "Four pairs account for 78% of the net difference in flagged detections.", x: rx0 + 24, y: ry0 + 62, size: 14, bold: false, color: "#64748b")
 
     let diffs = root["diffs_160"] as! [[String: Any]]
     let bL = rx0 + 72, bR = rx0 + rw - 36, bTop = ry0 + 112, bBot = ry0 + rh - 96
@@ -765,13 +751,13 @@ do {
         }
     }
 
-    // Callout annotations for the 4 emulsion-batch outlier plates
+    // Callout annotations for the four largest pair differences
     drawRoundRect(ctx, CGRect(x: bL + 110, y: bTop + 14, width: 470, height: 144), r: 8, fill: "#fef2f2", stroke: "#fca5a5", lw: 1.4)
-    drawText(ctx, "4 Outlier Emulsion-Batch Plates = +53 of +68 (+78%):", x: bL + 126, y: bTop + 40, size: 14.5, bold: true, color: "#b91c1c")
+    drawText(ctx, "Four pair differences sum to 53 of 68", x: bL + 126, y: bTop + 40, size: 14.5, bold: true, color: "#b91c1c")
     drawText(ctx, "• mf23075 (Apr 1937, +18): local depth +1.07 mag deeper", x: bL + 126, y: bTop + 66, size: 13.5, bold: false, color: "#334155")
     drawText(ctx, "• mf23273 (Jun 1937, +15): 16 bit-25 specks on 1 plate", x: bL + 126, y: bTop + 88, size: 13.5, bold: false, color: "#334155")
     drawText(ctx, "• ir07535 (Dec 1944, +10): 12 bit-25 specks on 1 plate", x: bL + 126, y: bTop + 110, size: 13.5, bold: false, color: "#334155")
-    drawText(ctx, "• mf33844 (Apr 1945, +10): 1945 batch (see Fig. 1h)", x: bL + 126, y: bTop + 132, size: 13.5, bold: false, color: "#334155")
+    drawText(ctx, "• mf33844 (Apr 1945, +10): see Fig. 1h", x: bL + 126, y: bTop + 132, size: 13.5, bold: false, color: "#334155")
 
     // Arrow from box to first 4 red bars
     ctx.setStrokeColor(hexColor("#dc2626")); ctx.setLineWidth(2.0)
@@ -779,35 +765,35 @@ do {
 
     // Balanced median/sign box placed cleanly in open lower-left interior space (zero overlap with bars or x-axis)
     drawRoundRect(ctx, CGRect(x: bL + 36, y: yVal(-2.2), width: 510, height: 70), r: 8, fill: "#eff6ff", stroke: "#93c5fd", lw: 1.4)
-    drawText(ctx, "Pair-Level Sign & Binary Presence Are Dead Null:", x: bL + 52, y: yVal(-2.2) + 27, size: 14.5, bold: true, color: "#1d4ed8")
+    drawText(ctx, "Pair directions and binary presence", x: bL + 52, y: yVal(-2.2) + 27, size: 14.5, bold: true, color: "#1d4ed8")
     drawText(ctx, "Sunlit > Shadow: 30 pairs  |  Shadow > Sunlit: 28 pairs  |  Binary: 49 vs 46", x: bL + 52, y: yVal(-2.2) + 52, size: 13.5, bold: false, color: "#1e293b")
 
-    drawText(ctx, "86 Unique-Night Matched Pairs (ranked from most Sunlit-heavy to most Shadow-heavy)",
+    drawText(ctx, "86 matched pairs (ranked from most Sunlit-heavy to most Shadow-heavy)",
              x: (bL + bR)/2, y: bBot + 38, size: 14, bold: true, color: "#334155", align: "center")
 
-    drawText(ctx, "Takeaway: On historical glass plates, emulsion-batch defects cluster heavily within specific months and plates. Naive count sums without unique-night deduplication,",
+    drawText(ctx, "A few plates contribute much of the count difference. The selections differ in several ways, including year matching.",
              x: 56, y: 924, size: 14, bold: false, color: "#475569")
-    drawText(ctx, "tight epoch matching, and binary plate-level tests can generate convincing 3σ shadow deficits from pure photographic chemistry.",
+    drawText(ctx, "Clustering and flags alone cannot identify the origin of a detection.",
              x: 56, y: 948, size: 14, bold: false, color: "#475569")
 
     savePNG(ctx, figDir + "/fig3_emulsion_trap.png")
 }
 
 // =========================================================================
-// FIGURE 4: Heidelberg Simultaneous Twin-Tube Proof & 8x Tighter Bound
+// FIGURE 4: Heidelberg twin-tube coincidences
 // =========================================================================
 if let hdapPanels = root["hdap_panels"] as? [[String: Any]], !hdapPanels.isEmpty {
     let W = 1920, H = 1060
     let ctx = makeCtx(W, H)
-    drawText(ctx, "Figure 4. Heidelberg Twin-Tube Glass Plates (1920–1957): Hardware Immunity to Film Flaws",
+    drawText(ctx, "Figure 4. Heidelberg Bruce twin-tube coincidences",
              x: 56, y: 52, size: 27, bold: true, color: "#0f172a")
-    drawText(ctx, "16-inch Bruce Double Astrograph exposed two glass plates of the exact same sky simultaneously (50 Shadow/Sunlit + 7 Nuclear matched pairs = 228 clean plates, 42.8 deg²·hr).",
+    drawText(ctx, "The retained sample comprises 50 shadow and 7 nuclear comparisons, with two tubes per field and 228 plate records.",
              x: 56, y: 82, size: 15, bold: false, color: "#475569")
 
     // --- LEFT PANEL: 4 Real Side-by-Side Plate A vs Plate B Twin Pairs ---
     let lx0: CGFloat = 56, ly0: CGFloat = 112, lw: CGFloat = 920, lh: CGFloat = 864
     drawRoundRect(ctx, CGRect(x: lx0, y: ly0, width: lw, height: lh), r: 10, fill: "#f8fafc", stroke: "#cbd5e1", lw: 1.4)
-    drawText(ctx, "A. Simultaneous Plate A vs. Plate B Real FITS Scans", x: lx0 + 24, y: ly0 + 36, size: 19, bold: true, color: "#0f172a")
+    drawText(ctx, "A. Paired FITS scans by tube", x: lx0 + 24, y: ly0 + 36, size: 19, bold: true, color: "#0f172a")
     drawText(ctx, "Plate A (Tube 1)", x: lx0 + 108, y: ly0 + 62, size: 13.5, bold: true, color: "#475569", align: "center")
     drawText(ctx, "Plate B (Tube 2)", x: lx0 + 294, y: ly0 + 62, size: 13.5, bold: true, color: "#475569", align: "center")
     drawText(ctx, "Empirical Classification", x: lx0 + 402, y: ly0 + 62, size: 13.5, bold: true, color: "#475569")
@@ -849,73 +835,50 @@ if let hdapPanels = root["hdap_panels"] as? [[String: Any]], !hdapPanels.isEmpty
         }
     }
 
-    // --- RIGHT PANEL: Top Funnel (13,132 -> 0) + Bottom 8x Upper Bound Comparison ---
+    // --- RIGHT PANEL: Tier A counts and exposure limitations ---
     let rx0: CGFloat = 1002, ry0: CGFloat = 112, rw: CGFloat = 862, rh: CGFloat = 864
     drawRoundRect(ctx, CGRect(x: rx0, y: ry0, width: rw, height: rh), r: 10, fill: "#f8fafc", stroke: "#cbd5e1", lw: 1.4)
 
-    // Top half: Rejection Funnel
-    drawText(ctx, "B. From 13,132 Film Flaws to Zero Unexplained Flashes", x: rx0 + 24, y: ry0 + 36, size: 19, bold: true, color: "#0f172a")
-    drawText(ctx, "Exact counts across all 228 clean Heidelberg twin plates (50 Shadow + 7 Nuclear pairs)", x: rx0 + 24, y: ry0 + 60, size: 13.5, bold: false, color: "#64748b")
+    drawText(ctx, "B. Tier A coincidences across 57 comparisons", x: rx0 + 24, y: ry0 + 36, size: 19, bold: true, color: "#0f172a")
+    drawText(ctx, "Signal-to-noise ≥4.2 on both tubes and ≥6.5 in quadrature, separation <4.2 arcsec", x: rx0 + 24, y: ry0 + 60, size: 13.5, color: "#64748b")
 
-    let funnel: [(String, String, String, Double, String)] = [
-        ("1. Single-Plate Non-Gaia Dots", "5,691 Shadow · 6,226 Sunlit · 1,215 Nuclear", "13,132", 1.00, "#94a3b8"),
-        ("2. Simultaneous Twin Matches (A + B)", "99.7% killed by twin hardware! (12 Sh · 15 Su · 8 Nk; bg = 22.2)", "35", 0.36, "#f59e0b"),
-        ("3. Verified Permanent Stars / Galaxies", "Confirmed in Pan-STARRS DR2 / SIMBAD (locked to 0.3\"–1.4\")", "22", 0.28, "#2563eb"),
-        ("4. Genuine PSF-Matched Unexplained Flashes", "Shadow: 0   |   Sunlit: 0   |   Nuclear Windows: 0", "0", 0.00, "#0b6e4f"),
+    let counts: [(String, String, Int, String)] = [
+        ("Tier A matches", "12 shadow, 15 sunlit and 8 across the nuclear comparisons", 35, "#475569"),
+        ("Catalogue associations", "Six of these pass the extra cuts.", 22, "#2563eb"),
+        ("Unexplained before extra cuts", "4 shadow, 8 sunlit and 1 on a quiet nuclear control", 13, "#b45309"),
+        ("Unexplained after extra cuts", "Both sides have zero survivors. The rate ratio is undefined.", 0, "#0b6e4f"),
     ]
     let barMaxW: CGFloat = 780
-    for (i, item) in funnel.enumerated() {
+    for (i, item) in counts.enumerated() {
         let fy = ry0 + 96 + CGFloat(i) * 102
         drawText(ctx, item.0, x: rx0 + 28, y: fy + 16, size: 15.5, bold: true, color: "#0f172a")
-        drawText(ctx, item.2, x: rx0 + rw - 28, y: fy + 16, size: 19, bold: true, color: item.4, align: "right")
-        // Track + fill bar
+        drawText(ctx, String(item.2), x: rx0 + rw - 28, y: fy + 16, size: 19, bold: true, color: item.3, align: "right")
         drawRoundRect(ctx, CGRect(x: rx0 + 28, y: fy + 26, width: barMaxW, height: 26), r: 6, fill: "#e2e8f0", stroke: nil)
-        let bw = item.3 <= 0.0 ? 5.0 : max(14.0, barMaxW * CGFloat(item.3))
-        drawRoundRect(ctx, CGRect(x: rx0 + 28, y: fy + 26, width: bw, height: 26), r: 6, fill: item.4, stroke: nil)
-        drawText(ctx, item.1, x: rx0 + 28, y: fy + 70, size: 13.5, bold: i == 3, color: i == 3 ? "#0b6e4f" : "#475569")
+        if item.2 > 0 {
+            let width = barMaxW * CGFloat(item.2) / 35
+            drawRoundRect(ctx, CGRect(x: rx0 + 28, y: fy + 26, width: width, height: 26), r: 6, fill: item.3, stroke: nil)
+        }
+        drawText(ctx, item.1, x: rx0 + 28, y: fy + 70, size: 13.5, color: "#475569")
     }
 
-    // Divider
     ctx.setStrokeColor(hexColor("#cbd5e1")); ctx.setLineWidth(1.2)
     ctx.move(to: CGPoint(x: rx0 + 24, y: ry0 + 516)); ctx.addLine(to: CGPoint(x: rx0 + rw - 24, y: ry0 + 516)); ctx.strokePath()
-
-    // Bottom half: 95% Upper Bound Comparison (Harvard vs Heidelberg)
-    drawText(ctx, "C. 95% Upper Bound on Pre-Sputnik Sunlit Glint Rate", x: rx0 + 24, y: ry0 + 552, size: 19, bold: true, color: "#0f172a")
-    drawText(ctx, "Twin-tube zero-background hardware tightens the limit by >8× (flashes deg⁻² hr⁻¹)", x: rx0 + 24, y: ry0 + 576, size: 13.5, bold: false, color: "#64748b")
-
-    let ubMax = 1.40
-    let ubL = rx0 + 32, ubR = rx0 + rw - 40
-    func xUB(_ v: Double) -> CGFloat { return ubL + CGFloat(v / ubMax) * (ubR - ubL) }
-
-    // Harvard bar
-    let yH = ry0 + 618
-    drawText(ctx, "Harvard DASCH DR7 (Single-Plate, 482 plates, m ≤ 16.5)", x: ubL, y: yH, size: 15, bold: true, color: "#1e293b")
-    drawRoundRect(ctx, CGRect(x: ubL, y: yH + 10, width: xUB(1.222) - ubL, height: 34), r: 6, fill: "#3b82f6", stroke: nil)
-    drawText(ctx, "≤ 1.22 deg⁻² hr⁻¹", x: xUB(1.222) - 12, y: yH + 33, size: 15, bold: true, color: "#ffffff", align: "right")
-
-    // Heidelberg bar
-    let yG = ry0 + 706
-    drawText(ctx, "Heidelberg HDAP Bruce (Twin-Tube, 200 plates, m ≤ 16.0)", x: ubL, y: yG, size: 15, bold: true, color: "#0b6e4f")
-    drawRoundRect(ctx, CGRect(x: ubL, y: yG + 10, width: xUB(0.148) - ubL, height: 34), r: 6, fill: "#0b6e4f", stroke: nil)
-    drawText(ctx, "≤ 0.15 deg⁻² hr⁻¹  (8.2× tighter!)", x: xUB(0.148) + 14, y: yG + 33, size: 15.5, bold: true, color: "#0b6e4f")
-
-    // X-axis for Panel C
-    let yAx = ry0 + 782
-    ctx.setStrokeColor(hexColor("#94a3b8")); ctx.setLineWidth(1.2)
-    ctx.move(to: CGPoint(x: ubL, y: yAx)); ctx.addLine(to: CGPoint(x: ubR, y: yAx)); ctx.strokePath()
-    for t in [0.0, 0.2, 0.4, 0.6, 0.8, 1.0, 1.2, 1.4] {
-        let tx = xUB(t)
-        ctx.move(to: CGPoint(x: tx, y: yAx)); ctx.addLine(to: CGPoint(x: tx, y: yAx + 6)); ctx.strokePath()
-        drawText(ctx, String(format: "%.1f", t), x: tx, y: yAx + 24, size: 13, bold: false, color: "#475569", align: "center")
+    drawText(ctx, "C. Sensitivity to selection and exposure", x: rx0 + 24, y: ry0 + 552, size: 19, bold: true, color: "#0f172a")
+    let notes = [
+        "The extra cuts require separation ≤2.5 arcsec and at least 0.60 of the stellar width on both tubes.",
+        "The larger signal-to-noise value must be at most 2.5 times the smaller.",
+        "One unexplained lower-threshold Tier B candidate survives these cuts, on B5984a/B5985b.",
+        "The two shutters on B7662a/B7663b share only 27 min 50 s of exposure.",
+        "A flash rate requires common shutter time, usable area and measured recovery efficiency."
+    ]
+    for (i, note) in notes.enumerated() {
+        drawText(ctx, note, x: rx0 + 28, y: ry0 + 604 + CGFloat(i) * 48, size: 14.5, color: "#334155")
     }
-    drawText(ctx, "95% CL Upper Limit on Sunlit Pre-Sputnik Glint Surface Rate (glints deg⁻² hr⁻¹)",
-             x: (ubL + ubR)/2, y: yAx + 48, size: 13.5, bold: true, color: "#334155", align: "center")
 
-    // Bottom footer
-    drawText(ctx, "Combined Two-Archive Verdict (1,086 clean glass plates across Harvard + Heidelberg): Zero Earth's-shadow drop and zero nuclear-test spike in bright pre-Sputnik skies (m ≤ 16–17.7).",
+    drawText(ctx, "The historical single-plate statistic (13,132) used a separate signal-to-noise threshold and subtracted twice the Tier A count. It cannot measure defect rejection.",
              x: 56, y: 1012, size: 14, bold: true, color: "#0f172a")
-    drawText(ctx, "Heidelberg's simultaneous twin-tube design proves that single-plate glass flaws dominate historical transient counts—and when stripped out by hardware, zero unexplained flashes survive.",
-             x: 56, y: 1036, size: 14, bold: false, color: "#475569")
+    drawText(ctx, "Harvard measured differences between matched exposures. Heidelberg required detections in both tubes.",
+             x: 56, y: 1036, size: 14, color: "#475569")
 
     savePNG(ctx, figDir + "/fig4_heidelberg_twins.png")
 }
@@ -926,15 +889,15 @@ if let hdapPanels = root["hdap_panels"] as? [[String: Any]], !hdapPanels.isEmpty
 if let palPanels = root["pal_panels"] as? [[String: Any]], !palPanels.isEmpty {
     let W = 1920, H = 1040
     let ctx = makeCtx(W, H)
-    drawText(ctx, "Figure 5. Direct Audit of Palomar POSS-I: Schedule Artifact & Shadow Reversal on Vetted Set R",
+    drawText(ctx, "Figure 5. Historical Palomar POSS-I schedule and Set R shadow comparisons",
              x: 56, y: 52, size: 26, bold: true, color: "#0f172a")
-    drawText(ctx, "Independent check of VASCO's cleanest vetted Palomar catalog (Set R, N = 5,399) against STScI's official POSSI-E plate log (643 northern plates across 312 observing nights, 1949–1957).",
+    drawText(ctx, "Set R contains 5,399 positions from a disappearing-source search. These panels reproduce the original dates and historical clock interpretation.",
              x: 56, y: 82, size: 15, bold: false, color: "#475569")
 
-    // --- TOP-LEFT PANEL A: Nuclear-Test Schedule Artifact ---
+    // --- TOP-LEFT PANEL A: Calendar and observing-day ratios ---
     let lx0: CGFloat = 56, ay0: CGFloat = 112, lw: CGFloat = 920, ah: CGFloat = 430
     drawRoundRect(ctx, CGRect(x: lx0, y: ay0, width: lw, height: ah), r: 10, fill: "#f8fafc", stroke: "#cbd5e1", lw: 1.4)
-    drawText(ctx, "A. The Palomar Nuclear-Test Correlation Is a Telescope-Schedule Artifact", x: lx0 + 24, y: ay0 + 36, size: 18.5, bold: true, color: "#0f172a")
+    drawText(ctx, "A. Nuclear windows on the historical calendar", x: lx0 + 24, y: ay0 + 36, size: 18.5, bold: true, color: "#0f172a")
     drawText(ctx, "Rate Ratio within ±1 day of atmospheric nuclear tests (1949-11-19 to 1957-04-28)", x: lx0 + 24, y: ay0 + 60, size: 13.5, bold: false, color: "#64748b")
 
     let bL = lx0 + 360, bR = lx0 + lw - 165
@@ -949,10 +912,10 @@ if let palPanels = root["pal_panels"] as? [[String: Any]], !palPanels.isEmpty {
     drawText(ctx, "1.0 (Null)", x: xN(1.0), y: ay0 + ah - 34, size: 13, bold: true, color: "#0f172a", align: "center")
 
     let nBars: [(String, String, Double, String, String)] = [
-        ("1. Naive 2,718-Day Calendar", "Reproduces Bruehl / Doherty (Set R)", 1.492, "1.49×  (p = 0.0066)", "#dc2626"),
-        ("2. Pure Dome-Open Schedule",  "ZERO transients — obs nights only!", 1.400, "1.40×  (p = 0.0198)", "#d97706"),
-        ("3. Observing Days Only",      "312 nights actually observed (binary)", 1.065, "1.07×  (p = 0.128 NS)", "#2563eb"),
-        ("4. Actual Rate Per Plate",    "7.52 vs. 8.55 / plate (643 plates)", 0.880, "0.88×  (p = 0.824 NS)", "#0b6e4f"),
+        ("1. Naive 2,718-Day Calendar", "Set R on the repository calendar", 1.492, "1.49×  (p = 0.0066)", "#dc2626"),
+        ("2. Eligible survey plate recorded",  "Observing dates per calendar day", 1.400, "1.40×  (p = 0.0198)", "#d97706"),
+        ("3. Observing Days Only",      "312 dates with eligible plates", 1.065, "1.07×  (p = 0.128 NS)", "#2563eb"),
+        ("4. Candidates per plate",    "7.52 vs. 8.55 / plate (643 plates)", 0.880, "0.88×  (p = 0.824 NS)", "#0b6e4f"),
     ]
     for (i, item) in nBars.enumerated() {
         let by = ay0 + 96 + CGFloat(i) * 72
@@ -963,11 +926,11 @@ if let palPanels = root["pal_panels"] as? [[String: Any]], !palPanels.isEmpty {
         drawText(ctx, item.3, x: lblX, y: by + 25, size: 14, bold: true, color: item.4)
     }
 
-    // --- BOTTOM-LEFT PANEL B: Shadow Reversal & Overdispersion on Set R ---
+    // --- BOTTOM-LEFT PANEL B: Set R geometric expectation ---
     let by0: CGFloat = 562, bh: CGFloat = 400
     drawRoundRect(ctx, CGRect(x: lx0, y: by0, width: lw, height: bh), r: 10, fill: "#f8fafc", stroke: "#cbd5e1", lw: 1.4)
-    drawText(ctx, "B. On Vetted Set R, the Earth's-Shadow Deficit Reverses (+79% Excess)", x: lx0 + 24, y: by0 + 36, size: 18.5, bold: true, color: "#0f172a")
-    drawText(ctx, "Only 10 of 645 northern POSS-I plates intersect Earth's 3D shadow (0.662% geometric sky area)", x: lx0 + 24, y: by0 + 60, size: 13.5, bold: false, color: "#64748b")
+    drawText(ctx, "B. Pooled Set R counts using the historical clock", x: lx0 + 24, y: by0 + 36, size: 18.5, bold: true, color: "#0f172a")
+    drawText(ctx, "10 of 645 northern plates have shadowed grid points (0.662% of all grid points)", x: lx0 + 24, y: by0 + 60, size: 13.5, bold: false, color: "#64748b")
 
     // Two clean count bars: Expected Uniform (35.8) vs Observed in Shadow (64)
     let sbL = lx0 + 24, sbMaxW: CGFloat = 380
@@ -983,10 +946,10 @@ if let palPanels = root["pal_panels"] as? [[String: Any]], !palPanels.isEmpty {
 
     // Forensic diagnostics card
     drawRoundRect(ctx, CGRect(x: lx0 + 24, y: by0 + 244, width: lw - 48, height: 134), r: 8, fill: "#eff6ff", stroke: "#93c5fd", lw: 1.3)
-    drawText(ctx, "Plate-Defect Signatures Directly Measured in Vetted Set R (N = 5,398):", x: lx0 + 42, y: by0 + 272, size: 15, bold: true, color: "#1e3a8a")
-    drawText(ctx, "• Jan 9–10, 1953 Batch Burst: 100%-shadowed plate 08L9 (Jan 9) has 38 dots; next night 08BW (Jan 10) has 94 dots (#1 in survey).", x: lx0 + 42, y: by0 + 300, size: 13.5, bold: false, color: "#1e293b")
-    drawText(ctx, "• Extreme Overdispersion: Plate-to-plate variance / mean = 12.5× Poisson (median 5, max 94; top 10 plates hold 10.4% of Set R).", x: lx0 + 42, y: by0 + 325, size: 13.5, bold: false, color: "#1e293b")
-    drawText(ctx, "• Plate-Edge Density Spike: Outer plate regions (r > 2°) carry 1.43× higher density (140.3 vs. 98.3 /deg²) than plate centers.", x: lx0 + 42, y: by0 + 350, size: 13.5, bold: false, color: "#1e293b")
+    drawText(ctx, "Sensitivity to plate composition (5,398 provisional assignments)", x: lx0 + 42, y: by0 + 272, size: 15, bold: true, color: "#1e3a8a")
+    drawText(ctx, "• 08L9 supplies 38 of 64 modeled shadow detections. Omitting its detections and footprint gives a ratio of 0.955.", x: lx0 + 42, y: by0 + 300, size: 13.5, bold: false, color: "#1e293b")
+    drawText(ctx, "• The deficit-tail probability in the historical simulation cannot establish an excess.", x: lx0 + 42, y: by0 + 325, size: 13.5, bold: false, color: "#1e293b")
+    drawText(ctx, "• Comparing edge and central densities requires usable area by radius on each plate.", x: lx0 + 42, y: by0 + 350, size: 13.5, bold: false, color: "#1e293b")
 
     // --- RIGHT PANEL C: Real Palomar POSS-I Red (E) vs Blue (O) Scans ---
     let rx0: CGFloat = 1002, ry0: CGFloat = 112, rw: CGFloat = 862, rh: CGFloat = 850
@@ -1027,7 +990,7 @@ if let palPanels = root["pal_panels"] as? [[String: Any]], !palPanels.isEmpty {
         drawText(ctx, p["sub2"] as! String, x: tx, y: ry + 106, size: 14, bold: false, color: "#475569")
     }
 
-    drawText(ctx, "Three-Archive Synthesis (Palomar + Harvard + Heidelberg): Palomar's nuclear correlation is driven by its dome-open schedule (per-plate IRR = 0.88), vetted Set R shows a +79% shadow excess, and 1,086 independent glass plates replicate neither claim.",
+    drawText(ctx, "Historical results use approximate plate assignments and log dates. For corrected timing and the full catalogue see the v2 manuscript.",
              x: 56, y: 1004, size: 13.8, bold: true, color: "#0f172a")
     savePNG(ctx, figDir + "/fig5_palomar_audit.png")
 }
@@ -1045,6 +1008,7 @@ print("ALL_FIGURES_RENDERED_OK")
 
 
 def main():
+    print("Historical v1 results with revised labels. For the v2 figures run python -m scripts.v2.figures.")
     fdata = build_figure_data()
     write_svgs(fdata)
     render_pngs_with_swift(fdata)
