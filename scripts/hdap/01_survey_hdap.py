@@ -17,6 +17,8 @@ import urllib.parse
 import urllib.request
 from collections import Counter, defaultdict
 
+from exposure_overlap import common_shutter
+
 REPO_DIR = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 OUT_DIR = os.path.join(REPO_DIR, "data", "hdap")
 os.makedirs(OUT_DIR, exist_ok=True)
@@ -195,8 +197,8 @@ def main():
     for inst in by_inst:
         print(f"  IN_SHADOW={shadow_by_inst[inst]:4d}  SUNLIT={sunlit_by_inst[inst]:4d}  | {inst}")
 
-    # Detect simultaneous twin-tube (a/b) pairs!
-    # Twin plates have exact same instrument, |dMJD| < 0.015 (~20 min), angular sep < 1.0 deg, distinct plateid
+    # Select near-time candidate twins, then require positive common shutter time.
+    # The historical plan is retained separately; this change governs new surveys.
     by_inst_recs = defaultdict(list)
     for rec in classified:
         by_inst_recs[rec["inst"]].append(rec)
@@ -219,10 +221,14 @@ def main():
                     continue
                 # Angular separation
                 ddec = abs(a["dec"] - b["dec"])
-                dra = abs(a["ra"] - b["ra"]) * math.cos(math.radians(a["dec"]))
-                if dra > 180:
-                    dra = 360 - dra
+                dra = abs((a["ra"] - b["ra"] + 180) % 360 - 180) * math.cos(math.radians(a["dec"]))
                 if math.hypot(dra, ddec) <= 1.0 and abs(a["exp_min"] - b["exp_min"]) <= 15.0:
+                    try:
+                        shared_s, _, _ = common_shutter(a, b)
+                    except (KeyError, TypeError, ValueError):
+                        continue
+                    if shared_s <= 0:
+                        continue
                     used.add(i)
                     used.add(j)
                     twins.append((a, b))
