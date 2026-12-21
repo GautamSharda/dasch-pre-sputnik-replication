@@ -1,0 +1,5 @@
+side,planned,retained,known_pairs,minimum_s,maximum_s
+in_nuke,9,7,5,24970,31922
+out_nuke,9,7,5,22184,27572
+shadow,60,50,26,437349,476168
+sunlit,60,50,26,444051,476668

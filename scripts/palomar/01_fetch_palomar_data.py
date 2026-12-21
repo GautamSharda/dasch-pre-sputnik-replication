@@ -3,7 +3,7 @@
 01_fetch_palomar_data.py
 Downloads:
   1. Official STScI POSS-I SurveyPlateList.txt (all Palomar plate metadata & timestamps).
-  2. Public VASCO Palomar Set R (5,399 cleanest vetted objects) from SVO CAB (vanish-possi).
+  2. The disappearing-source Set R sample from SVO CAB (vanish-possi).
 """
 
 import os

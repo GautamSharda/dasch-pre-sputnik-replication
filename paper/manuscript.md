@@ -2,245 +2,200 @@
 
 **Authors:** Gautam Sharda (`me@gautamsharda.com`) & Neon (Antigravity)  
 **Zenodo Preprint DOI:** `10.5281/zenodo.25451744` (`https://doi.org/10.5281/zenodo.25451744`)  
-**Short Title:** Three-Archive Pre-Sputnik Shadow & Nuclear Audit (Palomar + Harvard + Heidelberg)  
-**Repository & Data:** `https://github.com/GautamSharda/dasch-pre-sputnik-replication` — Complete zero-dependency reproduction pipeline (Python 3 stdlib + single-file C extractor), verified catalogs, FITS scan cutouts, DSS scans, and simultaneous twin-plate pixel stamps.  
-**Pre-Registration:** Core 3D topocentric shadow geometry, matching rules, and tier definitions frozen in [`docs/PROTOCOL.md`](../docs/PROTOCOL.md) prior to photometry retrieval.
 
----
+> **Independent v2 proposal by Devin, pending author review.** The byline and DOI identify the original preprint. The [v1.0.2 snapshot](https://github.com/GautamSharda/dasch-pre-sputnik-replication/tree/7d8fc03f68e3ee4db6d73f7892426b7f286edf36) preserves the historical baseline.
 
 ## Abstract
 
-Recent studies of digitized Palomar Observatory Sky Survey I (POSS-I, 1949–1957) glass-plate copies have reported two striking pre-Sputnik anomalies: (i) a $\sim 65\text{–}68\%$ deficit of short-lived, star-like optical transients inside Earth's geometric shadow at geosynchronous altitude (Villarroel et al., 2025), and (ii) a $3.5\text{–}4.0\times$ excess of sunlit transients within $\pm 1\text{ day}$ of atmospheric nuclear-weapons tests (Bruehl & Villarroel, 2025). Subsequent re-analyses of the same POSS-I catalog have sharply diverged—with Watters, Dominé, Little, Pratt, Knuth, & Szenher (2026, `arXiv:2601.21946`) showing that spatial background clustering and Palomar's observing schedule explain the signals, while Doherty (2026, `arXiv:2604.00056`) reproduced the statistical correlations directly on the VASCO-provided processed catalog. Breaking this single-archive deadlock requires testing **independent telescopes, independent original glass negatives, and independent source-extraction pipelines**.
+We examine the association of candidate optical transients on Palomar red plates with nuclear-test dates and with the projected shadow of Earth. Reconstructing 2,718 historical dates gives a ratio of 1.447 for a candidate-positive day inside versus outside the published test windows. The probability of recording an eligible plate has ratio 1.430. Conditional on observing, the ratio is 1.012. Correcting the dates reduces the schedule ratio to 1.173. Across 633 represented plates, adjustment for exposure, pointing, year, season and image properties gives a count ratio of 1.009 (95% interval 0.748–1.360) for the US test date and following two UTC dates. Results vary with window and model.
 
-Here we present a **three-archive, two-continent independent audit and replication** spanning **Palomar POSS-I** (direct schedule and vetted `Set R` audit), **Harvard College Observatory (DASCH DR7, 858 clean matched exposures across 14 telescopes, USA & South Africa, 1935–1989)**, and **Landessternwarte Heidelberg-Königstuhl (HDAP, 228 clean simultaneous twin-tube plates from Germany's 16-inch Bruce Double Astrograph, 1920–1957)**:
+For 107,875 candidates and 63,500 controls, the exposure-integrated shadow count is 0.580 times its pooled expectation (0.127–1.166). Two plates account for 90% of the shortfall. On six plates with appreciable control coverage on both sides of the shadow, the within-plate ratio is 0.817 (0.701–1.656). A different sample selected for disappearing sources gives a pooled excess dominated by one plate. In the Harvard archive 241 matched pairs give 93 versus 100 bright candidates. Across 57 matched Heidelberg comparisons, zero unexplained strict twin coincidences survive additional cuts. Detection efficiencies for short red flashes remain unknown. The evidence leaves the physical interpretation of the Palomar detections open.
 
-1. **Archive 1 — Direct Audit of Palomar POSS-I (`Set R`, $N = 5{,}399$ cleanest vetted candidates + STScI official plate log, 643 northern plates across 312 observing nights, 1949–1957):**
-   - **Nuclear-Test Schedule Artifact:** Reproducing Bruehl & Villarroel (2025) and Doherty (2026)'s naive 2,718-calendar-day test on `Set R` yields $\mathrm{RR} = 1.492$ ($p = 0.0066$). Testing **Palomar's dome-open schedule alone with zero transient data** reproduces nearly the entire signal ($\mathrm{RR} = 1.400$, $p = 0.0198$), because $92.9\%$ of northern observing days in `Set R` ($99.4\%$ in `Set V`) contain candidates while ~2,406 closed-dome days were coded as zero. Restricting strictly to actual observing days/plates collapses the correlation completely: binary observing-day presence is $\mathrm{RR} = 1.065$ ($p = 0.128$), and **transients per plate taken are actually 12% lower during nuclear windows** ($7.52$ vs. $8.55\text{ / plate}$, $\mathrm{IRR} = 0.880$, $p_{\mathrm{exc}} = 0.824$).
-   - **Earth's-Shadow Reversal & Batch Clustering:** Only **10** of 645 northern POSS-I `E` plates intersect Earth's 3D topocentric umbra ($0.662\%$ geometric sky area $\to 35.8$ expected). Vetted `Set R` shows **64 objects in shadow ($1.186\%$, a $+79\%$ excess, $\mathrm{RR} = 1.790$, $p_{\mathrm{def}} = 0.931$)**—driven by plate-to-plate clustering ($12.5\times$ Poisson variance, $1.43\times$ edge-to-center gradient, and a Jan 9–10, 1953 batch burst across shadowed `08L9` [38 dots] and next-night `08BW` [94 dots, survey maximum]).
+## 1. Questions and scope
 
-2. **Archive 2 — Harvard DASCH DR7 (858 clean matched exposures across 54 Ecliptic patches, 14 telescopes, $108.7\text{ deg}^2\cdot\mathrm{hr}$, $m_{\lim} = 15.0\text{–}18.2$):**
-   - **Pre-Sputnik 3D Topocentric Shadow (1935–1953, $N = 241$ unique-night, epoch- & depth-matched pairs, $482$ exposures):** Matched ATLAS stars balance to $2.0\%$ ($8{,}725$ vs. $8{,}901$, $\mathrm{RR} = 0.980$). Astrometric and transient sensitivity is verified by recovering known 1936–1949 main-belt asteroids within arcseconds via IMCCE SkyBoT, including `(2117) Danmark` ($\Delta = 4.2''$), `(1967) Menzel` ($\Delta = 11.4''$), and a 62-year precovery of `(11732) 1998 KX48` ($\Delta = 4.4''$). Primary bright round PSF-matched transients (Tier 2, strictly asteroid-subtracted) show **no Earth's-shadow deficit**: **$93$ in-shadow vs. $100$ sunlit** ($\mathrm{RR} = 0.930$, $95\%\text{ CI } [0.59, 1.46]$, $p_{\mathrm{def}} = 0.395$; binary plate presence $48/241$ vs. $49/241$, $\mathrm{RR} = 0.980$, $p = 0.498$). The null holds in our deepest subsets ($m_{\lim} \ge 16.0$, $N = 86$: $43$ vs. $47$, $p = 0.415$; $m_{\lim} \ge 16.5$ up to $18.2$, $N = 56$: $37$ vs. $39$, $\mathrm{RR} = 0.949$, $p = 0.471$). At $95\%$ confidence, pre-Sputnik sunlit excess at $m \lesssim 16.5$ is $\le 1.22\text{ glints deg}^{-2}\text{ hr}^{-1}$ (max deficit $\le 36.4\%$).
-   - **1945–1956 Sunlit Nuclear-Test Windows ($\pm 1\text{ d}$, $N = 40$ pairs, $80$ exposures):** Matched stars balance ($959$ vs. $942$, $\mathrm{RR} = 1.018$), with **no nuclear-window excess**: Tier 0 ($113$ vs. $154$, $\mathrm{RR} = 0.734$, $p_{\mathrm{exc}} = 0.802$), Tier 2 ($12$ vs. $10$, $\mathrm{RR} = 1.200$, $p_{\mathrm{exc}} = 0.441$), and non-defect Tier 2c ($5$ vs. $8$, $\mathrm{RR} = 0.625$, $p_{\mathrm{exc}} = 0.626$).
-   - **Forensic Discovery (The Emulsion-Batch False-Positive Trap):** Before enforcing unique-night and $|\Delta\mathrm{yr}| \le 3\text{ yr}$ matching, faint near-limit `SUSPECTED_DEFECT` (bit 25) specks produced a striking **$-41.4\%$ apparent 3D-shadow deficit** ($167$ vs. $285$, $z = -2.63$, $p = 0.0045$) that passed a parallax control—before collapsing completely under proper controls ($90$ vs. $104$, $p = 0.28$ in-sample; $315$ vs. $373$, $70/70$ pair wins, $p = 0.134$ out-of-sample across 241 pairs; deep binary presence $49/86$ shadow vs. $46/86$ sunlit, with $4$ single-plate emulsion batches generating $78\%$ of the raw sum difference).
+A date can lack transient candidates because the survey took no eligible plate. A plate can have few candidates because the search was less sensitive in that field. Both mechanisms affect proposed tests of transient populations. The first concerns the reported excess near nuclear-test dates. The second concerns a proposed deficit where Earth would block sunlight from reaching a reflector near geosynchronous distance. [Bruehl & Villarroel (2025), Table 1](https://www.nature.com/articles/s41598-025-21620-3) · [Villarroel et al. (2025), §8](https://doi.org/10.1088/1538-3873/ae0afe)
 
-3. **Archive 3 — Heidelberg Observatory HDAP Simultaneous Twin-Tube Survey (276 streamed plates $\to$ 228 clean plates across the 40 cm / 16-inch Bruce Double Astrograph, $42.8\text{ deg}^2\cdot\mathrm{hr}$, median $2.6\text{-hr}$ exposures at $1.02''/\mathrm{px}$):**
-   - Because the Bruce Double Astrograph exposed **two separate glass plates simultaneously through twin 16-inch lenses at the exact same second**, real sky photons strike *both* plates at the exact same `(RA, Dec)` whereas single-plate photographic defects strike only one.
-   - After local Gaia DR3 proper-motion-backpropagated WCS recalibration ($\sim 1''$ RMS) and automated multi-exposure QC (catching 5 historic Max Wolf double/triple-exposure asteroid-hunting plates), we obtain **50 matched simultaneous shadow/sunlit twin pairs (200 plates, 1920–1933, mean $|\Delta\mathrm{yr}| = 0.25\text{ yr}$, median Gaia $B_P\ m_{50} = 15.75$ vs. $15.75$)** plus **7 matched 1945–1957 nuclear-window twin pairs (28 plates, $m_{50} = 16.25\text{–}16.75$)**.
-   - **Hardware Rejection of Film Flaws:** Across all 228 clean plates, twin-tube coincidence eliminated **99.7% of 13,132 single-plate non-Gaia dots** down to just **35** raw strict twin matches ($12$ in-shadow vs. $15$ sunlit, $p_{\mathrm{def}} = 0.431$, binary pair presence dead-even **$9$ vs. $9$**; nuclear windows $2$ vs. $6$, $p_{\mathrm{exc}} = 1.000$), fully consistent with our 4-way shifted-plate random background ($22.2$ expected by chance).
-   - **Zero Genuine Unexplained Flashes & 8.2× Tighter Limit:** Cross-matching all twin candidates against IMCCE SkyBoT, SIMBAD, and Pan-STARRS DR2—and visually inspecting saved side-by-side `Plate A vs. Plate B` pixel stamps—confirmed **22** real permanent stars/galaxies missing from Gaia (locked to $0.27''\text{–}1.4''$) and **0 genuine PSF-matched unexplained pre-Sputnik optical flashes** (**$0$ in Earth's shadow, $0$ in sunlight, $0$ near 1945–1957 nuclear tests**). This zero-background hardware null tightens the 95% confidence upper limit on bright ($m \lesssim 16$) pre-Sputnik sunlit glints by **8.2×**, down to **$\le 0.15\text{ glints deg}^{-2}\text{ hr}^{-1}$**.
+We reproduce the historical Palomar calendar counts, the Set R audit and selected score-based diagnostics. We then change the time source, denominator and controls explicitly. These are exploratory reanalyses. The published shadow simulation, including its quoted significance, has not been reproduced here. The Harvard and Heidelberg experiments test related predictions with different instruments, passbands and selection functions. We recount the released records without rerunning image extraction or external identifications.
 
-Both independent archives confirm that no bright ($m \lesssim 16.0\text{–}17.7$) pre-Sputnik Earth's-shadow transient deficit or nuclear-test spike exists outside POSS-I, and directly demonstrate how single-plate emulsion defects dominate historical transient catalogs. Because both archives are predominantly blue-sensitive and $2\text{–}4\text{ mag}$ shallower than POSS-I red plates ($R \approx 20$), a strictly faint ($R = 18\text{–}20$) or red-only population remains logically open for deeper independent archives.
+## 2. Palomar data and methods
 
----
+### 2.1 Catalogue choice and plate identity
 
-## 1. Introduction
+The disappearing-source search that produced Set R applied extensive counterpart rejection. Only 1,874 of its 5,399 positions have a neighbour within 1 arcsecond in the 107,875-candidate VASCO-ML v2.0.0 release. The matched neighbours are distinct. The fractions within 18° of the Galactic plane are 2,081/5,399 (38.5%) and 15,928/107,875 (14.8%). These differences motivate using Set R to test sensitivity to selection. [Solano et al. (2022)](https://arxiv.org/abs/2206.00907) · [Villarroel et al. (2026)](https://arxiv.org/abs/2602.15171) · [VASCO release](https://github.com/dca-doherty/VASCO-ML/tree/da491087de97de4e024bb6ba4f7dbe850118e64a/data)
 
-The Vanishing & Appearing Sources during a Century of Observations (VASCO) project mined digitized pre-Sputnik Palomar Observatory Sky Survey I (POSS-I, 1949–1957) red (`E`, Kodak `103a-E`, $R \lesssim 20.0$) glass-plate copies for single-epoch star-like transients missing from modern CCD surveys (Villarroel et al., 2020, 2021; Solano et al., 2022). Two striking statistical claims emerged from the resulting $\sim 107{,}875$-source POSS-I transient catalog:
+The STScI list contains 937 POSS-I E plates. For the historical assignment we approximate the 645 northern fields by 6.7° boxes and assign the closest eligible centre. Of 5,398 assigned positions, 2,255 fit more than one box. One position has no match. Among the 1,874 positional matches to the release, 90 assignments disagree with its plate identifier. The release supplies identities directly and provides 100 random controls on each of 635 fields. On their common footprint Set R contributes 5,388 assignments. [Catalogue audit](../data/v2/summary.json)
 
-1. **Earth's-Shadow Deficit (Villarroel et al., 2025, *PASP*):** A reported $\sim 65\text{–}68\%$ drop in transient surface density inside Earth's geometric shadow at geosynchronous altitude ($r_{\mathrm{GEO}} = 42{,}164\text{ km}$, $\mathrm{RR} \approx 0.32\text{–}0.35$), interpreted as evidence for sunlight glinting off artificial objects in high Earth orbit before Sputnik 1 (October 4, 1957).
-2. **Atmospheric Nuclear-Test Correlation (Bruehl & Villarroel, 2025, *Scientific Reports*; Bruehl, Doherty, Streblyanska, & Villarroel, 2026, `arXiv:2604.18799`):** A reported excess of transients within $\pm 1\text{ day}$ of 1949–1957 atmospheric nuclear tests ($\mathrm{IRR} \approx 1.45\text{–}1.80$ overall, rising to $\mathrm{IRR} \approx 3.53\text{–}3.98$ on sunlit plates).
+### 2.2 Clocks, dates and study populations
 
-In 2026, independent re-analyses of the same POSS-I dataset reached opposite conclusions:
-- **Watters, Dominé, Little, Pratt, Knuth, & Szenher (2026, `arXiv:2601.21946`)** demonstrated that the uniform-random spatial background assumption underlying the shadow test fails due to plate-edge gradients, voids, and clustered emulsion defects, and that the nuclear-test correlation becomes insignificant after properly normalizing by Palomar's observing schedule.
-- **Doherty (2026, `arXiv:2604.00056`)** independently re-modeled the VASCO-provided processed POSS-I catalog (without independent plate extraction) and reproduced the raw shadow deficit ($0.45\text{–}0.46\%$ vs. $\sim 1.4\%$ expectation) and sunlit nuclear IRR ($3.98$) under negative-binomial regression.
-- **Hambly & Blair (2024)** physically examined the Royal Observatory Edinburgh POSS-I glass copy plates scanned by SuperCOSMOS under a microscope, showing that mass-produced 2nd/3rd-generation contact copies harbor abundant star-like emulsion pinholes, bubbles, and dust specks that reproduce identically across independent scanners (DSS and SuperCOSMOS).
+The archived POSS-I E log encodes hundredths of an hour. The last field equals or exceeds 60 on 360 rows. Interpreting that field as minutes turns 06:67 on plate 08L9 (XE422) into 07:07 UT. The correct conversion gives 06:40:12 UT, close to the release time of 06:40. Clock correction alone changes no calendar date here. [Timing reconstruction](https://github.com/donalhill/poss-transients/blob/8f2fde1fa7f5f69d32e1e3f348ae59f247ae9d48/dates/plate_times.py) · [VI/25](https://vizier.cds.unistra.fr/viz-bin/VizieR?-source=VI/25/nposs)
 
-Re-analyzing one fixed processed catalog cannot break this deadlock. A decisive test requires **completely independent pre-Sputnik glass-plate archives**—and ideally, **simultaneous dual-telescope plates** where photographic emulsion flaws cannot masquerade as real photons.
+The release supplies ordinary ISO times for candidates and controls. Its documentation reports time corrections for 592 of 635 plates. Against the STScI log, **476 dates** differ. Of these, 471 move forward one day. Five differ by 62 to 829 days in absolute value. We use the release values as supplied and have not independently resolved those five discrepancies. We treat the release time as the exposure start. For integrated geometry we also use Hill's calibrated exposure midpoints, which agree on calendar date with the release. Durations span 40–70 minutes. [Release notes](https://github.com/dca-doherty/VASCO-ML/blob/da491087de97de4e024bb6ba4f7dbe850118e64a/data/README_v2.0.0.txt) · [Hill (2026)](https://doi.org/10.5281/zenodo.23549537) · [Plate crosswalk](../data/v2/plates.csv)
 
-We therefore conduct a two-archive independent replication combining:
-1. **Harvard College Observatory's DASCH DR7** (world's largest digitized original glass-negative archive, 14 telescopes across Massachusetts and South Africa, yielding 241 independent pre-Sputnik shadowed nights—$\sim 20\times$ more shadowed nights than POSS-I), and
-2. **Landessternwarte Heidelberg-Königstuhl's HDAP** (original glass negatives from Max Wolf's 40 cm / 16-inch **Bruce Double Astrograph**, whose twin parallel refractors exposed two separate glass plates of the exact same sky simultaneously at $1.02''/\mathrm{px}$ resolution for $2\text{–}3.5\text{ hours}$).
+The nuclear analysis spans 19 November 1949 through 28 April 1957 inclusive. It includes 643 northern log plates. Ten lack catalogue rows. Including them with zero candidates tests a search-completeness assumption. They retain log dates in the corrected schedule. Restricting to 633 represented plates removes uncertainty about those ten yields but selects fields on catalogue presence. For shadow comparisons we show the entire release and a pre-Sputnik restriction. XE115 and XE198, with 13 candidates combined, date to 20 December 1957. They are the only represented plates after the launch.
 
----
+### 2.3 Statistical units
 
-## 2. Methods
+The calendar-day endpoint records at least one candidate. Its inside/outside risk ratio factors exactly into the ratio for recording an eligible plate and the ratio for finding any candidate given such a plate. This follows because every positive date is an observing date. The plate log alone cannot distinguish weather, scheduling, other programmes or incomplete coverage on dates with no eligible plate. Counts per plate and per exposure minute measure intensity.
 
-### 2.1 Exact 3D Topocentric Earth's-Shadow Geometry
-For every exposure in both archives, we compute the exact 3D topocentric intersection of the observatory's line-of-sight ray $\mathbf{r}_{\mathrm{obs}}(t) + s\hat{\mathbf{u}}$ with the geosynchronous shell ($r_{\mathrm{GEO}} = 42{,}164\text{ km}$) against Earth's cylindrical umbra ($R_\oplus = 6{,}371\text{ km}$) at start, midpoint, and end of exposure $[t_{\mathrm{start}}, t_{\mathrm{mid}}, t_{\mathrm{end}}]$. Observatories explicitly modeled:
-- **Harvard DASCH:** Boyden Station, South Africa ($\phi = -29.039^\circ, \lambda = +26.405^\circ$) and Oak Ridge / Cambridge, MA ($\phi = +42.505^\circ, \lambda = -71.558^\circ$).
-- **Heidelberg HDAP:** Landessternwarte Heidelberg-Königstuhl, MPC 024 ($\phi = +49.399^\circ, \lambda = +8.721^\circ$).
+For shadow ratios, let a plate have candidate count *n*, summed candidate obscuration *o* and obscured control fraction *f*. The numerator sums *o*. The pooled denominator multiplies the total candidate count by the global obscured control fraction. Equal numbers of controls per plate give fields equal weight in that fraction. This comparison retains whole-plate effects and assumes exchangeable expected yields per unit of control coverage. The within-plate denominator sums *n f* over nonempty plates with 0 < *f* < 1. Its numerator uses the same plates. Conditioning on plate yield removes differences in whole-plate intensity, including any real whole-plate signal. It still requires representative spatial controls.
 
-An exposure is strictly **`IN_SHADOW`** only if all three epochs fall inside Earth's 3D umbra ($\rho_\perp < 6{,}371\text{ km}$), and strictly **`SUNLIT`** only if outside the umbra at all three epochs with anti-solar separation $> 20^\circ$.
+We use 10,000 block bootstrap draws and report exploratory 95% percentile intervals for finite ratios. Units are calendar months for the calendar and unadjusted count rates, UT dates for shadow contrasts and matched pairs for the independent archives. We recompute denominators in each draw. Tables count undefined draws. Model intervals use year-month clustered covariance. Exact paired sign flips test a shadow deficit or nuclear excess under within-pair exchangeability. Few informative dates, repeated fields and multiple specifications limit inference. No adjustment for multiplicity is applied. [Detailed specifications](../docs/V2.md)
 
----
+## 3. Nuclear-test windows
 
-### 2.2 Archive 1: Harvard DASCH DR7 Pipeline (858 Clean Matched Exposures)
-Pre-registered in [`docs/PROTOCOL.md`](../docs/PROTOCOL.md):
-- **Survey Grid:** 54 high-Galactic-latitude ($|b| \ge 18^\circ$) Ecliptic patches spaced every $5^\circ$ ($20' \times 20'$ each, $0.1111\text{ deg}^2$), drawing from **21,096 clean pre-Sputnik** (1935–1956) and **6,783 post-1965** (1970–1989) DASCH DR7 exposures.
-- **Strict 1:1 Pairing (Unique Nights):** Greedy minimum-cost matching within the exact same `(patch, telescope series)`, at most 1 exposure per calendar night per arm, $|\Delta\mathrm{yr}| \le 3.0\text{ yr}$, $|\Delta m_{\lim}| \le 0.5\text{ mag}$, $|\Delta\mathrm{airmass}| \le 0.35$:
-  - **Arm 1 (Pre-Sputnik 3D Shadow, 1935–1953):** 241 clean pairs (482 exposures, $m_{\lim} = 15.0\text{–}18.2$, median $15.72$, mean $\Delta m_{\lim} = -0.006\text{ mag}$, mean $|\Delta\mathrm{yr}| = 0.62\text{ yr}$), plus deep subsets **Arm 1B** ($m_{\lim} \ge 16.0$, $N = 86$) and **Arm 1C** ($m_{\lim} \ge 16.5$ up to $18.2$, $N = 56$).
-  - **Arm 2 (Post-1965 Damon Patrol Control, 1970–1989):** 148 clean pairs (296 exposures, shallow $m_{\lim} = 14.0\text{–}15.65$, median $14.53$).
-  - **Arm 3 (1945–1956 Sunlit Atmospheric Nuclear-Test Windows, $\pm 1\text{ d}$):** 40 clean pairs (80 exposures, $|\Delta\mathrm{yr}| \le 2.5\text{ yr}$, matched against quiet sunlit plates $> 10\text{ d}$ from any detonation across 158 US/USSR/UK 1945–1957 atmospheric tests).
-- **Automated QC & Detection Tiers:** Using exact `daschlab` bitmasks (`SUSPECTED_DEFECT = 1<<25`, `MULT_EXP_UNMATCHED = 1<<8`, `UNCERTAIN_DATE = 1<<9`, etc.) plus an **automated double-exposure vector-shift detector** (which caught and rejected unlogged double-exposure plate `mf22035`, `54/75` unmatched objects shifted by `(+10.9, -1.9) px`), we evaluate pre-registered unmatched tiers from **Tier 0** (all unmatched) through **Tier 2 [PRIMARY]** (bright $\ge 0.5\text{ mag}$ above local limit, round $e \le 0.35$, stellar FWHM $0.55\text{–}1.85\times\mathrm{FWHM}_{\mathrm{med}}$), **Tier 2 Binary** ($\ge 1$ per plate), **Tier 2c** (`bit25 = 0`), **Tier 2b** ($\ge 1\text{ mag}$, $e \le 0.25$), and **Forensic Faint `bit25` Sharp-Round specks**.
-- **Verification:** All 232 clean Tier 2 detections across 118 plates were cross-matched against IMCCE SkyBoT (`0` failures), and 8 real $835 \times 835$ `BITPIX=16` FITS glass-plate cutouts were retrieved via `POST /dasch/dr7/cutout` for direct visual verification (**Figure 1**).
+### 3.1 Historical reconstruction and date sensitivity
 
----
+The log-date join recovers every entry of the published daily count series. There are 107,862 candidates on **309 positive dates**. We use that tabulation in place of the 310 dates described in prose. The repository's ±1-day windows span 326 days and the published worldwide indicator spans 347, with 324 days in common.
 
-### 2.3 Archive 2: Heidelberg HDAP Simultaneous Twin-Tube Pipeline (228 Clean Plates)
-We queried all **15,663 pre-1957 WCS-solved plates** ($\ge 10\text{ min}$) from `lsw.plates` on the GAVO Data Center (`dc.g-vo.org/tap`): 7,061 Bruce Double Astrograph, 4,781 Wolf's Doppelastrograph, and 3,821 72 cm Walz Reflector plates. Visual inspection of a 90-min Walz Reflector cutout (`D2703`) revealed fast parabolic-mirror coma tails and single-plate exposures; we therefore selected the **40 cm (16-inch) Bruce Double Astrograph**, whose twin parallel achromatic refractors exposed **3,623 simultaneous pre-Sputnik plate pairs (`a` + `b`, taken within minutes of each other on the exact same sky)**, including **153 high-latitude ($|b| \ge 18^\circ$) `IN_SHADOW` twin pairs**.
+| Sample, dates and ±1-day calendar | Positive per calendar day | Eligible plate per day | Positive per observing day | Count per plate |
+| --- | ---: | ---: | ---: | ---: |
+| Set R, log, repository | 1.492 | 1.400 | 1.065 | 0.880 |
+| Set R, log, published | 1.528 | 1.430 | 1.068 | 0.917 |
+| Full, log, published | 1.447 | 1.430 | 1.012 | 1.072 |
+| Set R, corrected, repository | 1.203 | 1.164 | 1.034 | 0.830 |
+| Full, corrected, published | 1.200 | 1.173 | 1.023 | 1.069 |
 
-- **Matched Plan (`scripts/hdap/03_build_hdap_plan.py`):**
-  - **HDAP Shadow Arm:** 60 unique-night `IN_SHADOW` Bruce twin pairs matched 1:1 to 60 unique-night `SUNLIT` Bruce twin pairs ($|\Delta\mathrm{yr}| \le 3.5\text{ yr}$, $|\Delta\mathrm{exp}|/\mathrm{exp} \le 0.25$, similar $|b|$ and $\delta$).
-  - **HDAP Nuclear Arm (1945–1957):** All 9 sunlit Bruce twin pairs within $\pm 1\text{ day}$ of an atmospheric nuclear test matched 1:1 to 9 quiet sunlit Bruce twin pairs.
-- **Custom C Matched-Filter Extractor & Gaia DR3 Proper-Motion WCS Lock (`extract_fits.c`, `twin_engine.py`):**
-  - All **138 twin pairs (276 glass plates, `0` failures)** were streamed via GAVO SODA server-side cutouts (`31.2' × 31.2'`, centered on each twin pair's exact midpoint) alongside matching **Gaia DR3 (`gaia.dr3lite`)** star cones.
-  - Our compiled C extractor applies a $64 \times 64$-pixel robust MAD sky mesh and a separable Gaussian matched filter ($\sigma = 2.0\text{ px}$, tuned for $5\text{–}10''$ glass-plate PSFs).
-  - Each plate is independently recalibrated to Gaia DR3—with **Gaia proper motions explicitly back-propagated 70–105 years from epoch 2016.0 to the exact plate epoch** to eliminate high-proper-motion false positives—via a wide 2D translation vote ($\pm 600''$) plus 4-pass sigma-clipped affine fitting, achieving $\sim 0.7''\text{–}1.5''$ RMS.
-- **Multi-Exposure QC & Twin Coincidence:**
-  - Our automated vector-shift detector independently caught and rejected **5 classic Max Wolf double/triple-exposure asteroid-hunting twin pairs** (`B6132`, `B5998`, `B6060`, `B6054`, `B7445`, where every bright star repeats at constant $\pm 10''\text{–}23''$ offsets in RA), leaving **50 clean matched Shadow/Sunlit twin pairs (200 plates, 1920–1933, mean $|\Delta\mathrm{yr}| = 0.25\text{ yr}$, median exposure $154\text{ m}$ vs. $160\text{ m}$, $40.6\text{ deg}^2\cdot\mathrm{hr}$)** and **7 clean matched 1945–1957 Nuclear twin pairs (28 plates, $2.23\text{ deg}^2\cdot\mathrm{hr}$)**.
-  - Inside a circular $13.5'$-radius ROI (excluding bright-star halos), every non-Gaia star-like source ($> 7.5''$ from both back-propagated and 2016 Gaia stars) is classified as **Single-Plate Only** vs. **Simultaneous Twin-Coincident (`a` AND `b` within $4.2''$)**: **Tier A [STRICT]** ($\mathrm{SNR}_a, \mathrm{SNR}_b \ge 4.2$, $\mathrm{SNR}_{\mathrm{joint}} \ge 6.5$) and **Tier B [DEEP]** ($\mathrm{SNR}_a, \mathrm{SNR}_b \ge 3.6$, $\mathrm{SNR}_{\mathrm{joint}} \ge 5.6$).
-  - **Empirical Random Background Control:** Shifting Plate `a` against Plate `b` by $(\pm 30'', \pm 30'')$ directly measures the exact chance overlap rate of single-plate defects on every pair.
-  - **External Verification & Stamps:** All 66 surviving twin-coincident candidates were cross-checked against **IMCCE SkyBoT**, **SIMBAD TAP**, and **MAST Pan-STARRS DR2**, and $61 \times 61$ raw `Plate A` & `Plate B` pixel stamps were archived for direct visual audit (**Figure 4**).
+**Table 1.** Each cell is the in-window value divided by the out-of-window value. The full rows include the ten zero-filled log plates. The [calendar table](../data/v2/calendar.csv) supplies both fractions, uncertainty and alternative eligibility rules.
 
-### 2.4 Non-Parametric Statistical Inference
-All rate ratios ($\mathrm{RR} = \sum A_i / \sum B_i$) and $p$-values in both archives are computed via **20,000 exact paired sign-flip permutations** and **5,000 paired bootstraps**—requiring zero Poisson or negative-binomial parametric assumptions. For zero-event twin-tube bounds, we use the exact 95% Poisson upper limit ($-\ln(0.05) = 2.996$ divided by sunlit twin exposure-area).
+On the original published calendar, 54/54 eligible observing dates inside and 255/258 outside have candidates. Thus the binary endpoint is nearly saturated. Its historical calendar ratio has a month-bootstrap interval of 0.923–2.023, and the schedule ratio has interval 0.910–2.004. With corrected dates the corresponding conditional counts are 46/46 and 262/268. The corrected conditional interval (1.004–1.046) is sensitive to the unverified zeros. With only represented plates every observing day is positive by construction. The full-catalogue per-plate ratio then changes from 1.052 on log dates to 1.049 on corrected dates.
 
----
+On the repository calendar the all-declination schedule ratio changes from 1.262 to 1.042. That expansion extends beyond the Set R footprint. Set R's historical 812/108 versus 4,572/535 candidates per plate give 0.880 (0.552–1.255). The original one-sided excess permutation gives p = 0.824. A large excess-tail probability provides no evidence for a reduction. Restricting to unique plate boxes gives 0.913 on log dates and 0.884 after correction. [Historical results](../data/palomar/palomar_audit_results.json)
 
-## 3. Results
+### 3.2 Exposure and adjusted counts
 
-### 3.1 Harvard DASCH DR7: Validation, Shadow Null, Nuclear Null & Emulsion-Batch Trap
+On the 633 represented plates we compare US test dates from a public detonation chronology and the published worldwide indicator. The US day 0–2 window contains 12,591 candidates on 60 plates over 3,030 minutes. The comparison contains 95,271 candidates on 573 plates over 27,015 minutes. The count ratio is 1.262 (0.880–1.554) per plate and 1.178 (0.804–1.479) per minute. The score sum per plate has ratio 1.349 (0.859–1.868). [US times and sources](https://github.com/donalhill/poss-transients/blob/8f2fde1fa7f5f69d32e1e3f348ae59f247ae9d48/data/us_shot_times.csv) · [Rates](../data/v2/rates.csv)
 
-**Astrometric & Transient Sensitivity Validation:** Cross-matching our DASCH survey plates against IMCCE SkyBoT recovered **three distinct pre-Sputnik main-belt asteroids across five exposures** with tight astrometric and photographic-blue magnitude agreement: **`(2117) Danmark`** (`mf38327`, 1949-05-25, `IN_SHADOW`, $m = 16.83$, $V = 15.6$, $\Delta = 4.2''$), **`(1967) Menzel`** (moving across `mf32488`/`mf32492`, May 1944, $\Delta = 11.4''$ and $6.9''$), and a **62-year precovery of `(11732) 1998 KX48`** (`mf22033`/`mf22031`, July 15, 1936, $m = 16.56$, $V = 16.6$, $\Delta = 4.4''$). Direct FITS scan inspection (**Figure 1**) visually confirms these crisp asteroids, clean bright in-shadow Tier 2 sources (`mf40372`, `b69963`), a coarse 3-inch patrol-lens sunlit smudge (`rb11796`), the rejected double-exposure ghosting on `mf22035`, and a sharp near-limit 1945 emulsion speck on `mf33844`.
+We fit negative-binomial and Poisson log means with log exposure offset. The year-factor specification uses sky position, annual phase, year, completeness and stellar width. A second specification changes the sky terms, adds dust and uses a linear year trend. Three missing stellar widths take the sample median. Models cover 68 observing months. The covariates are proxies for search sensitivity and adjusting for them may remove part of an association of interest.
 
-![Figure 1: Real Harvard DASCH DR7 FITS Scan Verification](../figures/fig1_fits_cutouts.png)
+| Window | Plates in / out | Per minute | Negative binomial, year factors (95% interval) | Poisson, year factors (95% interval) |
+| --- | ---: | ---: | ---: | ---: |
+| US UTC days 0–2 | 60 / 573 | 1.178 | 1.009 (0.748–1.360) | 1.036 (0.772–1.390) |
+| US elapsed 0 to <72 h | 52 / 581 | 1.077 | 0.957 (0.780–1.173) | 0.905 (0.716–1.145) |
+| US UTC ±1 day | 42 / 591 | 1.201 | 1.137 (0.918–1.407) | 1.247 (1.003–1.551) |
+| US fixed Pacific time, days 0–2 | 55 / 578 | 1.080 | 0.951 (0.758–1.194) | 0.950 (0.765–1.181) |
+| US site dates, days 0–2 | 57 / 576 | 1.112 | 0.950 (0.763–1.184) | 0.937 (0.758–1.159) |
+| Published worldwide ±1 day | 98 / 535 | 1.014 | 0.931 (0.784–1.105) | 0.980 (0.792–1.213) |
 
-**Table 1. Archive 1 — Harvard DASCH DR7 Hardened Replication Results (858 Clean Matched Exposures)**
+**Table 2.** Membership uses the exposure start. Calendar day 0 can include pre-detonation hours. Switching to elapsed time changes membership for 26 plates. The site-date comparison uses the listed local test date and Palomar civil date. [Adjusted estimates](../data/v2/models.csv)
 
-| Arm & Metric | Pairs ($N$) | Condition A | Control B | Rate Ratio ($\mathrm{RR}$) | 95% Bootstrap CI | Pairs ($A<B$ / $A>B$) | Perm. $z$ | One-Sided $p$ |
-|---|---:|---:|---:|---:|---:|---:|---:|---:|
-| **Arm 1: Pre-Sputnik 3D Shadow ($m_{\lim} \ge 15.0$, 1935–1953)** | | **Shadow** | **Sunlit** | | | | | **$p_{\mathrm{def}}$** |
-| Control: Matched ATLAS Stars | 241 | 8,725 | 8,901 | 0.980 | [0.95, 1.01] | 122 / 93 | −1.28 | 0.205 (2s) |
-| Control: Matched Faint Stars ($\le 1\text{ mag}$) | 241 | 3,009 | 3,075 | 0.979 | [0.92, 1.04] | 102 / 115 | −0.70 | 0.498 (2s) |
-| Tier 0: All Unmatched | 241 | 1,431 | 1,453 | 0.985 | [0.74, 1.28] | 105 / 95 | −0.11 | 0.459 |
-| Tier 1b: Unmatched Non-Defect (`bit25 = 0`) | 241 | 522 | 440 | 1.186 | [0.81, 1.74] | 63 / 80 | +0.87 | 0.804 |
-| **Tier 2 [PRIMARY]: Strict Ast-Subtracted** | **241** | **93** | **100** | **0.930** | **[0.59, 1.46]** | **38 / 36** | **−0.32** | **0.395** |
-| Tier 2: Binary Plate Presence ($\ge 1$) | 241 | 48 | 49 | 0.980 | [0.72, 1.35] | 30 / 29 | −0.13 | 0.498 |
-| Tier 2c: Star-like + Non-Defect (`bit25 = 0`) | 241 | 36 | 43 | 0.837 | [0.42, 1.86] | 18 / 21 | −0.47 | 0.351 |
-| Tier 2b: Ultra-Bright ($\ge 1\text{ mag}$, $e \le 0.25$) | 241 | 17 | 20 | 0.850 | [0.39, 1.86] | 14 / 13 | −0.44 | 0.385 |
-| Forensic: Faint `bit25` Sharp-Round | 241 | 315 | 373 | 0.845 | [0.63, 1.13] | 70 / 70 | −1.14 | 0.134 |
-| **Arm 1 Deep Subsets (Strict Ast-Subtracted Tier 2)** | | | | | | | | **$p_{\mathrm{def}}$** |
-| Arm 1B: $m_{\lim} \ge 16.0$ (Stars 5,429 / 5,474) | 86 | 43 | 47 | 0.915 | [0.50, 1.66] | 22 / 17 | −0.30 | 0.415 |
-| Arm 1C: $m_{\lim} \ge 16.5$ up to $18.2$ (Stars 4,306 / 4,320) | 56 | 37 | 39 | 0.949 | [0.47, 1.84] | 17 / 14 | −0.16 | 0.471 |
-| **Arm 2: Post-1965 Damon Control (1970–1989, $m_{\lim}\approx 14.5$)** | 148 | 13 | 3 | 4.333 | [0.86, 20.0] | 3 / 8 | +1.47 | 0.973 |
-| **Arm 3: 1945–1956 Sunlit Nuclear Windows ($\pm 1\text{ d}$)** | | **In-Win** | **Out-Win** | | | | | **$p_{\mathrm{exc}}$** |
-| Control: Matched ATLAS Stars | 40 | 959 | 942 | 1.018 | [0.97, 1.07] | 15 / 16 | +0.74 | 0.494 (2s) |
-| Tier 0: All Unmatched | 40 | 113 | 154 | 0.734 | [0.52, 1.25] | 14 / 15 | −1.01 | 0.802 |
-| **Tier 2 [PRIMARY]: Bright Round PSF** | **40** | **12** | **10** | **1.200** | **[0.50, 8.00]** | **3 / 5** | **+0.34** | **0.441** |
-| Tier 2c: Star-like + Non-Defect (`bit25 = 0`) | 40 | 5 | 8 | 0.625 | [0.00, 6.00] | 1 / 2 | −0.39 | 0.626 |
+Only nine months supply exposed plates for the symmetric US comparison. Its year-factor Poisson interval just excludes unity. Omitting March 1955 gives 1.328 (0.976–1.809). The alternative sky and dust Poisson specification gives 1.066 (0.888–1.280) on the full symmetric comparison. Removing each of eight US test periods in turn gives year-factor negative-binomial estimates of 0.889–1.192 for days 0–2 and 1.057–1.203 for ±1 day. The 1955 period alone removes 33 of 60 exposed plates for days 0–2. We find **no clear residual excess across these specifications**. The estimates allow consequential effects in either direction. [Period omissions](../data/v2/campaigns.csv)
 
-Across every Harvard arm, depth cut, and declination split (equatorial $|\delta| \le 10^\circ$ binary presence $6/69$ vs. $9/69$, $p = 0.30$; off-equator $87$ vs. $86$), **both the Earth's-shadow deficit and nuclear-test spike fail to replicate** (**Figure 2**). The 95% one-sided upper bound on pre-Sputnik sunlit transient excess at $m \lesssim 16.5$ is **$\le 1.22\text{ glints deg}^{-2}\text{ hr}^{-1}$** (maximum plausible deficit $\le 36.4\%$, decisively excluding a $65\%$ POSS-I-amplitude deficit in this brightness range). As expected physically, shallow post-1965 Damon patrol plates ($1.6''$ aperture, $m_{\lim} \approx 14.5$, tracked $35\text{ m}$ exposures where sub-second glints suffer $\sim 9\text{ mag}$ fluence dilution) are too shallow to detect typical GEO satellite glints.
+### 3.3 Historical score diagnostics
 
-![Figure 2: Forest Plot Across Harvard DASCH Replication Arms](../figures/fig2_forest_plot.png)
+The 370-date filter used in the older ML analysis retains 99,933 candidates on 276 positive log dates. The in-window and comparison groups contain 26 and 344 dates. Weighting by the distributed ZIP scores gives a daily mean ratio of 1.876714 and a one-sided permutation p = 0.02110. After one-to-one coordinate and date matching, substituting the release scores gives 1.841864 and p = 0.02490. This isolates a numerical consequence of score choice. The exact inputs used for earlier saved runs remain unverified. These permutations exchange dates freely and do not preserve campaigns.
 
-**The Emulsion-Batch False-Positive Trap:** In an initial 18-patch pilot ($N = 135$) lacking unique-night and epoch-proximity enforcement, faint near-limit `bit25` sharp-round specks exhibited a striking **$-41.4\%$ apparent 3D-shadow deficit ($167$ vs. $285$, $z = -2.63$, $p = 0.0045$)** that vanished in a parallax-sunlit control ($-7.1\%$, $p = 0.42$). Auditing plate dates revealed clean November 1952 nights (`mf40366/72/73`) paired repeatedly against defect-heavy 1937 and April 1945 emulsion batches (`mf33844/48/69`). Enforcing unique nights and $|\Delta\mathrm{yr}| \le 3\text{ yr}$ immediately collapsed the deficit in-sample ($90$ vs. $104$, $p = 0.28$) and out-of-sample across our 54-patch survey ($315$ vs. $373$, $70/70$ pair wins, $p = 0.134$; in $m_{\lim} \ge 16.0$, binary plate presence is actually higher in shadow at **$49/86$ vs. $46/86$**, while just 4 outlier sunlit plates account for $78\%$ of the raw count difference—**Figure 3**).
+The older decile code uses a geocentric 8.50° cone at 08 UT and fixed 0.692% expectation. We recover 22 versus 31 shadow candidates among the top 9,994 using the two respective score sets. The ML paper describes topocentric 8.96° geometry. The numerical agreement with selected diagnostics leaves that methodological difference unresolved. The scores measure resemblance to training labels. Their calibration for physical flashes is unknown. [Historical diagnostics](../data/v2/legacy_ml.csv) · [Decile code](https://github.com/dca-doherty/VASCO-ML/blob/da491087de97de4e024bb6ba4f7dbe850118e64a/MLscripts/shadow_deficit_deciles.py) · [ML paper](https://www.nature.com/articles/s41598-026-66148-2)
 
-![Figure 3: Anatomy of the Emulsion-Batch False-Positive Trap](../figures/fig3_emulsion_trap.png)
+## 4. Palomar shadow
 
----
+### 4.1 Historical Set R comparison
 
-### 3.2 Heidelberg HDAP Simultaneous Twin-Tube Survey: Hardware Elimination of Film Flaws
+The original cylindrical shadow calculation places 64 of 5,398 assigned objects in shadow at the logged starts, against 35.76 expected from an 11 × 11 grid on each of 645 plates. The pooled ratio is 1.790 (exploratory night-bootstrap interval 0.805–3.290). The original p = 0.931 tests for a deficit. That simulation moves shadow fractions between plates and compares fractional expectations with an observed integer count. It assumes interchangeable plates and omits sampling variation within plates. Its tail probability provides no evidence for an excess. [Historical audit](../data/palomar/palomar_audit_results.json)
 
-Our second independent archive directly tests what happens when single-plate emulsion flaws are stripped away by **simultaneous two-telescope hardware** across **228 clean 16-inch Bruce Double Astrograph glass plates** (**Table 2**, **Figure 4**).
+Plate 08L9 (XE422) supplies 38 of the 64. Removing its candidates and footprint yields a pooled ratio of 0.955. Correcting the clock alone gives 63/32.02 = 1.967 pooled, 1.026 within plates and 1.063 pooled without 08L9. With calibrated integration and the same grid on the 635 represented fields, Set R gives 56.86/28.44 = 1.999 pooled, 0.958 within and 0.950 pooled without 08L9. A single fully shadowed field thus accounts for much of the pooled excess across timing choices. We also withdraw the historical radial densities. Their denominators used one nominal plate area for counts from many plates. An edge comparison requires usable areas by radius across the survey. [Plate influence](../data/v2/influence.csv)
 
-**Table 2. Archive 2 — Heidelberg HDAP Simultaneous Twin-Tube Bruce Double Astrograph Results (228 Clean Plates)**
+### 4.2 Common controls and exposure timing
 
-| Arm & Metric | Matched Twin Pairs ($N$) | Condition A | Control B | Rate Ratio ($\mathrm{RR}$) | 95% CI | Pairs ($A<B$ / $A>B$) | Perm. $z$ | One-Sided $p$ |
-|---|---:|---:|---:|---:|---:|---:|---:|---:|
-| **HDAP Shadow Arm (1920–1933, 200 plates, $40.6\text{ deg}^2\cdot\mathrm{hr}$, $m_{50}=15.75$ vs. $15.75$)** | | **Shadow** | **Sunlit** | | | | | **$p_{\mathrm{def}}$** |
-| Control: Twin Gaia DR3 Stars (`a` AND `b`) | 50 | 2,787 | 3,153 | 0.884 | [0.78, 1.00] | 28 / 21 | −1.85 | 0.062 (2s) |
-| Control: Faint Twin Gaia Stars ($B_P \ge 15$) | 50 | 1,472 | 1,699 | 0.866 | [0.74, 1.03] | 26 / 22 | −1.60 | 0.113 (2s) |
-| Single-Plate Non-Gaia Flaws Only ($\mathrm{SNR} \ge 4.5$) | 50 | 5,691 | 6,226 | 0.914 | [0.63, 1.32] | 24 / 26 | −0.46 | 0.346 |
-| **Tier A [STRICT]: All Twin Matches (`a` + `b`)** | **50** | **12** | **15** | **0.800** | **[0.27, 2.50]** | **7 / 8** | **−0.41** | **0.431** |
-| Tier A: Empirical Shifted Random Background ($\pm 30''$) | 50 | 8.2 | 12.2 | 0.673 | [0.27, 2.25] | 9 / 9 | −0.66 | 0.347 |
-| **Tier A: Binary Twin-Pair Presence ($\ge 1$)** | **50** | **9** | **9** | **1.000** | **[0.40, 2.40]** | **7 / 7** | **0.00** | **0.607** |
-| Tier B [DEEP]: All Twin Matches (`a` + `b`) | 50 | 24 | 31 | 0.774 | [0.32, 2.00] | 11 / 10 | −0.51 | 0.409 |
-| Tier B: Shifted Random Background ($\pm 30''$) | 50 | 14.8 | 19.8 | 0.747 | [0.33, 1.90] | 14 / 13 | −0.58 | 0.397 |
-| Tier A Verified Persistent Stars/Galaxies (Pan-STARRS) | 50 | 8 | 7 | 1.143 | — | — | — | — |
-| Tier A Loose Unexplained Matches (vs. bg 8.2 / 12.2) | 50 | 4 | 8 | 0.500 | — | — | −0.85 | 0.329 |
-| **Genuine PSF-Matched Unexplained Flashes ($\le 2.5''$)** | **50** | **0** | **0** | — | — | **0 / 0** | **0.00** | **Null** |
-| **HDAP Nuclear Arm (1945–1957, 28 plates, $2.23\text{ deg}^2\cdot\mathrm{hr}$, $m_{50}=16.25\text{–}16.75$)** | | **In-Win** | **Out-Win** | | | | | **$p_{\mathrm{exc}}$** |
-| Control: Twin Gaia DR3 Stars (`a` AND `b`) | 7 | 1,707 | 1,609 | 1.061 | [0.85, 1.37] | 2 / 4 | +0.49 | 0.623 (2s) |
-| Single-Plate Non-Gaia Flaws Only ($\mathrm{SNR} \ge 4.5$) | 7 | 191 | 1,024 | 0.187 | [0.13, 0.29] | 7 / 0 | −2.11 | 1.000 |
-| **Tier A [STRICT]: All Twin Matches (`a` + `b`)** | **7** | **2** | **6** | **0.333** | **[0.00, 0.50]** | **4 / 0** | **−1.99** | **1.000** |
-| **Genuine PSF-Matched Unexplained Flashes ($\le 2.5''$)** | **7** | **0** | **0** | — | — | **0 / 0** | **0.00** | **Null** |
+At release starts the historical cylinder places 345 of 63,500 random positions in shadow. Against this fraction, Set R gives a pooled ratio of 1.913 (56/5,388 in shadow) and the full catalogue gives 0.551 (323/107,875). The signs relative to unity differ even with common times and geometry. The published plate-coverage analysis reported 349 shadow candidates and a 7.6σ deficit. The full catalogue recovers the direction of that result. Reproducing the significance would require the original controls and simulation. [Villarroel et al. (2025), §8](https://doi.org/10.1088/1538-3873/ae0afe)
 
-Key Heidelberg empirical findings:
-1. **99.7% Hardware Rejection of Film Flaws:** Across all 228 clean plates, single plates carried **13,132** non-Gaia star-like defects (`11,917` shadow arm + `1,215` nuclear arm). Simultaneous twin-tube coincidence cut this immediately to **35** strict Tier A matches (`12` shadow, `15` sunlit, `2` in-nuclear, `6` quiet-nuclear)—completely ruling out any shadow drop (`p = 0.431`, binary `9 vs 9`) or nuclear spike (`p = 1.000`).
-2. **Real Sky Objects Confirmed, Zero Unexplained Flashes:** External cross-matching against **Pan-STARRS DR2** and **SIMBAD** showed that **22 of the 35** Tier A matches (`8` shadow, `7` sunlit, `2` in-nuclear, `5` quiet-nuclear) are genuine persistent astronomical stars, binaries, or galaxies missing from `gaia.dr3lite`, locked across Plate A and Plate B to **$0.27''\text{–}1.4''$** (e.g., `B4475a/b`, $m = 12.3$, $\Delta = 0.27''$; `B7662a/b` & `B7622a/b` repeated across two nights, $\Delta = 0.29''\text{–}0.96''$; **Figure 4A**).
-3. **Visual Stamp Audit Eliminates Every Residual Match:** All 13 loose non-Pan-STARRS matches (`4` shadow, `8` sunlit, `1` quiet-nuclear) sit completely inside the empirical shifted-plate random background (`8.2` shadow, `12.2` sunlit, `1.8` quiet-nuclear)—with `4` of the `8` sunlit matches coming from a single defect-dense Orion pair (`B4447a/b`, `886` single-plate flaws, expected random overlap `5.25`) and the sole nuclear-arm match (`B7636a/b`) revealed by visual stamp inspection to be a corrupted binary scan patch on Plate B. Requiring genuine stellar PSF width ($\mathrm{FWHM} \ge 0.60\,\mathrm{FWHM}_{\mathrm{med}}$ on both tubes), tight twin lock ($\le 2.5''$), and consistent tube SNR ($\le 2.5\times$) retains **6** crisp Pan-STARRS objects and leaves **`0` unexplained simultaneous pre-Sputnik optical flashes** (`0` shadow, `0` sunlit, `0` nuclear).
-4. **8.2× Tighter Quantitative Bound:** Zero unexplained flashes across $20.29\text{ deg}^2\cdot\mathrm{hr}$ of sunlit simultaneous twin-telescope exposure yields an exact 95% Poisson upper bound of **$\le 0.148\text{ glints deg}^{-2}\text{ hr}^{-1}$** ($\le 0.38\text{ deg}^{-2}$ per 2.6-hr exposure) at $m \lesssim 15.8\text{–}16.5$—tightening our Harvard single-plate bound by **8.2×** (**Figure 4C**).
+For the revised geometry we follow the line of sight from Palomar to a spherical shell of geocentric radius 42,164 km. At the intersection we estimate the fraction of the solar disc obscured by Earth. We average over the centres of 21 equal time bins across each exposure. A value of 0.5 contributes half a unit to the observed or control sum. This assumes uniform time weighting. The moment of any individual flash and its distance are unknown. The geocentric comparison starts the ray at Earth's centre.
 
-![Figure 4: Heidelberg Simultaneous Twin-Tube Proof & 8x Tighter Bound](../figures/fig4_heidelberg_twins.png)
+| Population and geometry | Pooled observed / expected | Pooled ratio | Within ratio | Partial plates used |
+| --- | ---: | ---: | ---: | ---: |
+| Full, geocentric release start | 373.05 / 632.34 | 0.590 | 0.921 | 9 |
+| Full, Palomar release start | 284.74 / 529.30 | 0.538 | 0.747 | 4 |
+| Full, release midpoint | 331.98 / 583.70 | 0.569 | 0.794 | 6 |
+| Full, release end | 438.18 / 656.63 | 0.667 | 0.985 | 8 |
+| Full, release integrated | 343.31 / 587.28 | 0.585 | 0.835 | 8 |
+| Full, calibrated integrated | 339.01 / 584.05 | 0.580 | 0.828 | 7 |
+| Pre-Sputnik only, calibrated integrated | 339.01 / 585.82 | 0.579 | 0.828 | 7 |
+| Set R, calibrated integrated | 56.86 / 29.17 | 1.949 | 0.925 | 7 |
 
----
+**Table 3.** All rows use continuous obscuration and the released random controls. Release midpoint and end use the release start plus half or all of the exposure duration. The pre-Sputnik restriction retains 107,862 candidates and 63,300 controls. The last row uses 5,388 Set R assignments. Restricting these to 3,143 single-box assignments gives 2.365 pooled and 1.093 within. [All contrasts, denominators and intervals](../data/v2/shadow.csv)
 
-### 3.3 Direct Audit of Palomar POSS-I (STScI Plate Schedule & VASCO Vetted `Set R`)
+Eight nights contribute shadow information to the full calibrated pooled estimate of 0.580 (0.127–1.166, seven undefined draws). Against the global expectation XE472 contributes a shortfall of 141.88 and XE532 another 78.63, together 90% of the net 245.04. They contain only 13 and 12 candidates across their entire fields. Recomputing the pooled ratio gives 0.762 without XE472, 0.668 without XE532 and 0.928 (0.632–2.601) without both. These omissions measure influence. We have no independent criterion for rejecting either field.
 
-To tie our independent Harvard and Heidelberg nulls directly back to the ongoing Palomar controversy (Villarroel et al., 2025; Bruehl & Villarroel, 2025; Watters et al., 2026; Doherty, 2026; Sinkkonen, 2025), we independently downloaded STScI's official POSS-I plate log (`SurveyPlateList.txt`, 937 POSS-I `E` plates) and VASCO's official publicly vetted cleanest catalog **`Set R`** (`svocats.cab.inta-csic.es/vanish-possi/`, $N = 5{,}399$; 5,398 matched cleanly to the 645 northern-overlapping POSS-I `E` plates) via `scripts/palomar/02_audit_palomar_setR.py` (**Table 3**, **Figure 5**).
+### 4.3 Within-plate comparisons and spatial selection
 
-**Table 3. Archive 3 — Direct Forensic Audit of Palomar POSS-I (`Set R` & STScI Official Plate Log, 1949–1957)**
+XE422 has all 100 controls in shadow and supplies no internal comparison. Seven partial plates with 1,188 candidates give 217.01/262.12 = 0.828 (0.713–1.773). On XE475 the 100 controls sum to just 0.066 units of obscuration. Requiring the equivalent of at least one control on each side leaves six dates and 715 candidates, with 213.97/261.81 = 0.817 (0.701–1.656). Omitting XE415 from those six leaves a ratio of 1.121 (0.614–2.393).
 
-| Audit Test (Palomar POSS-I `E`, 1949-11-19 to 1957-04-28) | Condition A (In-Window / Shadow) | Control B (Out-Window / Expected) | Rate Ratio ($\mathrm{RR}$ / $\mathrm{IRR}$) | $z$ | $p$-value | Interpretation |
-|---|---:|---:|---:|---:|---:|---|
-| **A1. Naive 2,718-day Calendar Test (`Set R`, $\ge 1$ dot)** | 49 / 326 (15.0%) | 241 / 2,392 (10.1%) | **1.492** | +2.72 | **0.0066** | Reproduces Bruehl / Doherty |
-| **A2. Pure Palomar Dome-Open Schedule (ZERO transients!)** | 50 / 326 (15.3%) | 262 / 2,392 (11.0%) | **1.400** | +2.33 | **0.0198** | **Schedule creates the signal** |
-| **A3. Proper Denominator: Observing Days Only ($N = 312$)** | 49 / 50 (98.0%) | 241 / 262 (92.0%) | 1.065 | +1.52 | 0.1279 | **Null** |
-| **A4. Proper Per-Plate Rate (Actual Plates Taken, $N = 643$)** | 812 / 108 (**7.52/pl**) | 4,572 / 535 (**8.55/pl**) | **0.880** | — | **0.8237** | **12% fewer per plate (Null)** |
-| **B1. Exact 3D Topocentric Shadow on Vetted `Set R` ($N = 5{,}398$)** | **64** (1.186%) | **35.8** (0.662% geom.) | **1.790** | — | **0.9307** ($p_{\mathrm{def}}$) | **+79% excess — no deficit** |
+Holding the six plates and a central 6° × 6° area fixed leaves 703 candidates and summed obscuration 210.97. The 587 cropped random controls give a within-plate ratio of 0.842. A dense uniform grid gives 0.913. Weighting that same grid by the smoothed average density on 562 fields far from the shadow gives 0.948 (0.858–1.786), or 1.053 without XE415. The step from uniform to weighted grid isolates the average spatial adjustment. Individual plate masks and completeness remain unknown.
 
-Four concrete findings emerge directly from Palomar's own data:
-1. **The Nuclear-Test Correlation Is Driven by Palomar's Dome-Open Schedule:** Across the 2,718 calendar days of the Bruehl & Villarroel (2025) and Doherty (2026) window, Palomar took northern POSS-I `E` plates on only **312 nights**, and 92.9% of those nights (290/312 in `Set R`, 310/312 = 99.4% in `Set V`) contain candidates. Treating the ~2,406 non-observing nights as "zero-transient days" turns the test into a measurement of when Palomar opened its dome (clear-sky seasons overlapping Nevada Test Site operations: pure dome-open $\mathrm{RR} = 1.400, p = 0.0198$). When properly normalized per plate actually taken, `Set R` shows **12% fewer transients per plate inside nuclear windows** ($7.52$ vs. $8.55\text{ / plate}$, $\mathrm{IRR} = 0.880$, permutation $p_{\mathrm{exc}} = 0.824$). This also explains Sinkkonen (2025)'s independent Bayesian finding that covariates affected only binary `0 vs. >0` occurrence and not daily count intensity.
-2. **On VASCO's Own Cleanest Vetted Catalog (`Set R`), the Earth's-Shadow Deficit Reverses Sign:** Only **10** of 645 northern POSS-I `E` plates intersect Earth's 3D topocentric shadow ($0.662\%$ geometric sky area, expecting $35.8$ uniform objects). Vetted `Set R` actually contains **64 objects inside Earth's 3D shadow ($1.186\%$, a $+79\%$ excess, $\mathrm{RR} = 1.790$, plate-clustered Monte Carlo $p_{\mathrm{def}} = 0.931$)**.
-3. **Direct Photographic-Defect Signatures in Vetted `Set R`:** Plate-to-plate variance is **$12.5\times$ Poisson** (`Var/Mean = 12.5`, median $5$, max $94$, with the top 10 plates carrying $10.4\%$ of the entire catalog). Outer plate regions ($r > 2^\circ$) exhibit **$1.43\times$ higher surface density** ($140.25$ vs. $98.28\text{ deg}^{-2}$) than plate centers. Moreover, the 100%-shadowed plate `08L9` (`1953-01-09`, **38** dots) was taken literally one night before the #1 burst plate in the entire survey, `08BW` (`1953-01-10`, **94** dots)—the unmistakable signature of a January 1953 emulsion/processing batch.
-4. **Red vs. Blue Visual Verification:** Direct STScI DSS FITS cutouts (**Figure 5C**) confirm that `Set R` objects on the 100%-shadowed plate `08L9` and on sunlit plates exhibit identical sharp, Red-only point-like morphologies absent from near-simultaneous POSS-I Blue (`O`) plates.
+Weighting by classifier scores on the seven partial fields gives 0.763 (0.692–1.535). The highest score decile has 10,788 candidates and gives a pooled ratio of 0.384 (0.003–0.940). Its within-plate ratio is 0.647 (0.050–2.943) on four nonempty partial plates. Applying the six-field restriction leaves 48 high-score candidates on three plates, with ratio 0.609 (0.022–0.669). The change in interval reflects how little independent information remains. Resampling three dates produces a discrete distribution and cannot establish a precise population effect.
 
-![Figure 5: Direct Audit of Palomar POSS-I Set R & STScI Plate Schedule](../figures/fig5_palomar_audit.png)
+![Nuclear count ratios and pooled and within-plate shadow estimates](../figures/v2/palomar_ratios.png)
 
----
+**Figure 1.** Ratios on log axes with 95% intervals. Panel A uses raw rates and the negative-binomial year-factor models. Panel B uses calibrated midpoints. Its central comparisons hold plate support and crop fixed. The dashed line marks equal rates or equality with the control expectation.
 
-## 4. Discussion: Plate Differences Between Palomar, Harvard & Heidelberg — and Honest Scope Limits
+![DSS red cutouts with their plate identifiers and modeled mean solar obscuration](../figures/v2/red_targets.png)
 
-Evaluating why POSS-I produced apparent signals that fail to appear across 1,086 Harvard and Heidelberg glass plates hinges on four concrete physical and photographic differences:
+**Figure 2.** One target per distinct red plate among six archived DSS cutouts. The FITS header places the former sunlight example `SU_SetR_1` on 08RS/XE472. Its modeled mean obscuration is 98.6%. The 06DF and 06OE targets have zero modeled obscuration. The images illustrate appearance. Morphology alone cannot identify an emulsion defect or a reflector. [Target audit](../data/v2/cutouts.csv)
 
-1. **Photometric Depth ($m \sim 15.0\text{–}18.2$ vs. POSS-I $R \approx 20.0$) — Primary Open Window:** Palomar's 48-inch Schmidt reached $R \approx 19.5\text{–}20.0$, roughly $2\text{–}4\text{ mag}$ ($6\times\text{–}40\times$ in flux) fainter than Harvard DASCH ($m_{\lim} = 15.0\text{–}18.2$, median $15.72$) and Heidelberg Bruce ($B_P\ m_{50} = 15.75\text{–}16.75$, detections to $\sim 17.5$). Because most cataloged VASCO POSS-I transients concentrate near $R \approx 17\text{–}20$ (though prominent multi-transient groups such as July 1952 lie near $m \approx 16$), our two-archive study **decisively rules out any bright ($m \lesssim 16.0\text{–}17.7$) pre-Sputnik shadow deficit or nuclear-test spike**, while leaving a strictly faint ($R = 18\text{–}20$) population logically unexcluded.
-2. **Bandpass (Red `103a-E` vs. Blue Photographic Emulsions):** POSS-I transients came predominantly from red-sensitive `103a-E` plates and were notably absent from near-simultaneous Palomar blue `103a-O` plates. Both Harvard DASCH and Heidelberg Bruce pre-1957 plates are predominantly blue-sensitive ($B_{\mathrm{pg}}$). Solar-spectrum glints carry $B - R \approx +1.0\text{ mag}$, widening the effective depth gap by $\sim 1\text{ mag}$—and any mechanism specific to red wavelengths or Kodak `103a-E` emulsion chemistry would not appear on blue glass plates.
-3. **Original Glass Negatives vs. Mass-Produced Glass Copies:** Both Harvard DASCH and Heidelberg HDAP digitized the **original telescope glass negatives**, whereas POSS-I's DSS and SuperCOSMOS scans digitized **2nd/3rd-generation contact-printed glass copies**—which introduce star-like pinholes and bubbles that persist across independent scanners (Hambly & Blair, 2024).
-4. **Single-Plate Defect Overdispersion vs. Twin-Tube Hardware Immunity:** On single-plate archives, photographic emulsion flaws cluster severely by batch and date—our Harvard pilot empirically proved how just 4 flawed emulsion plates can fabricate a $p = 0.0045$ apparent 3D-shadow deficit. Heidelberg's simultaneous twin-tube hardware cuts straight through this confound: once single-plate flaws are rejected physically, **zero** unexplained flashes remain across 228 clean plates.
-5. **Next Archives to Close the $R = 18\text{–}20$ Gap:** We tested **APPLAUSE DR4** (`plate-archive.org`, holding pre-1957 Hamburg 80 cm Schmidt / 1 m reflector, Bamberg, and Potsdam plates) multiple times, but its PostgreSQL backend remained continuously offline (`remaining connection slots are reserved for roles with the SUPERUSER attribute`). Extending this pre-registered 3D-shadow pipeline to APPLAUSE DR4 (once restored), Lick 20-inch Astrograph plates (1947–1954), or digitized Mt. Wilson 60"/100" and Palomar 200-inch plates is the cleanest way to probe $R = 18\text{–}20$ independently of POSS-I.
+## 5. Independent photographic archives
 
----
+### 5.1 Harvard DASCH DR7
 
-## 5. Reproducibility
+The Harvard search sampled 54 fields along the ecliptic outside the Galactic plane, excluded Palomar and matched exposures within field and telescope series. The archived plan contains 333 early shadow, 215 later shadow and 59 nuclear comparisons. The retained samples contain 241, 148 and 40 pairs respectively. The 858 exposure records correspond to 852 distinct plate identifiers across arms. The early shadow sample spans 1935–1953 and the nuclear sample 1945–1956. The 296 later records date from 1970–1989. [Selection counts](../data/v2/summary.json)
 
-Every number, table entry, and figure (Figures 1–5) can be reproduced using only **Python 3.9+ standard library** plus a standard C compiler (`clang`/`gcc`) for Heidelberg's `extract_fits.c` (`0` pip packages required):
+The dated protocol specified 15° spacing, geocentric primary selection and up to two controls. The implementation used 5° spacing, a topocentric requirement and one control. It limited the difference in depth to 0.5 magnitude and the difference in year to three for shadow pairs and 2.5 for nuclear pairs. It also limited reuse of dates within each series and side. Nine early shadow pairs exceed the airmass difference of 0.35 described in v1. These changes preclude attributing differences between the pilot and final results to year matching alone. [Dated protocol](../docs/PROTOCOL.md) · [Implementation and deviations](../docs/V2.md#harvard-protocol-and-implementation)
 
-```bash
-# Re-generate all 5 publication figures immediately from archived data & FITS/twin stamps (no network):
-python3 scripts/05_generate_figures.py
+Tier 2 counts unmatched detections passing quality filters at least 0.5 magnitude above the local limit, with ellipticity ≤0.35 and full width at half maximum (FWHM) between 0.50 and 2.00 times the median stellar width. The pipeline rejects pairs for systematic shifts in source positions, poor reference-star balance or more than ten Tier 2 detections on either plate. The last cut could remove real bursts. The archive lacks the rejected photometry needed to reverse that selection. All recounts condition on retained pairs.
 
-# Archive 1: Full end-to-end Harvard DASCH DR7 replication
-python3 scripts/01_survey_54_patches.py
-python3 scripts/02_fetch_photometry.py
-python3 scripts/03_hardened_analysis.py
-python3 scripts/04_skybot_and_cutouts.py
+One strict archived asteroid match reduces the early shadow counts from 94 versus 100 to 93 versus 100. Bright reference stars give 8,725 versus 8,901, ratio 0.980 (0.951–1.010). Asteroid recovery checks sensitivity to those moving sources. The response of predominantly blue plates to short red flashes remains uncalibrated.
 
-# Archive 2: Full end-to-end Heidelberg HDAP simultaneous twin-tube replication
-clang -O3 -lm scripts/hdap/extract_fits.c -o scripts/hdap/extract_fits
-python3 scripts/hdap/01_survey_hdap.py
-python3 scripts/hdap/03_build_hdap_plan.py
-python3 scripts/hdap/04_fetch_and_extract_hdap.py
-python3 scripts/hdap/05_analyze_hdap_twins.py
-# Archive 3: Direct Palomar POSS-I Set R & STScI schedule audit
-python3 scripts/palomar/01_fetch_palomar_data.py
-python3 scripts/palomar/02_audit_palomar_setR.py
-python3 scripts/palomar/03_fetch_palomar_cutouts.py
-```
+| Retained selection | Pairs | First / comparison count | Ratio (95% interval) |
+| --- | ---: | ---: | ---: |
+| Pre-Sputnik shadow / sunlit | 241 | 93 / 100 | 0.930 (0.592–1.464) |
+| Width 0.55–1.85 as described in v1 | 241 | 84 / 81 | 1.037 (0.643–1.685) |
+| Shadow limiting magnitude ≥16.5 | 56 | 37 / 39 | 0.949 (0.469–1.825) |
+| Both limiting magnitudes ≥16.5 | 53 | 33 / 38 | 0.868 (0.395–1.710) |
+| Airmass difference ≤0.35 | 232 | 88 / 99 | 0.889 (0.558–1.413) |
+| Geocentric maximum separation <8° | 238 | 92 / 96 | 0.958 (0.597–1.513) |
+| Same geocentric cut and 15° grid | 75 | 36 / 27 | 1.333 (0.683–3.000) |
+| Later shadow / sunlit | 148 | 13 / 3 | 4.333 (0.833–19.000) |
+| Nuclear window / quiet | 40 | 12 / 10 | 1.200 (0.478–7.000) |
+| Quiet more than ten days from tests, no rematch | 35 | 8 / 2 | 4.000 (0.667–11.000) |
+
+**Table 4.** The first seven rows use early shadow pairs. Geocentric and grid restrictions cannot recover exposures omitted by the initial selection. The later comparison has few detections and 525 undefined resamples, limiting its use as a positive control. [Harvard comparisons](../data/v2/harvard.csv)
+
+The exact paired deficit tail for the early shadow comparison is p = 0.395. The two deeper subsets have wider intervals. Excluding detections with bit 25 set gives 35 versus 43 (ratio 0.814, interval 0.414–1.806). The separate faint, flagged sample gives 315 versus 373 (0.845, 0.630–1.121). Neither the flag nor clustering by plate identifies a specific emulsion batch as the cause.
+
+The nuclear comparison uses sunlit exposures within one day of a listed test versus quiet controls more than seven days away. The exact excess tail is p = 0.438. Five controls fall eight to ten days from tests and account for eight of ten control detections, including seven on one plate. Dropping these pairs to implement the manuscript's ten-day rule gives p = 0.125. The nuclear intervals omit 131 and 1,325 undefined draws respectively. A constrained search among retained early sunlit exposures found no eligible replacements for the five controls. A full rematch requires the original eligible pool. These sparse counts permit several-fold increases.
+
+### 5.2 Heidelberg Bruce twin tubes
+
+Two tubes recording the same field allow a coincidence requirement. The plan contains 60 shadow comparisons and nine nuclear comparisons. After the original availability, astrometric, reference-star and multiple-exposure filters, 50 and seven comparisons remain. Each compares two observations with two glass plates apiece, or 228 plate records. The archived single-plate statistic of 13,132 sums unmatched detections with signal-to-noise ≥4.5, subtracting twice the Tier A count per observation with a floor at zero. It cannot serve as a denominator for a measured defect rejection efficiency. [Original counts](../data/hdap/hdap_results_raw.json) · [Counting code](../scripts/hdap/05_analyze_hdap_twins.py)
+
+Tier A requires signal-to-noise ≥4.2 per tube, quadrature sum ≥6.5 and separation <4.2 arcseconds. Of 35 such coincidences, 13 lack a catalogue explanation. The additional cuts described in v1 require separation ≤2.5 arcseconds, width at least 0.60 times the median stellar width on each tube and a ratio of the two signal-to-noise values no greater than 2.5 in either direction. Six catalogue-associated coincidences survive, along with zero unexplained Tier A coincidences. Tier B lowers the thresholds to 3.6 and 5.6. One additional unexplained candidate on B5984a/B5985b passes the extra cuts. Its origin remains open. [Candidate recount](../data/v2/twins.csv)
+
+| Stage | Shadow / sunlit, 50 pairs | In-window / quiet, 7 pairs |
+| --- | ---: | ---: |
+| Tier A coincidences | 12 / 15 | 2 / 6 |
+| Tier A unexplained | 4 / 8 | 0 / 1 |
+| Tier A unexplained after extra cuts | 0 / 0 | 0 / 0 |
+| Inclusive Tier B unexplained after extra cuts | 1 / 0 | 0 / 0 |
+
+**Table 5.** Before the additional cuts the unexplained Tier A shadow ratio is 0.500 (0.083–2.667, 46 undefined draws). With zero counts on both sides the ratio is undefined. In the sparse nuclear comparison even a finite-only bootstrap interval can collapse to a single point. [Paired counts and uncertainty](../data/v2/coincidences.csv)
+
+Seven planned nuclear-arm observations have end times earlier than starts on the same recorded date. Interpreting these as midnight crossings restores positive shutter overlap in all seven and shifts the implied midpoints by 12 hours relative to the archived modified Julian dates. Rechecking the planned geometry and nuclear windows changes no classification. A retained quiet observation, B7662a/B7663b, overlaps for only 27 min 50 s despite listed durations of 60 and 46.5 minutes. In the separate sunlit side of the shadow comparison B4447a/B4448b spans 140 minutes per tube against 120 minutes listed. [Shutter audit](../data/v2/shutters.csv)
+
+The candidate list identifies 26 retained shadow comparisons and five nuclear comparisons. The other retained pairs contribute zero coincidences, but their identities are unavailable. Depending on which pairs survived, the timestamp-based sunlit overlap in the shadow comparison could total 123.35–132.41 hours. This range precedes accounting for shutter interruptions, common usable area, masks and recovery efficiency. The historical limit of 0.148 events per square degree-hour assumed 20.29 effective square degree-hours. Tube A durations and a nominal 13.5 arcmin radius cannot establish that exposure. We withdraw this limit and the factor-of-eight comparison with Harvard. The Harvard calculation addressed the difference in detection rates between matched samples, while the Heidelberg calculation addressed the rate of selected coincidences. [Overlap bounds](../data/v2/overlaps.csv) · [Historical Harvard estimates](../data/skybot_and_upper_bounds.json)
+
+## 6. Interpretation and reproducibility
+
+Observing opportunity accounts for most of the historical association between nuclear-test windows and days with any candidates. Date corrections weaken the schedule association itself. The near-saturation of candidate presence on observing dates makes the binary endpoint insensitive to changes in intensity. Count estimates depend on exposure, model, window and test campaign. The borderline symmetric Poisson result warrants reporting alongside the other specifications. We find no consistent residual excess and cannot exclude a physical contribution.
+
+The full Palomar catalogue shows a pooled shadow deficit concentrated on two low-yield fields. Within-plate estimates move closer to unity with spatial weighting, have little precision and cannot detect a signal confined to whole plates. Set R samples a different population, and its pooled excess depends heavily on one field. It cannot rebut the full-catalogue deficit. Attribution requires independent plate footprints, local sensitivity measurements and more independent shadow crossings.
+
+Harvard constrains the bright candidates that survived its pair selection. Heidelberg constrains sources that both tubes could record during common shutter time. Applying either result to short, faint red events requires recovery tests over fluence, colour, duration and position through the full detection and matching pipelines. The data establish neither an orbital origin nor a specific photographic mechanism for the Palomar candidates.
+
+The [reproduction guide](../README.md#reproduce-v2), [public inputs and methods](../docs/V2.md), [analysis code](../scripts/v2/) and [machine-readable tables](../data/v2/) distinguish historical checks from the exploratory v2 calculations. The original protocol records an earlier Harvard design. No prospective registration is claimed for these reanalyses.
 
 ---
 
 ## Acknowledgments
 
+- Palomar survey logs and DSS cutouts come from STScI. SVO CAB and VASCO-ML provide candidate and control catalogues. Calibrated times, plate properties and US shot times derive from Hill's public tables under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). The [source notes](../docs/V2.md#public-inputs) document transformations and versions.
 - This work makes use of public data from **DASCH** (Digital Access to a Sky Century @ Harvard, Data Release 7), Harvard-Smithsonian Center for Astrophysics.
 - This work made use of the **HDAP** (Heidelberg Digitized Astronomical Plates), which was produced at **Landessternwarte Heidelberg-Königstuhl** under grant No. 00.071.2005 of the **Klaus-Tschira-Foundation** (CC0 1.0 Public Domain), served via the **GAVO Data Center** and astrometrically calibrated using **Astrometry.net** (Lang et al., 2010, AJ, 139, 1782).
 - Ephemeris and modern catalog cross-matching used **IMCCE SkyBoT** (Observatoire de Paris), **ESA Gaia DR3** (via GAVO DC), **SIMBAD** (CDS Strasbourg), and **Pan-STARRS DR2** (MAST / STScI).
@@ -254,6 +209,7 @@ python3 scripts/palomar/03_fetch_palomar_cutouts.py
 - Bruehl, S., Doherty, B., Streblyanska, A., & Villarroel, B. (2026). *Machine Learning Supports Existence of Previously Unrecognized Transient Astronomical Phenomena in Historical Observatory Images.* `arXiv:2604.18799`.
 - Doherty, B. (2026). *Independent Replication of Nuclear Test-Transient Correlations and Earth Shadow Deficit in POSS-I Photographic Plates.* `arXiv:2604.00056`.
 - Hambly, N. C., & Blair, A. (2024). *On the nature of apparent transient sources on the National Geographic Society–Palomar Observatory Sky Survey glass copy plates.* RAS Techniques and Instruments (`arXiv:2402.00497`).
+- Hill, D. (2026). *POSS-I transients re-examined.* [Zenodo](https://doi.org/10.5281/zenodo.23549537).
 - Lang, D., Hogg, D. W., Mierle, K., Blanton, M., & Roweis, S. (2010). *Astrometry.net: Blind astrometric calibration of arbitrary astronomical images.* AJ, 139, 1782.
 - Sinkkonen, J. (2025). *Independent Bayesian re-analysis of POSS-I transient counts and nuclear-test covariates.* Public replication repository.
 - Solano, E., Villarroel, B., & Rodrigo, C. (2022). *Discovering vanishing objects in POSS-I red images using the Virtual Observatory.* MNRAS, 515, 1380.

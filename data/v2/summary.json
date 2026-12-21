@@ -1,0 +1,129 @@
+{
+  "bootstrap_draws": 10000,
+  "bootstrap_seed": 20261221,
+  "harvard": {
+    "records": 858,
+    "distinct_plate_ids": 852,
+    "flow": {
+      "pre_shadow": {
+        "planned": 333,
+        "retained": 241,
+        "dates": 431,
+        "patches": 50,
+        "airmass_gap_over_035": 9,
+        "candidates": 194,
+        "strict_matches": 1
+      },
+      "post_shadow": {
+        "planned": 215,
+        "retained": 148,
+        "dates": 270,
+        "patches": 49,
+        "airmass_gap_over_035": 2,
+        "candidates": 16,
+        "strict_matches": 0
+      },
+      "nuke": {
+        "planned": 59,
+        "retained": 40,
+        "dates": 71,
+        "patches": 23,
+        "airmass_gap_over_035": 4,
+        "candidates": 22,
+        "strict_matches": 0
+      }
+    },
+    "quiet_exceptions": [
+      {
+        "plate": "mf40556",
+        "gap_days": 9,
+        "in_count": 0,
+        "out_count": 1,
+        "eligible_replacements": 0
+      },
+      {
+        "plate": "rb14471",
+        "gap_days": 9,
+        "in_count": 0,
+        "out_count": 0,
+        "eligible_replacements": 0
+      },
+      {
+        "plate": "b70929",
+        "gap_days": 8,
+        "in_count": 3,
+        "out_count": 7,
+        "eligible_replacements": 0
+      },
+      {
+        "plate": "rb16980",
+        "gap_days": 10,
+        "in_count": 1,
+        "out_count": 0,
+        "eligible_replacements": 0
+      },
+      {
+        "plate": "ir12195",
+        "gap_days": 9,
+        "in_count": 0,
+        "out_count": 0,
+        "eligible_replacements": 0
+      }
+    ]
+  },
+  "density_training_plates": 562,
+  "palomar": {
+    "set_r": {
+      "rows": 5399,
+      "low_latitude": 2081,
+      "negative_dec": 76,
+      "unassigned": 1,
+      "multiple": 2255,
+      "within_arcsec": 1874,
+      "distinct_matches": 1874,
+      "discordant": 90
+    },
+    "vasco": {
+      "rows": 107875,
+      "low_latitude": 15928,
+      "negative_dec": 1536
+    },
+    "controls": 63500,
+    "log_plates": 937,
+    "hundredths_ge_60": 360,
+    "north": 645,
+    "represented": 635,
+    "absent": [
+      "XE001A",
+      "XE001B",
+      "XE203",
+      "XE357",
+      "XE370",
+      "XE528",
+      "XE544",
+      "XE547",
+      "XE632",
+      "XE876"
+    ],
+    "date_changes": 476,
+    "date_shifts_days": {
+      "-829": 1,
+      "-729": 1,
+      "0": 159,
+      "1": 471,
+      "62": 2,
+      "365": 1
+    },
+    "clock_only_date_changes": 0,
+    "release_vs_mid_date_changes": 0,
+    "post_sputnik": [
+      "XE115",
+      "XE198"
+    ],
+    "daily_rows": 2718,
+    "positive_days": 309,
+    "daily_sum": 107862,
+    "missing_fwhm": 3
+  },
+  "changed_72h": 26
+}
