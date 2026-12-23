@@ -167,14 +167,80 @@ class TestHarvardAndHeidelbergV2Invariants(unittest.TestCase):
             self.assertGreater(inj[pair_key]["regimes"]["stellar_1p0x"]["10.0"]["rec_strict"], 0.80)
 
 
+class TestV21BeatrizAuditInvariants(unittest.TestCase):
+    def test_cond_poisson_mle_recovers_true_unattenuated_rho(self):
+        p5 = load_module("p5_mod", "scripts/palomar/05_palomar_v21_beatriz_tests.py")
+        # If true rho = 0.35 and f = 0.50 on n = 1000, E[k] = 1000 * (0.35*0.5)/(0.35*0.5 + 0.5) = 259.259
+        # Naive within-plate gives 259.259 / 500 = 0.5185 (attenuated!), while unattenuated MLE MUST recover 0.3500!
+        k_exact = 1000.0 * (0.35 * 0.5) / (0.35 * 0.5 + 0.5)
+        res = p5.solve_cond_poisson_mle([(k_exact, 1000.0, 0.5)])
+        self.assertAlmostEqual(res["naive_within_ratio"], 0.5185, places=3)
+        self.assertAlmostEqual(res["rho_mle_unattenuated"], 0.3500, places=4)
+
+    def test_palomar_v21_invariants(self):
+        v21 = load_json(os.path.join(DATA_DIR, "palomar", "v2", "v21_beatriz_tests.json"))
+        # Point 1: All-635 NB2 dust/depth/sky with ZERO plates removed
+        p1 = v21["point1_all635_nb2_no_removal"]["all_plates_dust_comp_sky"]
+        self.assertAlmostEqual(p1["irr_full_shadow"], 1.0275, places=3)
+        self.assertGreater(p1["p_approx_2sided"], 0.50)
+        # Point 2: Unattenuated empirical-density MLE
+        p2 = v21["point2_unattenuated_within_mle"]["resolved_6_central_empirical_density"]
+        self.assertAlmostEqual(p2["rho_mle_unattenuated"], 0.9675, places=3)
+        self.assertLess(p2["ci95_profile_likelihood"][0], 1.0)
+        self.assertGreater(p2["ci95_profile_likelihood"][1], 1.0)
+        # Point 3: RA 100-250, Dec > 3 footprint has exactly 2 shadowed plates
+        p3 = v21["point3_v25_footprint_RA100_250_Decgt3"]
+        self.assertEqual(p3["v25_plate_center_level"]["pooled"]["support_plates"], 2)
+        self.assertGreater(p3["v25_2plate_permutation_p_all"], 0.05)
+        # Point 7: D9 within GOOD plates matches unfiltered catalog (0.58) and emp MLE spans 1.0
+        self.assertAlmostEqual(p3["d9_good_quality_plates_only"]["pooled"]["ratio"], 0.5817, places=3)
+        d9_mle = v21["point7_ml_decile_audit"]["d9_empirical_density_within_mle"]
+        self.assertAlmostEqual(d9_mle["rho_mle_unattenuated"], 0.7354, places=3)
+        self.assertGreater(d9_mle["ci95_profile_likelihood"][1], 1.0)
+
+    def test_harvard_and_heidelberg_v21_invariants(self):
+        arc = load_json(os.path.join(DATA_DIR, "v2", "v21_archives_beatriz_audit.json"))
+        # Point 5: Star-free MC random-point baselines (0 ATLAS / 0 Gaia stars)
+        hmc = arc["harvard_dasch_dr7"]["point5_starfree_mc_baseline"]["exposure_weighted_mc"]
+        self.assertAlmostEqual(hmc["ratio"], 0.9575, places=3)
+        self.assertLess(hmc["ci95_pair_boot"][0], 1.0)
+        self.assertGreater(hmc["ci95_pair_boot"][1], 1.0)
+        dmc = arc["heidelberg_hdap"]["point5_starfree_mc_baseline"]
+        self.assertAlmostEqual(dmc["single_plate_snr45"]["ratio_obs_over_exp_mc"], 0.9597, places=3)
+        self.assertAlmostEqual(dmc["tierA_all"]["ratio_obs_over_exp_mc"], 0.8796, places=3)
+        # Point 6: Narrow sub-stellar bins show no deficit
+        harv_sub = arc["harvard_dasch_dr7"]["point6_fwhm_strata_raw_all_unmatched"][0]
+        self.assertEqual((harv_sub["shadow"], harv_sub["sunlit"]), (39, 40))
+        hdap_sub = arc["heidelberg_hdap"]["point6_single_plate_fwhm_strata"][0]
+        self.assertGreater(hdap_sub["ratio"], 1.0)
+        # Point 4: All 24 unexplained candidates audited individually + leave-out B4447a/b = 4 vs 4
+        rows24 = load_csv(os.path.join(DATA_DIR, "hdap", "hdap_24_unexplained_audit.csv"))
+        self.assertEqual(len(rows24), 24)
+        stamps24 = load_json(os.path.join(DATA_DIR, "hdap", "hdap_all24_stamps.json"))
+        self.assertEqual(len(stamps24), 24)
+        lb = arc["heidelberg_hdap"]["point4_leave_out_B4447a_B4448b"]["tierA_unexplained_49pairs"]
+        self.assertEqual((lb["shadow"], lb["sunlit"]), (4, 4))
+
+
 class TestRepoHygiene(unittest.TestCase):
     def test_figures_present_and_legacy_archived(self):
         for fn in ("fig1_fits_cutouts.png", "fig2_harvard_v2.png", "fig3_emulsion_trap.png",
-                   "fig4_heidelberg_v2.png", "fig5_palomar_v2_ratios.png", "fig6_palomar_red_cutouts_v2.png"):
+                   "fig4_heidelberg_v2.png", "fig5_palomar_v2_ratios.png", "fig6_palomar_red_cutouts_v2.png",
+                   "fig7_v21_beatriz_diagnostics.png", "fig8_hdap_all24_stamps.png"):
             fp = os.path.join(REPO_DIR, "figures", fn)
             self.assertTrue(os.path.exists(fp) and os.path.getsize(fp) > 50000, msg=f"Missing/empty {fn}")
         for fn in ("fig2_forest_plot.png", "fig4_heidelberg_twins.png", "fig5_palomar_audit.png", "README.md"):
             self.assertTrue(os.path.exists(os.path.join(REPO_DIR, "figures", "legacy-v1", fn)))
+
+    def test_no_hardcoded_local_user_paths(self):
+        needle = "/" + "Users/"
+        for root_d, dirs, files in os.walk(REPO_DIR):
+            dirs[:] = [d for d in dirs if d not in (".git", "__pycache__", "cache")]
+            for fn in files:
+                if fn.endswith((".py", ".md", ".cff", ".json", ".txt", ".c", ".csv")):
+                    with open(os.path.join(root_d, fn), errors="ignore") as f:
+                        txt = f.read()
+                    self.assertNotIn(needle, txt, msg=f"Hardcoded local path found in {fn}")
 
     def test_only_approved_public_emails_present(self):
         allowed = {"me@gautamsharda.com"}
