@@ -70,14 +70,14 @@ Building on our pre-registered protocol (`docs/PROTOCOL.md`), we surveyed **54 h
 - **Arm 2 (Post-1965 Shallow Damon Control, 1970–1989):** `148` pairs (`296` plates, median $m_{\lim} = 14.53$).
 - **Arm 3 (1945–1956 Sunlit Nuclear Windows, $\pm 1\text{ d}$ across 157 detonations):** `40` initial pairs (`>7 d` controls) and `39` strict `>10 d` pairs after replacing `4/5` controls live from DASCH DR7 (`data/v2/harvard_nuke_rematch_gt10d.json`).
 
-Quality control applies standard `daschlab` bitmasks plus a 2D vector-shift double-exposure detector (which caught `27` genuine unlogged multi-exposure plates across `607` planned pairs; `0/607` pairs were dropped by `T2_starlike > 10`). Primary **Tier 2** detections are unmatched sources $\ge 0.5\text{ mag}$ brighter than the local limit, round ($e \le 0.35$), and within `0.50–2.00×` the plate's median stellar FWHM. In `v2.1`, we also extract raw unmatched round sources down to **`< 0.50×` stellar FWHM** directly from the cached plate photometry to test narrow sub-stellar pinpoints, and add a **pure star-free Monte Carlo random-point shadow baseline** (`500` random sky points per plate $\times 21$ epochs, using **zero ATLAS stars**). Note that our matched-pair test never divided transient counts by ATLAS star counts; matched stars serve only to verify equal photometric depth on identical sky patches.
+Quality control applies standard `daschlab` bitmasks plus a 2D vector-shift double-exposure detector (which caught `27` genuine unlogged multi-exposure plates across `607` planned pairs; `0/607` pairs were dropped by `T2_starlike > 10`). Primary **Tier 2** detections are unmatched sources $\ge 0.5\text{ mag}$ brighter than the local limit, round ($e \le 0.35$), and within `0.50–2.00×` the plate's median stellar FWHM. We also extract raw unmatched round sources down to **`< 0.50×` stellar FWHM** directly from the cached plate photometry to test narrow sub-stellar pinpoints, and evaluate a **pure star-free Monte Carlo random-point shadow baseline** (`500` random sky points per plate $\times 21$ epochs, using **zero ATLAS stars**). Note that our matched-pair test never divides transient counts by ATLAS star counts; matched stars serve only to verify equal photometric depth on identical sky patches.
 
 ### 2.4 Archive 3: Heidelberg HDAP Simultaneous Twin-Tube Survey (`228` Clean Plates)
 From `15,663` pre-1957 plates in GAVO `lsw.plates`, we selected Max Wolf's **40 cm (16-inch) Bruce Double Astrograph** in Heidelberg, Germany. Its two parallel telescopes exposed two glass plates (`a` and `b`) of the exact same sky simultaneously ($1.02''/\mathrm{px}$, median `2.6 hr`). We streamed `138` matched twin pairs (`276` plates), extracted sources with a matched-filter C tool (`extract_fits.c`), locked coordinates to proper-motion-backpropagated **Gaia DR3** ($\sim 0.7''\text{–}1.5''$ RMS), and removed `5` multi-exposure asteroid-hunting twins—leaving **50 clean shadow/sunlit pairs (`200` plates, 1920–1933)** and **7 clean nuclear-window pairs (`28` plates, 1945–1957)**.
 
 Inside each $13.5'$-radius region ($0.159043\text{ deg}^2$, masking halos within $95''$ of $B_P < 8.0$ and $48''$ of $B_P < 10.5$), non-Gaia sources ($> 7.5''$ from Gaia stars) are tested for **simultaneous detection on both tubes within $4.2''$**: **Tier A** ($\mathrm{SNR}_a, \mathrm{SNR}_b \ge 4.2$, $\mathrm{SNR}_{\mathrm{joint}} \ge 6.5$) and **Tier B** ($\mathrm{SNR}_a, \mathrm{SNR}_b \ge 3.6$, $\mathrm{SNR}_{\mathrm{joint}} \ge 5.6$), compared against the exact random-overlap background measured by shifting Tube A by $(\pm 30'', \pm 30'')$.
 
-**Methodological Update in `v2.1` (Retaining Original Thresholds + Star-Free MC):** In `v2.0`, we added a post-hoc `FWHM >= 0.60×` strict filter, which our own 2,400-source synthetic flash injection showed rejects `100%` of brief `0.45×` glints and `14/22` real Pan-STARRS stars. In `v2.1`, we **revert to our original pre-specified `FWHM >= 0.38×` selection as the primary sample**, report a full threshold sensitivity table (`>= 0.30, 0.38, 0.50, 0.60×`) alongside calibrated injection recovery, add a **pure star-free Monte Carlo random-point baseline** (`500` random unmasked points per twin $\times 21$ epochs, **zero Gaia stars**), and individually inspect the raw Tube A and Tube B cutouts of **all `24` unexplained candidates** (**Figure 8**).
+**Selection Thresholds, Injection Calibration & Star-Free MC:** We keep our pre-specified **`FWHM >= 0.38×`** selection as the primary sample so that narrow, unguided short-duration flashes are not filtered out, and report a full threshold sensitivity table (`>= 0.30, 0.38, 0.50, 0.60×`). To calibrate detection completeness directly on real plate noise, we inject `2,400` synthetic twin Gaussian flashes (`80` per bin across `3` PSF widths—`0.45×`, `0.70×`, `1.0×`—and `5` amplitudes on real Bruce FITS pairs `B5113a/b` and `B7807a/b`) through the exact extraction and Gaia WCS pipeline. Alongside matched pairs, we compute a **pure star-free Monte Carlo random-point shadow baseline** (`500` random unmasked points per twin $\times 21$ epochs, **zero Gaia stars**), and individually inspect the raw Tube A and Tube B cutouts of **all `24` unexplained candidates** (**Figure 8**).
 
 ---
 
@@ -162,7 +162,7 @@ Checking FITS headers on our archived STScI DSS cutouts (`data/palomar/v2/cutout
 
 ![Figure 1: Real Harvard DASCH DR7 FITS Scan Verification](../figures/fig1_fits_cutouts.png)
 
-**Table 3**, **Figure 2**, and **Figure 7C–D** show the full Harvard results, including our new **star-free Monte Carlo baseline** and **relative-FWHM breakdown down to `< 0.50×`** (`data/v2/harvard.csv`, `v21_archives_beatriz_audit.json`).
+**Table 3**, **Figure 2**, and **Figure 7C–D** show the full Harvard results, including the **star-free Monte Carlo baseline** and **relative-FWHM breakdown down to `< 0.50×`** (`data/v2/harvard.csv`, `v21_archives_beatriz_audit.json`).
 
 **Table 3. Archive 2 — Harvard DASCH DR7 Replication, Star-Free MC Baseline & Relative-FWHM Breakdown**
 
@@ -231,7 +231,7 @@ Retaining our original `FWHM >= 0.38×` cut leaves **`24`** unexplained twin mat
 
 ![Figure 4: Heidelberg Simultaneous Twin-Tube Hardware, Halo Resolution & Flash Injection](../figures/fig4_heidelberg_v2.png)
 
-![Figure 7: v2.1 Follow-Up Diagnostics Across All Three Archives](../figures/fig7_v21_beatriz_diagnostics.png)
+![Figure 7: Diagnostic Checks Across All Three Archives](../figures/fig7_v21_beatriz_diagnostics.png)
 
 ![Figure 8: Raw Tube A & Tube B Cutouts of ALL 24 Unexplained Heidelberg Twin Matches](../figures/fig8_hdap_all24_stamps.png)
 
@@ -243,7 +243,7 @@ Combining our full Palomar reanalysis with `1,086` independent original glass ne
 
 1. **Palomar's Shadow & Nuclear Signals Do Not Require Reflective Orbital Objects:** Keeping all `635` Palomar plates, adjusting *a priori* for dust, depth, seeing, and sky latitude brings the all-plate shadow NB2 ratio from `0.61` to **`1.03` ($p = 0.965$)**. Inside the `6` partial-shadow plates, the unattenuated Conditional-Poisson MLE weighted by the unshadowed plate-density map is **`0.97 [0.81, 1.16]`** (boot `[0.70, 2.06]`), right inside 1,000 random placebo draws (`0.99`). Inside the `RA ∈ [100°, 250°], Dec > 3°` sky box, only `2` shadowed plates remain (`2-plate permutation p = 0.071`; `XE369` within-plate MLE `1.12`). The top ML decile `D9` (`0.38`) is non-monotonic across `D0–D9` and is pulled down by `40` `MODERATE`-quality plates that contain `38%` of `D9` while zero shadowed plates are `MODERATE` (within `GOOD` plates, `D9 = 0.58`; empirical within-plate MLE `0.74`; plate-permutation $p = 0.29$). On the nuclear side, every plate-level NB2 model across all `6` windows—including the `625` sunlit-only plates (`1.03`)—is consistent with `1.0`.
 2. **Independent Original Negatives Replicate Neither Pattern:** Across `858` Harvard plates and `228` Heidelberg simultaneous twin plates, neither matched pairs nor **pure star-free Monte Carlo random-point baselines** (`0.96` Harvard, `0.88–0.96` Heidelberg) show an Earth's-shadow drop or nuclear spike. Relative-FWHM stratification down to sub-stellar pinpoints (`< 0.50×` Harvard: `0.98`; `< 0.38×` Heidelberg: `1.11`) likewise shows no narrow-PSF deficit.
-3. **Why Original Thresholds & Visual Audits Matter:** Reverting Heidelberg to its original `FWHM >= 0.38×` cut (rather than applying a post-hoc `0.60×` filter that kills brief `0.45×` glints) actually strengthens the test: our twin-plate pipeline retains `64–95%` recovery even for crisp `0.45×` flashes at $\mathrm{SNR} \sim 10$, yet all `24` unexplained matches sit below the empirical $\pm 30''$ random-overlap background and resolve on individual inspection (**Figure 8**).
+3. **Why Pre-Specified Thresholds & Visual Audits Matter:** Keeping Heidelberg's pre-specified `FWHM >= 0.38×` cut (rather than applying a stricter `0.60×` filter that removes brief `0.45×` glints) strengthens the twin-tube test: our pipeline retains `64–95%` recovery even for crisp `0.45×` flashes at $\mathrm{SNR} \sim 10$, yet all `24` unexplained matches sit below the empirical $\pm 30''$ random-overlap background and resolve on individual inspection (**Figure 8**).
 4. **What Remains Open:** Harvard and Heidelberg are mainly blue-sensitive and `2–4 mag` shallower ($m_{\lim} \approx 15\text{–}18.2$) than POSS-I `103a-E` red plates ($R \approx 20$). A strictly faint ($R = 18\text{–}20$) or red-only population on Palomar plates cannot be ruled out by shallower blue archives. The decisive next step is direct microscopic inspection of **Caltech's original POSS-I glass negatives** (to separate real sky photons from 2nd/3rd-generation contact-copy pinholes) alongside pre-registered J2000 shadow tests on deeper pre-1957 original-negative collections (such as APPLAUSE DR4, Lick 20-inch Astrograph, and Mt. Wilson plates).
 
 ---
@@ -256,11 +256,11 @@ Every calculation, table, figure, and test runs offline using only **`Python 3.9
 # 1. Run offline unit & archived data-invariant test suite
 python3 -m unittest discover -s tests -v
 
-# 2. Re-run full Palomar v2 + v2.1 analyses (downloads & SHA-256-verifies inputs)
+# 2. Re-run full Palomar analyses (downloads & SHA-256-verifies inputs)
 python3 scripts/palomar/04_palomar_v2_full_audit.py --fetch
 python3 scripts/palomar/05_palomar_v21_beatriz_tests.py --fetch
 
-# 3. Re-run unified Harvard + Heidelberg v2 & v2.1 archive audits
+# 3. Re-run Harvard + Heidelberg archive analyses
 python3 scripts/audit_archives_v2.py
 python3 scripts/07_v21_fwhm_mc_and_hdap_audit.py
 

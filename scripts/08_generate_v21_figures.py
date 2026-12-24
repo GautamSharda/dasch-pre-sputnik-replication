@@ -299,10 +299,10 @@ func drawReticle(_ ctx: CGContext, _ rect: CGRect, color: String = "#ef4444") {
 do {
     let W = 1920, H = 1220
     let ctx = makeCtx(W, H)
-    drawText(ctx, "Figure 7. v2.1 Follow-Up Diagnostics Across All Three Archives (Zero Plate Removals, Unattenuated MLE, ML Deciles, FWHM & Star-Free MC)",
+    drawText(ctx, "Figure 7. Diagnostic Checks Across All Three Archives (Covariate Models, Unattenuated MLE, ML Deciles, PSF Width & Star-Free MC)",
              x: 48, y: 42, size: 21.5, bold: true)
-    drawText(ctx, "Direct empirical tests of covariate adjustment, unattenuated conditional-Poisson within-plate MLE, RA 100-250 deg footprint, D0-D9 ML deciles, relative PSF width, and random-point Monte Carlo baselines.",
-             x: 48, y: 69, size: 13.8, color: "#475569")
+    drawText(ctx, "Empirical tests of all-plate covariate adjustment, unattenuated conditional-Poisson MLE, the RA 100–250° sky box, D0–D9 ML deciles, relative PSF width, and random-point Monte Carlo baselines.",
+             x: 48, y: 69, size: 13.6, color: "#475569")
 
     // Helper for horizontal forest panels (Panel A & Panel D)
     func drawForestPanel(box: CGRect, title: String, subtitle: String, rows: [[String: Any]], minV: Double, maxV: Double, ticks: [Double]) {
@@ -370,7 +370,7 @@ do {
     // Panel A (Top-Left)
     drawForestPanel(
         box: CGRect(x: 44, y: 92, width: 904, height: 530),
-        title: "A. Palomar Shadow Tests Without Dropping Any Plates (Points 1-3)",
+        title: "A. Palomar Shadow Tests With All 635 Plates Retained",
         subtitle: "All-635 NB2 dust/depth adjustment = 1.03 (p = 0.97); unattenuated partial-plate MLE = 0.97; RA 100-250 has only 2 shadowed plates.",
         rows: root["panel_a"] as! [[String: Any]],
         minV: 0.12, maxV: 4.0, ticks: [0.2, 0.35, 0.5, 1.0, 2.0, 3.5]
@@ -380,7 +380,7 @@ do {
     do {
         let box = CGRect(x: 972, y: 92, width: 904, height: 530)
         drawRoundRect(ctx, box, r: 10, fill: "#f8fafc", stroke: "#cbd5e1", lw: 1.2)
-        drawText(ctx, "B. Palomar Shadow Ratio Across All 10 ML Score Deciles D0-D9 (Point 7)",
+        drawText(ctx, "B. Palomar Shadow Ratio Across All 10 ML Score Deciles (D0–D9)",
                  x: box.minX + 18, y: box.minY + 28, size: 16, bold: true)
         drawText(ctx, "Non-monotonic across deciles (D6 = 0.26, D7 = 0.65, D8 = 0.73, D9 = 0.38); D9 driven by 40 MODERATE-quality plates (103/pl vs 11/pl).",
                  x: box.minX + 18, y: box.minY + 48, size: 11.8, color: "#475569")
@@ -442,7 +442,7 @@ do {
     do {
         let box = CGRect(x: 44, y: 644, width: 904, height: 536)
         drawRoundRect(ctx, box, r: 10, fill: "#f8fafc", stroke: "#cbd5e1", lw: 1.2)
-        drawText(ctx, "C. Shadow Ratio vs. Relative PSF Width Across All Three Archives (Point 6)",
+        drawText(ctx, "C. Shadow Ratio vs. Relative PSF Width Across All Three Archives",
                  x: box.minX + 18, y: box.minY + 28, size: 16, bold: true)
         drawText(ctx, "Testing whether narrower (sub-stellar) PSFs show a stronger shadow deficit in Palomar, Harvard DASCH, and Heidelberg HDAP.",
                  x: box.minX + 18, y: box.minY + 48, size: 11.8, color: "#475569")
@@ -505,8 +505,8 @@ do {
     // Panel D (Bottom-Right): Star-Free MC & Heidelberg Original 0.38x + Leave-out B4447a/b
     drawForestPanel(
         box: CGRect(x: 972, y: 644, width: 904, height: 536),
-        title: "D. Star-Free Random-Point MC Baselines & Heidelberg 0.38x Ladder (Points 4-5)",
-        subtitle: "Zero ATLAS/Gaia stars used for MC exposure. Retaining original 0.38x cut gives 12 vs 15 Tier A (4 vs 8 unex; 4 vs 4 excl. B4447a/b).",
+        title: "D. Star-Free Random-Point MC Baselines & Heidelberg FWHM Ladder",
+        subtitle: "Zero ATLAS/Gaia stars used for MC exposure. Pre-specified 0.38x cut gives 12 vs 15 Tier A (4 vs 8 unex; 4 vs 4 excl. B4447a/b).",
         rows: root["panel_d"] as! [[String: Any]],
         minV: 0.10, maxV: 8.5, ticks: [0.15, 0.35, 0.5, 1.0, 2.0, 4.0, 8.0]
     )
@@ -520,7 +520,7 @@ do {
 do {
     let W = 1920, H = 1660
     let ctx = makeCtx(W, H)
-    drawText(ctx, "Figure 8. Heidelberg Bruce Double Astrograph: Raw Tube A & Tube B Cutouts of ALL 24 Unexplained Twin Matches (Original FWHM >= 0.38x)",
+    drawText(ctx, "Figure 8. Heidelberg Bruce Double Astrograph: Raw Tube A & Tube B Cutouts of ALL 24 Unexplained Twin Matches (Pre-Specified FWHM ≥ 0.38×)",
              x: 42, y: 40, size: 21, bold: true)
     drawText(ctx, "61 x 61 px (~62\" x 62\", asinh inverted stretch). Blue = Shadow arm (4 Tier A, 6 Tier B) | Amber = Sunlit arm (8 Tier A, 5 Tier B; 8/13 on B4447a/B4448b) | Gray = Nuclear control (1 Tier A).",
              x: 42, y: 67, size: 13.5, color: "#475569")

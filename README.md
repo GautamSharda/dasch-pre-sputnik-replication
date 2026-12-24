@@ -22,7 +22,7 @@ An independent, three-archive investigation of the 2025 papers claiming that mys
 **What we did:** We tested **all three pieces of the puzzle from raw data**:
 1. **Palomar POSS-I (full 107,875-flash reanalysis):** Re-ran the exact `107,875`-object Palomar catalog (`63,500` official controls, `635` northern plates) with calibrated plate times, J2000 3D solar-disc shadow geometry, dust/depth NB2 modeling (with zero plates removed), unattenuated within-plate MLE, `RA 100–250°` footprint checks, full `D0–D9` ML decile and relative-FWHM audits, and plate-level nuclear regressions.
 2. **Harvard Observatory (DASCH DR7 — 858 independent glass plates across 14 telescopes in the US & South Africa, 1935–1989):** Strict 1-to-1 comparisons of the exact same sky patch, telescope, and years—shadow vs. sunlight (`241` shadowed nights, ~30× more than Palomar), plus a star-free Monte Carlo random-point baseline, relative-FWHM breakdown down to `<0.50×`, and a 1945–1956 nuclear-window test.
-3. **Heidelberg Observatory, Germany (HDAP — 228 clean simultaneous twin-tube plates from the 16-inch Bruce *Double* Astrograph, 1920–1957):** A **twin-tube telescope** that took *two separate glass plates of the exact same sky at the exact same second*. Real flashes in space must appear on **both** plates; film flaws only appear on **one**. In `v2.1`, we keep our original `FWHM >= 0.38×` cut as primary (no post-hoc tuning), report a star-free Monte Carlo baseline, and visually inspect all `24` unexplained twin matches (**Figure 8**).
+3. **Heidelberg Observatory, Germany (HDAP — 228 clean simultaneous twin-tube plates from the 16-inch Bruce *Double* Astrograph, 1920–1957):** A **twin-tube telescope** that took *two separate glass plates of the exact same sky at the exact same second*. Real flashes in space must appear on **both** plates; film flaws only appear on **one**. We keep our pre-specified `FWHM >= 0.38×` cut as primary (preserving sensitivity to brief glints), report a star-free Monte Carlo baseline, and visually inspect all `24` unexplained twin matches (**Figure 8**).
 
 ---
 
@@ -74,10 +74,10 @@ Palomar's 48-inch red plates saw fainter dots (`R ~ 20`) than Harvard's (`B ~ 15
 ### Figure 6 — Header-Verified Palomar POSS-I Red vs. Blue DSS Cutouts
 ![Figure 6](figures/fig6_palomar_red_cutouts_v2.png)
 
-### Figure 7 — `v2.1` Follow-Up Diagnostics (Zero-Removal NB2, Unattenuated MLE, `D0–D9` Deciles, Relative FWHM & Star-Free MC)
+### Figure 7 — Diagnostic Checks Across All Three Archives (All-Plate NB2, Unattenuated MLE, `D0–D9` Deciles, Relative FWHM & Star-Free MC)
 ![Figure 7](figures/fig7_v21_beatriz_diagnostics.png)
 
-### Figure 8 — Heidelberg Bruce Double Astrograph: Raw Tube A & Tube B Cutouts of ALL 24 Unexplained Twin Matches (Original `FWHM >= 0.38×`)
+### Figure 8 — Heidelberg Bruce Double Astrograph: Raw Tube A & Tube B Cutouts of ALL 24 Unexplained Twin Matches (Pre-Specified `FWHM >= 0.38×`)
 ![Figure 8](figures/fig8_hdap_all24_stamps.png)
 
 ---
@@ -90,11 +90,11 @@ Zero third-party Python packages needed (`Python 3.9+` standard library + `clang
 # 1. Run the offline unit & data-invariant test suite
 python3 -m unittest discover -s tests -v
 
-# 2. Re-run the full Palomar v2 & v2.1 audits (downloads & SHA-256-verifies inputs)
+# 2. Re-run the full Palomar analyses (downloads & SHA-256-verifies inputs)
 python3 scripts/palomar/04_palomar_v2_full_audit.py --fetch
 python3 scripts/palomar/05_palomar_v21_beatriz_tests.py --fetch
 
-# 3. Re-run the Harvard + Heidelberg v2 & v2.1 audits
+# 3. Re-run the Harvard + Heidelberg archive analyses
 python3 scripts/audit_archives_v2.py
 python3 scripts/07_v21_fwhm_mc_and_hdap_audit.py
 

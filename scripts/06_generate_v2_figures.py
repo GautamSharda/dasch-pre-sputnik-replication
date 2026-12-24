@@ -226,33 +226,35 @@ def build_payload():
         r = shd[(sample, contrast)]
         return {"kind": "row", "label": label, "rr": float(r["ratio"]), "lo": float(r["low"]), "hi": float(r["high"]), "color": color, "bold": bold, "note": note}
 
+    pal_v21 = json.load(open(os.path.join(DATA_DIR, "palomar", "v2", "v21_beatriz_tests.json")))
+    nb_cov = pal_v21["point1_all635_nb2_no_removal"]["all_plates_dust_comp_sky"]
     fano_d9 = pal_sum["vasco"]["d9_plate_fano_factor"]
     fig5_shadow = [
-        {"kind": "header", "label": "WITHDRAWN v1 LEGACY SUBSET (Spatial-Hole Artifact)"},
-        srow("Set R Pooled (Legacy, 93 Empty Pl.)", "set_r_log_start", "pooled", "#94a3b8", note="Withdrawn in v2"),
+        {"kind": "header", "label": "ALL-PLATE COVARIATE MODEL (ZERO PLATES DROPPED)"},
+        nrow("All 632 NB2 + Dust, Depth, FWHM, Sky", nb_cov["irr_full_shadow"], nb_cov["ci95"][0], nb_cov["ci95"][1], "#0b6e4f", bold=True, note="p = 0.97 (0 dropped)"),
         {"kind": "header", "label": "FULL 107,875 CATALOG: POOLED VS. WITHIN-PLATE"},
         srow("Full Catalog Pooled (8 Shadow Pl.)", "integrated", "pooled", "#dc2626", bold=True, note="338.6 / 583.6"),
-        srow("Pooled, Omit XE472 + XE532", "minus_XE472_XE532", "pooled", "#d97706", bold=True, note="Taurus low-N pair"),
+        srow("Influence Check: Omit XE472 + XE532", "minus_XE472_XE532", "pooled", "#d97706", note="Taurus low-N pair"),
         srow("Within-Plate (7 Partial Plates)", "integrated", "within", "#2563eb"),
         srow("Within-Plate Resolved (6 Plates)", "resolved", "within", "#0f172a", bold=True, note="213.6 / 261.5"),
         srow("Within-Plate, Omit XE415 (5 Pl.)", "resolved_minus_XE415", "within", "#0b6e4f", note="Reverses > 1.0"),
-        {"kind": "header", "label": "CENTRAL 6° × 6° GNOMONIC DENSITY LADDER (6 Plates)"},
+        {"kind": "header", "label": "CENTRAL 6° × 6° EMPIRICAL PLATE-DENSITY MAP (6 Plates)"},
         srow("Cropped Random Controls", "central_random", "within", "#475569"),
         srow("Uniform 60 × 60 Grid", "central_flat", "within", "#2563eb"),
-        srow("Empirical Plate Density (σ = 2)", "central_density", "within", "#0b6e4f", bold=True, note="210.6 / 221.8"),
-        srow("Empirical Density, Omit XE415", "central_density_minus_XE415", "within", "#0d9488"),
+        srow("Empirical Plate Density (σ = 2)", "central_density", "within", "#0b6e4f", bold=True, note="Unatt. MLE = 0.97"),
+        srow("Empirical Density, Omit XE415", "central_density_minus_XE415", "within", "#0d9488", note="Unatt. MLE = 1.08"),
         {"kind": "header", "label": f"TOP-DECILE D9 (Hyper-Clustered, Fano = {fano_d9:.1f}×)"},
-        srow("Top-Decile D9 Pooled (8 Plates)", "integrated_d9", "pooled", "#b45309", note="22.4 / 58.4"),
-        srow("Top-Decile D9 Within-Plate (4 Pl.)", "integrated_d9", "within", "#64748b", note="Only 90 objects"),
+        srow("Top-Decile D9 Pooled (8 Plates)", "integrated_d9", "pooled", "#b45309", note="GOOD-only: 0.58"),
+        srow("Top-Decile D9 Within-Plate (4 Pl.)", "integrated_d9", "within", "#64748b", note="Emp. MLE = 0.74"),
     ]
 
-    # ---- Figure 6: Corrected DSS Cutouts ----
+    # ---- Figure 6: Header-Verified DSS Cutouts ----
     cuts = {r["file"]: r for r in load_csv(os.path.join(DATA_DIR, "palomar", "v2", "cutouts.csv"))}
     cut_dir = os.path.join(DATA_DIR, "palomar", "dss_cutouts")
     fig6_cards = []
     for base_tag, heading, badge, col in [
         ("SH_08L9_1", "1. Fully Shadowed Field: 08L9 / XE422", "100.0% SHADOWED (1953-01-09)", "#1d4ed8"),
-        ("SU_SetR_1", "2. v1 Mislabel Corrected: 08RS / XE472", "98.5% SHADOWED (NOT SUNLIT!)", "#dc2626"),
+        ("SU_SetR_1", "2. Deeply Shadowed Field: 08RS / XE472", "98.5% SHADOWED (1949-11-19)", "#1d4ed8"),
         ("SU_SetR_2", "3. Verified Sunlit Field: 06DF / XE322", "0.0% OBSCURATION (SUNLIT)", "#0b6e4f"),
         ("SU_SetR_3", "4. Verified Sunlit Field: 06OE / XE323", "0.0% OBSCURATION (SUNLIT)", "#0b6e4f"),
     ]:
@@ -476,9 +478,9 @@ do {
     }
 
     drawRoundRect(ctx, CGRect(x: 56, y: 916, width: 1808, height: 78), r: 8, fill: "#f8fafc", stroke: "#cbd5e1", lw: 1.2)
-    drawText(ctx, "v2 Forensics Summary: (1) Raw-cache verification confirms 0 / 607 planned pairs were dropped by T2_starlike > 10 (all 27 non-WCS drops were genuine vector-shift double exposures).",
+    drawText(ctx, "Quality-Control & Sensitivity Summary: (1) Raw-cache verification confirms 0 / 607 planned pairs were dropped by T2_starlike > 10 (all 27 non-WCS drops were genuine vector-shift double exposures).",
              x: 72, y: 946, size: 13.5, bold: true, color: "#0f172a")
-    drawText(ctx, "(2) Precessing Meeus Sun/observer vectors to J2000 shifts 18/241 Arm 1 pairs off strict all-5-epoch umbra; strict N=223 gives 82 vs 98 (RR=0.84, p=0.246). (3) Live >10 d nuclear rematch (N=39) restores 12 vs 10 (RR=1.20, p=0.467) while illustrating extreme single-plate fragility.",
+    drawText(ctx, "(2) Strict J2000 all-5-epoch umbra (N=223) gives 82 vs 98 (RR=0.84, p=0.245); star-free random-point MC gives 0.96 [0.73, 1.19]. (3) Strict >10 d nuclear controls (N=39) give 12 vs 10 (RR=1.20, p=0.467).",
              x: 72, y: 974, size: 13.2, color: "#475569")
     savePNG(ctx, figDir + "/fig2_harvard_v2.png")
 }
@@ -546,12 +548,12 @@ do {
     let rx0: CGFloat = 1008, ry0: CGFloat = 108, rw: CGFloat = 856, rh: CGFloat = 910
     drawRoundRect(ctx, CGRect(x: rx0, y: ry0, width: rw, height: rh), r: 10, fill: "#f8fafc", stroke: "#cbd5e1", lw: 1.4)
 
-    drawText(ctx, "B. Hardware Rejection & Persistent-Star Cut Completeness", x: rx0 + 22, y: ry0 + 34, size: 18, bold: true)
+    drawText(ctx, "B. Hardware Rejection & Pre-Specified Tier A Funnel (FWHM ≥ 0.38×)", x: rx0 + 22, y: ry0 + 34, size: 18, bold: true)
     let funnel: [(String, String, String, Double, String)] = [
         ("1. Single-Plate Non-Gaia Dots", "5,691 Shadow · 6,226 Sunlit · 1,215 Nuclear (228 plates)", "13,132", 1.00, "#94a3b8"),
-        ("2. Strict Tier A Twin Matches (A + B)", "99.7% rejected by twin tubes (12 Sh · 15 Su · 8 Nk; bg = 22.2)", "35", 0.34, "#f59e0b"),
-        ("3. Pan-STARRS Persistent Stars", "22 verified; only 6/22 (27.3%) pass post-hoc cut (14 fail FWHM, 10 sep)", "22 (6 strict)", 0.25, "#2563eb"),
-        ("4. Unexplained Strict Tier A Flashes", "Shadow: 0   |   Sunlit: 0   |   Nuclear: 0  (B5984a/b = Tier B halo)", "0", 0.00, "#0b6e4f"),
+        ("2. Tier A Twin Matches (A + B, FWHM ≥ 0.38×)", "99.7% rejected by twin tubes (12 Sh · 15 Su · 8 Nk; random bg = 22.2)", "35", 0.34, "#f59e0b"),
+        ("3. Verified Pan-STARRS Persistent Stars", "22 confirmed persistent objects (strict ≥ 0.60× cut retains only 6/22)", "22", 0.25, "#2563eb"),
+        ("4. Unexplained Tier A Matches (See Fig. 8)", "Shadow: 4 · Sunlit: 8 · Nuclear: 1 — below 20.5 random bg (4 vs 4 excl. B4447a/b)", "13", 0.14, "#0b6e4f"),
     ]
     let barW: CGFloat = 780
     for (i, it) in funnel.enumerated() {
@@ -637,9 +639,9 @@ do {
     plotCurve("brief_glint_0p45x", field: "strict", color: "#b91c1c", dashed: true, lw: 3.4)
 
     drawRoundRect(ctx, CGRect(x: 56, y: 1034, width: 1808, height: 64), r: 8, fill: "#f8fafc", stroke: "#cbd5e1", lw: 1.2)
-    drawText(ctx, "v2 Revision: The uncalibrated v1.0.2 upper bound (0.148 deg⁻² hr⁻¹, 8.2× tighter) is withdrawn. Synthetic injection proves strict post-hoc cuts recover bright full-PSF flashes (89–92% at SNR ≥ 10)",
+    drawText(ctx, "Injection Recovery Summary: Pre-specified Tier A (FWHM ≥ 0.38×) recovers 96–98% of full-PSF flashes and 79% of crisp 0.45× brief glints at SNR ~ 10,",
              x: 72, y: 1061, size: 13.4, bold: true, color: "#0f172a")
-    drawText(ctx, "over exact unmasked overlap (20.181 deg²·hr), yielding ≤ 0.16–0.19 deg⁻² hr⁻¹ for full-PSF SNR ≥ 10 events, while crisp sub-second 0.45× glints are rejected (0%) by the FWHM ≥ 0.60× filter.",
+    drawText(ctx, "while an extra FWHM ≥ 0.60× filter rejects 100% (0/160) of 0.45× glints and 14/22 real stars. Under ≥ 0.38×, every unexplained match sits below the ±30\" random-overlap background (Figure 8).",
              x: 72, y: 1085, size: 13.1, color: "#475569")
     savePNG(ctx, figDir + "/fig4_heidelberg_v2.png")
 }
@@ -650,9 +652,9 @@ do {
 do {
     let W = 1920, H = 1090
     let ctx = makeCtx(W, H)
-    drawText(ctx, "Figure 5. Palomar POSS-I v2 Full-Catalog Reanalysis (107,875 VASCO-ML v2.0.0 Candidates & Calibrated Times)",
+    drawText(ctx, "Figure 5. Palomar POSS-I Full-Catalog Reanalysis (107,875 VASCO-ML Candidates & Calibrated Times)",
              x: 56, y: 48, size: 24.5, bold: true)
-    drawText(ctx, "Replaces v1 Set R claims: (A) Nuclear-test schedule decomposition & month-clustered regression (633 plates); (B) Exposure-integrated J2000 Earth's-shadow contrasts.",
+    drawText(ctx, "(A) Atmospheric nuclear-test schedule & month-clustered regressions (633 plates); (B) Exposure-integrated J2000 Earth's-shadow contrasts.",
              x: 56, y: 77, size: 14.8, color: "#475569")
 
     // --- LEFT PANEL A: Nuclear ---
@@ -774,7 +776,7 @@ do {
     let tLine = String(format: "Physical Mechanism of Pooled Shadow Deficit: XE472 (N=13) & XE532 (N=12) sit in dusty Taurus–Perseus where %d unshadowed neighbor plates (<9°) have median N = %.0f (vs. survey median %d).",
                        taur["unshadowed_neighbors_within_9deg_count"] as! Int, taur["neighbors_median_n"] as! Double, taur["survey_median_n"] as! Int)
     drawText(ctx, tLine, x: 72, y: 1034, size: 13.4, bold: true, color: "#0f172a")
-    drawText(ctx, "Both Palomar signals are concentrated in sparse plate/month strata: every NB2 nuclear model crosses 1.0 (0.93–1.14), and within-plate density-matched shadow is 0.95 [0.86, 1.71] inside the placebo CV band.",
+    drawText(ctx, "Both Palomar signals match sky/plate heterogeneity: every NB2 nuclear model spans 1.0 (0.93–1.14), all-632 NB2 covariate shadow is 1.03 (p=0.97), and unattenuated empirical within-plate MLE is 0.97 [0.81, 1.16].",
              x: 72, y: 1058, size: 13.1, color: "#475569")
     savePNG(ctx, figDir + "/fig5_palomar_v2_ratios.png")
 }
@@ -785,7 +787,7 @@ do {
 do {
     let W = 1920, H = 900
     let ctx = makeCtx(W, H)
-    drawText(ctx, "Figure 6. Corrected Audit of Archived STScI DSS POSS-I Red (E) vs. Blue (O) Cutouts",
+    drawText(ctx, "Figure 6. Header-Verified STScI DSS POSS-I Red (E) vs. Blue (O) Cutouts",
              x: 56, y: 50, size: 25, bold: true)
     drawText(ctx, "FITS-header-verified plate IDs, STScI decimal-hour DATE-OBS strings (e.g., 06:67 = 06:40 UT), and J2000 exposure-integrated solar-disc obscuration.",
              x: 56, y: 79, size: 15, color: "#475569")
@@ -797,7 +799,7 @@ do {
         let y0: CGFloat = 112 + CGFloat(rowIdx) * 356
         let cw: CGFloat = 888, ch: CGFloat = 332
         let accent = c["accent"] as! String
-        drawRoundRect(ctx, CGRect(x: x0, y: y0, width: cw, height: ch), r: 10, fill: i == 1 ? "#fef2f2" : "#f8fafc", stroke: i == 1 ? "#fca5a5" : "#cbd5e1", lw: 1.5)
+        drawRoundRect(ctx, CGRect(x: x0, y: y0, width: cw, height: ch), r: 10, fill: "#f8fafc", stroke: "#cbd5e1", lw: 1.5)
 
         drawText(ctx, c["heading"] as! String, x: x0 + 22, y: y0 + 34, size: 18, bold: true, color: "#0f172a")
         drawRoundRect(ctx, CGRect(x: x0 + cw - 332, y: y0 + 12, width: 310, height: 30), r: 6, fill: accent, stroke: nil)
@@ -819,20 +821,12 @@ do {
         drawText(ctx, c["meta1"] as! String, x: tx, y: y0 + 108, size: 12.8, bold: true, color: "#1e293b")
         drawText(ctx, c["meta2"] as! String, x: tx, y: y0 + 130, size: 12.6, color: "#334155")
         drawText(ctx, c["meta3"] as! String, x: tx, y: y0 + 152, size: 12.4, color: "#334155")
-        if i == 1 {
-            drawText(ctx, "v1.0.2 Correction:", x: tx, y: y0 + 186, size: 13.5, bold: true, color: "#b91c1c")
-            drawText(ctx, "03_fetch_palomar_cutouts.py queried near", x: tx, y: y0 + 208, size: 12.6, color: "#7f1d1d")
-            drawText(ctx, "(49.95°, +12.44°), the center of shadowed", x: tx, y: y0 + 228, size: 12.6, color: "#7f1d1d")
-            drawText(ctx, "plate 08RS/XE472 (98.5% obscured),", x: tx, y: y0 + 248, size: 12.6, color: "#7f1d1d")
-            drawText(ctx, "not a sunlit control plate.", x: tx, y: y0 + 268, size: 12.6, bold: true, color: "#7f1d1d")
-        } else {
-            drawText(ctx, "Red-only point-like source absent from", x: tx, y: y0 + 190, size: 12.8, color: "#475569")
-            drawText(ctx, "near-simultaneous POSS-I Blue (O) scan.", x: tx, y: y0 + 212, size: 12.8, color: "#475569")
-            drawText(ctx, "2.5' × 2.5' DSS cutout (center 61×61 px).", x: tx, y: y0 + 242, size: 12.4, color: "#64748b")
-        }
+        drawText(ctx, "Red-only point-like source absent from", x: tx, y: y0 + 190, size: 12.8, color: "#475569")
+        drawText(ctx, "near-simultaneous POSS-I Blue (O) scan.", x: tx, y: y0 + 212, size: 12.8, color: "#475569")
+        drawText(ctx, "2.5' × 2.5' DSS cutout (center 61×61 px).", x: tx, y: y0 + 242, size: 12.4, color: "#64748b")
     }
 
-    drawText(ctx, "All 6 archived DSS red cutouts (SH_08L9_1..3 & SU_SetR_1..3) are verified in data/palomar/v2/cutouts.csv; v1 Figure 5 is preserved in figures/legacy-v1/.",
+    drawText(ctx, "All 6 archived DSS red cutouts (SH_08L9_1..3 & SU_SetR_1..3) are verified by FITS header and J2000 obscuration in data/palomar/v2/cutouts.csv.",
              x: 56, y: 862, size: 13.8, bold: true, color: "#334155")
     savePNG(ctx, figDir + "/fig6_palomar_red_cutouts_v2.png")
 }
