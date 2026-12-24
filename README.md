@@ -31,12 +31,12 @@ An independent, three-archive investigation of the 2025 papers claiming that mys
 | Archive & Test | Clean Data | Condition A | Control B | Rate Ratio | 95% CI | Plain-English Verdict |
 |---|---:|---:|---:|---:|---:|---|
 | **Palomar — Earth's Shadow (All 635 Plates Pooled)** | 635 pl (8 sh.) | 338.6 | 583.6 | `0.58×` | `[0.13, 1.16]` | Only 8 shadowed plates; 2 sit in dusty Taurus |
-| **Palomar — All 635 Plates NB2 + Dust, Depth & Sky** | 632 pl (8 sh.) | — | — | **`1.03×`** | **`[0.30, 3.53]`** | **Drop vanishes (`p = 0.97`) with ZERO plates dropped** |
+| **Palomar — All 635 Plates NB2 + Dust, Depth & Sky** | 632 pl (8 sh.) | — | — | **`1.03×`** | **`[0.30, 3.53]`** | **Consistent with `1.0` (`p = 0.97`, 0 dropped; wide CI on 8 sh. plates)** |
 | **Palomar — Partial Plates Unattenuated MLE (Density-Matched)** | 6 partial pl | 210.9 | — | **`0.97×`** | **`[0.81, 1.16]`** | **No attenuation; boot `[0.70, 2.06]`; placebo `0.99×`** |
 | **Palomar — `RA 100–250°, Dec > 3°` Box / `D9` Audit** | 239 pl (2 sh.) | 166.8 | 339.5 | `0.49×` | perm `p = 0.071` | Only 2 shadowed plates (`XE369` MLE `1.12×`); `D9` within `GOOD` = `0.58×` |
-| **Palomar — Nuclear Windows (`US 0–2 d`, Plate-Level NB2)** | 633 plates | 60 plates | 573 plates | **`1.01×`** | **`[0.75, 1.36]`** | **No spike** (`sunlit-only: 1.03×`, placebo `p = 0.81`) |
-| **Harvard — Earth's Shadow (Tier 2 & Star-Free MC)** | 482 pl (241 pr) | 93 | 100 | **`0.93×`** | **`[0.59, 1.47]`** | **No drop** (Star-Free MC `0.96×`; `<0.50×` FWHM `0.98×`) |
-| **Harvard — 1945–1956 Nuclear Windows (`±1 day`, `>10 d` ctrl)** | 78 pl (39 pr) | 12 | 10 | **`1.20×`** | `[0.22, 10.0]` | **No spike** (`p = 0.47`; small-sample & noisy) |
+| **Palomar — Nuclear Windows (`US 0–2 d`, Plate-Level NB2)** | 633 plates | 60 plates | 573 plates | **`1.01×`** | **`[0.75, 1.36]`** | **Consistent with `1.0` (`sunlit-only: 1.03×`, placebo `p = 0.81`)** |
+| **Harvard — Earth's Shadow (Tier 2 & Star-Free MC)** | 482 pl (241 pr) | 93 | 100 | **`0.93×`** | **`[0.59, 1.47]`** | **No significant drop** (Star-Free MC `0.96×`; `<0.50×` FWHM `0.98×`) |
+| **Harvard — 1945–1956 Nuclear Windows (`±1 day`, `>10 d` ctrl)** | 78 pl (39 pr) | 12 | 10 | **`1.20×`** | `[0.22, 10.0]` | **Inconclusive / consistent with `1.0`** (`p = 0.47`; small-sample & noisy) |
 | **Heidelberg Twin-Tube — Original `>=0.38×` Tier A Twins** | 200 pl (50 pr) | 12 (`4` unex) | 15 (`8` unex) | **`0.80×`** | `[0.27, 2.60]` | **Below random bg (`8.3/12.3`)**; Star-Free MC `0.88×`; `4 vs 4` excl. `B4447a/b` |
 
 ---
