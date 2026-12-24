@@ -221,6 +221,26 @@ class TestV21BeatrizAuditInvariants(unittest.TestCase):
         lb = arc["heidelberg_hdap"]["point4_leave_out_B4447a_B4448b"]["tierA_unexplained_49pairs"]
         self.assertEqual((lb["shadow"], lb["sunlit"]), (4, 4))
 
+    def test_nuclear_ablation_and_weather_invariants(self):
+        naw = load_json(os.path.join(DATA_DIR, "palomar", "v2", "nuclear_ablation_weather.json"))
+        self.assertEqual(naw["provenance"]["n_pre_sputnik_plates"], 633)
+        ab02 = {m["spec_id"]: m for m in naw["ablation_n_vasco"]["US_days_0_2"]["models"]}
+        self.assertAlmostEqual(ab02["raw_no_offset"]["nb2_irr"], 1.2621, places=3)
+        self.assertAlmostEqual(ab02["offset_only"]["nb2_irr"], 1.1806, places=3)
+        self.assertAlmostEqual(ab02["plus_completeness"]["nb2_irr"], 1.0079, places=3)
+        self.assertAlmostEqual(ab02["plus_abs_gal_b"]["nb2_irr"], 1.0279, places=3)
+        self.assertAlmostEqual(ab02["plus_log1p_ebv"]["nb2_irr"], 1.0205, places=3)
+        sc02 = {m["spec_id"]: m for m in naw["ml_probability_weighted_score_sum"]["US_days_0_2"]["models"]}
+        self.assertLess(sc02["full_sky_dust"]["quasipoisson_low"], 1.0)
+        self.assertGreater(sc02["full_sky_dust"]["quasipoisson_high"], 1.0)
+        wm = naw["within_month_completeness_and_weather"]
+        self.assertEqual(wm["shared_months_summary"]["n_shared_months"], 9)
+        self.assertEqual(wm["shared_months_summary"]["n_positive"], 4)
+        self.assertAlmostEqual(wm["fixed_effects_ols"]["exact_ym_all633_unadjusted"]["beta"], 0.0523, places=3)
+        self.assertLess(abs(wm["fixed_effects_ols"]["exact_ym_excl_195503_and_195111"]["beta"]), 0.03)
+        csv_rows = load_csv(os.path.join(DATA_DIR, "palomar", "v2", "nuclear_ablation.csv"))
+        self.assertEqual(len(csv_rows), 36)
+
 
 class TestRepoHygiene(unittest.TestCase):
     def test_figures_present_and_legacy_archived(self):

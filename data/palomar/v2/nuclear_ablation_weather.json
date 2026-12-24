@@ -1,0 +1,917 @@
+{
+  "provenance": {
+    "vasco_commit": "dca-doherty/VASCO-ML/da491087de97de4e024bb6ba4f7dbe850118e64a",
+    "hill_commit": "donalhill/poss-transients/8f2fde1fa7f5f69d32e1e3f348ae59f247ae9d48",
+    "sha256_verified": {
+      "us_shot_times.csv": "73f6572d1ab6b14f824a248fde97764a2a2e52751b9f0c552312568f0a46c056",
+      "san_diego_daily_cloud_cover_1949_1957.csv": "f5ff246231f32c2b385e956abf42ffd4866a34840bf7a6f09032f960b8fb3590"
+    },
+    "n_pre_sputnik_plates": 633
+  },
+  "ablation_n_vasco": {
+    "US_days_0_2": {
+      "n_plates": 633,
+      "n_exposed": 60,
+      "models": [
+        {
+          "spec_id": "raw_no_offset",
+          "label": "Raw per-plate (no offset)",
+          "nb2_irr": 1.2621,
+          "nb2_low": 1.0231,
+          "nb2_high": 1.557,
+          "poisson_irr": 1.2621,
+          "poisson_low": 1.0233,
+          "poisson_high": 1.5568
+        },
+        {
+          "spec_id": "offset_only",
+          "label": "Exposure offset only",
+          "nb2_irr": 1.1806,
+          "nb2_low": 0.9425,
+          "nb2_high": 1.4789,
+          "poisson_irr": 1.1783,
+          "poisson_low": 0.9379,
+          "poisson_high": 1.4804
+        },
+        {
+          "spec_id": "plus_completeness",
+          "label": "+ Hill depth completeness alone",
+          "nb2_irr": 1.0079,
+          "nb2_low": 0.787,
+          "nb2_high": 1.2909,
+          "poisson_irr": 1.0311,
+          "poisson_low": 0.841,
+          "poisson_high": 1.2643
+        },
+        {
+          "spec_id": "plus_abs_gal_b",
+          "label": "+ Galactic latitude |b| alone",
+          "nb2_irr": 1.0279,
+          "nb2_low": 0.8351,
+          "nb2_high": 1.2654,
+          "poisson_irr": 1.051,
+          "poisson_low": 0.8645,
+          "poisson_high": 1.2777
+        },
+        {
+          "spec_id": "plus_log1p_ebv",
+          "label": "+ Dust log(1 + E(B-V)) alone",
+          "nb2_irr": 1.0205,
+          "nb2_low": 0.8307,
+          "nb2_high": 1.2537,
+          "poisson_irr": 1.0278,
+          "poisson_low": 0.85,
+          "poisson_high": 1.2428
+        },
+        {
+          "spec_id": "plus_log_ebv",
+          "label": "+ Dust log E(B-V) alone",
+          "nb2_irr": 0.9495,
+          "nb2_low": 0.7695,
+          "nb2_high": 1.1716,
+          "poisson_irr": 0.9769,
+          "poisson_low": 0.8069,
+          "poisson_high": 1.1827
+        },
+        {
+          "spec_id": "plus_log_fwhm",
+          "label": "+ Seeing log(FWHM) alone",
+          "nb2_irr": 1.1785,
+          "nb2_low": 0.9477,
+          "nb2_high": 1.4654,
+          "poisson_irr": 1.1911,
+          "poisson_low": 0.9355,
+          "poisson_high": 1.5165
+        },
+        {
+          "spec_id": "plus_season",
+          "label": "+ Season (sin/cos DOY) alone",
+          "nb2_irr": 1.0403,
+          "nb2_low": 0.8521,
+          "nb2_high": 1.2701,
+          "poisson_irr": 1.0321,
+          "poisson_low": 0.8364,
+          "poisson_high": 1.2735
+        },
+        {
+          "spec_id": "plus_year_factors_only",
+          "label": "+ Year indicators alone",
+          "nb2_irr": 1.2177,
+          "nb2_low": 0.859,
+          "nb2_high": 1.7261,
+          "poisson_irr": 1.124,
+          "poisson_low": 0.7946,
+          "poisson_high": 1.59
+        },
+        {
+          "spec_id": "plus_4_phys_log1p_ebv",
+          "label": "+ Completeness + |b| + log(1+E(B-V)) + log(FWHM)",
+          "nb2_irr": 0.9481,
+          "nb2_low": 0.7742,
+          "nb2_high": 1.1611,
+          "poisson_irr": 1.0164,
+          "poisson_low": 0.851,
+          "poisson_high": 1.2139
+        },
+        {
+          "spec_id": "full_sky_dust",
+          "label": "Full sky_dust specification (10 covariates)",
+          "nb2_irr": 0.9775,
+          "nb2_low": 0.7807,
+          "nb2_high": 1.2241,
+          "poisson_irr": 1.0004,
+          "poisson_low": 0.819,
+          "poisson_high": 1.2221
+        },
+        {
+          "spec_id": "full_year_factors",
+          "label": "Full year_factors specification (17 covariates)",
+          "nb2_irr": 1.0091,
+          "nb2_low": 0.748,
+          "nb2_high": 1.3613,
+          "poisson_irr": 1.0357,
+          "poisson_low": 0.7719,
+          "poisson_high": 1.3897
+        }
+      ]
+    },
+    "US_days_pm1": {
+      "n_plates": 633,
+      "n_exposed": 42,
+      "models": [
+        {
+          "spec_id": "raw_no_offset",
+          "label": "Raw per-plate (no offset)",
+          "nb2_irr": 1.2701,
+          "nb2_low": 0.9657,
+          "nb2_high": 1.6706,
+          "poisson_irr": 1.2701,
+          "poisson_low": 0.9659,
+          "poisson_high": 1.6703
+        },
+        {
+          "spec_id": "offset_only",
+          "label": "Exposure offset only",
+          "nb2_irr": 1.2031,
+          "nb2_low": 0.8934,
+          "nb2_high": 1.62,
+          "poisson_irr": 1.2012,
+          "poisson_low": 0.8993,
+          "poisson_high": 1.6043
+        },
+        {
+          "spec_id": "plus_completeness",
+          "label": "+ Hill depth completeness alone",
+          "nb2_irr": 1.0543,
+          "nb2_low": 0.7718,
+          "nb2_high": 1.4403,
+          "poisson_irr": 1.0892,
+          "poisson_low": 0.836,
+          "poisson_high": 1.419
+        },
+        {
+          "spec_id": "plus_abs_gal_b",
+          "label": "+ Galactic latitude |b| alone",
+          "nb2_irr": 1.0284,
+          "nb2_low": 0.8348,
+          "nb2_high": 1.2669,
+          "poisson_irr": 1.0844,
+          "poisson_low": 0.8835,
+          "poisson_high": 1.3311
+        },
+        {
+          "spec_id": "plus_log1p_ebv",
+          "label": "+ Dust log(1 + E(B-V)) alone",
+          "nb2_irr": 1.0631,
+          "nb2_low": 0.827,
+          "nb2_high": 1.3665,
+          "poisson_irr": 1.1028,
+          "poisson_low": 0.8943,
+          "poisson_high": 1.3599
+        },
+        {
+          "spec_id": "plus_log_ebv",
+          "label": "+ Dust log E(B-V) alone",
+          "nb2_irr": 1.0059,
+          "nb2_low": 0.7999,
+          "nb2_high": 1.265,
+          "poisson_irr": 1.064,
+          "poisson_low": 0.8578,
+          "poisson_high": 1.3199
+        },
+        {
+          "spec_id": "plus_log_fwhm",
+          "label": "+ Seeing log(FWHM) alone",
+          "nb2_irr": 1.185,
+          "nb2_low": 0.905,
+          "nb2_high": 1.5517,
+          "poisson_irr": 1.2066,
+          "poisson_low": 0.9055,
+          "poisson_high": 1.608
+        },
+        {
+          "spec_id": "plus_season",
+          "label": "+ Season (sin/cos DOY) alone",
+          "nb2_irr": 1.0697,
+          "nb2_low": 0.8559,
+          "nb2_high": 1.3371,
+          "poisson_irr": 1.0749,
+          "poisson_low": 0.8596,
+          "poisson_high": 1.344
+        },
+        {
+          "spec_id": "plus_year_factors_only",
+          "label": "+ Year indicators alone",
+          "nb2_irr": 1.2978,
+          "nb2_low": 0.9953,
+          "nb2_high": 1.6922,
+          "poisson_irr": 1.2367,
+          "poisson_low": 0.9229,
+          "poisson_high": 1.6573
+        },
+        {
+          "spec_id": "plus_4_phys_log1p_ebv",
+          "label": "+ Completeness + |b| + log(1+E(B-V)) + log(FWHM)",
+          "nb2_irr": 0.9561,
+          "nb2_low": 0.793,
+          "nb2_high": 1.1527,
+          "poisson_irr": 1.0551,
+          "poisson_low": 0.8886,
+          "poisson_high": 1.2528
+        },
+        {
+          "spec_id": "full_sky_dust",
+          "label": "Full sky_dust specification (10 covariates)",
+          "nb2_irr": 1.0281,
+          "nb2_low": 0.8559,
+          "nb2_high": 1.2351,
+          "poisson_irr": 1.0659,
+          "poisson_low": 0.8881,
+          "poisson_high": 1.2793
+        },
+        {
+          "spec_id": "full_year_factors",
+          "label": "Full year_factors specification (17 covariates)",
+          "nb2_irr": 1.1363,
+          "nb2_low": 0.918,
+          "nb2_high": 1.4065,
+          "poisson_irr": 1.2469,
+          "poisson_low": 1.0028,
+          "poisson_high": 1.5503
+        }
+      ]
+    }
+  },
+  "ml_probability_weighted_score_sum": {
+    "US_days_0_2": {
+      "n_plates": 633,
+      "n_exposed": 60,
+      "models": [
+        {
+          "spec_id": "raw_no_offset",
+          "label": "Raw per-plate (no offset)",
+          "quasipoisson_irr": 1.3486,
+          "quasipoisson_low": 1.0211,
+          "quasipoisson_high": 1.7811
+        },
+        {
+          "spec_id": "offset_only",
+          "label": "Exposure offset only",
+          "quasipoisson_irr": 1.2591,
+          "quasipoisson_low": 0.937,
+          "quasipoisson_high": 1.6918
+        },
+        {
+          "spec_id": "plus_completeness",
+          "label": "+ Hill depth completeness alone",
+          "quasipoisson_irr": 1.076,
+          "quasipoisson_low": 0.812,
+          "quasipoisson_high": 1.426
+        },
+        {
+          "spec_id": "plus_4_phys_log1p_ebv",
+          "label": "+ Completeness + |b| + log(1+E(B-V)) + log(FWHM)",
+          "quasipoisson_irr": 1.0445,
+          "quasipoisson_low": 0.8301,
+          "quasipoisson_high": 1.3142
+        },
+        {
+          "spec_id": "full_sky_dust",
+          "label": "Full sky_dust specification (10 covariates)",
+          "quasipoisson_irr": 0.9615,
+          "quasipoisson_low": 0.7337,
+          "quasipoisson_high": 1.2599
+        },
+        {
+          "spec_id": "full_year_factors",
+          "label": "Full year_factors specification (17 covariates)",
+          "quasipoisson_irr": 1.0631,
+          "quasipoisson_low": 0.7288,
+          "quasipoisson_high": 1.5508
+        }
+      ]
+    },
+    "US_days_pm1": {
+      "n_plates": 633,
+      "n_exposed": 42,
+      "models": [
+        {
+          "spec_id": "raw_no_offset",
+          "label": "Raw per-plate (no offset)",
+          "quasipoisson_irr": 1.3774,
+          "quasipoisson_low": 0.9187,
+          "quasipoisson_high": 2.0652
+        },
+        {
+          "spec_id": "offset_only",
+          "label": "Exposure offset only",
+          "quasipoisson_irr": 1.3026,
+          "quasipoisson_low": 0.8568,
+          "quasipoisson_high": 1.9805
+        },
+        {
+          "spec_id": "plus_completeness",
+          "label": "+ Hill depth completeness alone",
+          "quasipoisson_irr": 1.1593,
+          "quasipoisson_low": 0.7767,
+          "quasipoisson_high": 1.7302
+        },
+        {
+          "spec_id": "plus_4_phys_log1p_ebv",
+          "label": "+ Completeness + |b| + log(1+E(B-V)) + log(FWHM)",
+          "quasipoisson_irr": 1.0754,
+          "quasipoisson_low": 0.8497,
+          "quasipoisson_high": 1.361
+        },
+        {
+          "spec_id": "full_sky_dust",
+          "label": "Full sky_dust specification (10 covariates)",
+          "quasipoisson_irr": 1.0197,
+          "quasipoisson_low": 0.7817,
+          "quasipoisson_high": 1.3303
+        },
+        {
+          "spec_id": "full_year_factors",
+          "label": "Full year_factors specification (17 covariates)",
+          "quasipoisson_irr": 1.2354,
+          "quasipoisson_low": 0.9138,
+          "quasipoisson_high": 1.67
+        }
+      ]
+    }
+  },
+  "within_month_completeness_and_weather": {
+    "raw_completeness": {
+      "exposed_n": 60,
+      "exposed_mean": 0.7489,
+      "unexposed_n": 573,
+      "unexposed_mean": 0.6575,
+      "raw_diff": 0.0915
+    },
+    "exposed_minus_same_month_unexposed_mean": {
+      "n_exposed_in_shared_months": 53,
+      "mean_diff": 0.0814,
+      "se": 0.0158,
+      "t": 5.146
+    },
+    "shared_months_summary": {
+      "n_shared_months": 9,
+      "n_positive": 4,
+      "unweighted_mean_delta": 0.0084,
+      "median_delta": -0.0175,
+      "months": [
+        {
+          "year_month": "1951-11",
+          "n_exposed": 9,
+          "n_unexposed": 7,
+          "comp_exposed": 0.727,
+          "comp_unexposed": 0.5744,
+          "delta_comp": 0.1526,
+          "abs_b_exposed": 26.98,
+          "abs_b_unexposed": 13.81,
+          "ebv_exposed": 0.1885,
+          "ebv_unexposed": 0.3998,
+          "cloud_exposed": 0.367,
+          "cloud_unexposed": 0.171,
+          "fwhm_exposed": 3.831,
+          "fwhm_unexposed": 3.866
+        },
+        {
+          "year_month": "1951-12",
+          "n_exposed": 3,
+          "n_unexposed": 3,
+          "comp_exposed": 0.6425,
+          "comp_unexposed": 0.6801,
+          "delta_comp": -0.0376,
+          "abs_b_exposed": 22.42,
+          "abs_b_unexposed": 16.91,
+          "ebv_exposed": 0.4398,
+          "ebv_unexposed": 0.3144,
+          "cloud_exposed": 0.62,
+          "cloud_unexposed": 0.158,
+          "fwhm_exposed": 4.179,
+          "fwhm_unexposed": 3.75
+        },
+        {
+          "year_month": "1953-03",
+          "n_exposed": 2,
+          "n_unexposed": 17,
+          "comp_exposed": 0.8904,
+          "comp_unexposed": 0.8779,
+          "delta_comp": 0.0125,
+          "abs_b_exposed": 53.63,
+          "abs_b_unexposed": 43.35,
+          "ebv_exposed": 0.0119,
+          "ebv_unexposed": 0.0422,
+          "cloud_exposed": 0.523,
+          "cloud_unexposed": 0.309,
+          "fwhm_exposed": 3.427,
+          "fwhm_unexposed": 3.694
+        },
+        {
+          "year_month": "1953-04",
+          "n_exposed": 3,
+          "n_unexposed": 6,
+          "comp_exposed": 0.8811,
+          "comp_unexposed": 0.9007,
+          "delta_comp": -0.0196,
+          "abs_b_exposed": 51.15,
+          "abs_b_unexposed": 53.25,
+          "ebv_exposed": 0.0211,
+          "ebv_unexposed": 0.0339,
+          "cloud_exposed": 0.16,
+          "cloud_unexposed": 0.366,
+          "fwhm_exposed": 3.677,
+          "fwhm_unexposed": 3.703
+        },
+        {
+          "year_month": "1953-05",
+          "n_exposed": 1,
+          "n_unexposed": 1,
+          "comp_exposed": 0.8279,
+          "comp_unexposed": 0.8627,
+          "delta_comp": -0.0349,
+          "abs_b_exposed": 42.63,
+          "abs_b_unexposed": 63.28,
+          "ebv_exposed": 0.011,
+          "ebv_unexposed": 0.0185,
+          "cloud_exposed": 0.495,
+          "cloud_unexposed": 0.203,
+          "fwhm_exposed": 3.66,
+          "fwhm_unexposed": 3.903
+        },
+        {
+          "year_month": "1954-05",
+          "n_exposed": 2,
+          "n_unexposed": 2,
+          "comp_exposed": 0.6777,
+          "comp_unexposed": 0.6752,
+          "delta_comp": 0.0024,
+          "abs_b_exposed": 47.31,
+          "abs_b_unexposed": 38.67,
+          "ebv_exposed": 0.0649,
+          "ebv_unexposed": 0.0436,
+          "cloud_exposed": 0.401,
+          "cloud_unexposed": 0.76,
+          "fwhm_exposed": 4.281,
+          "fwhm_unexposed": 4.687
+        },
+        {
+          "year_month": "1955-02",
+          "n_exposed": 1,
+          "n_unexposed": 2,
+          "comp_exposed": 0.673,
+          "comp_unexposed": 0.7898,
+          "delta_comp": -0.1168,
+          "abs_b_exposed": 15.8,
+          "abs_b_unexposed": 20.5,
+          "ebv_exposed": 0.08,
+          "ebv_unexposed": 0.1783,
+          "cloud_exposed": 0.438,
+          "cloud_unexposed": 0.125,
+          "fwhm_exposed": 4.023,
+          "fwhm_unexposed": 3.498
+        },
+        {
+          "year_month": "1955-03",
+          "n_exposed": 25,
+          "n_unexposed": 7,
+          "comp_exposed": 0.7844,
+          "comp_unexposed": 0.6501,
+          "delta_comp": 0.1343,
+          "abs_b_exposed": 44.91,
+          "abs_b_unexposed": 47.21,
+          "ebv_exposed": 0.0381,
+          "ebv_unexposed": 0.1341,
+          "cloud_exposed": 0.097,
+          "cloud_unexposed": 0.324,
+          "fwhm_exposed": 3.756,
+          "fwhm_unexposed": 3.988
+        },
+        {
+          "year_month": "1955-05",
+          "n_exposed": 7,
+          "n_unexposed": 10,
+          "comp_exposed": 0.6969,
+          "comp_unexposed": 0.7144,
+          "delta_comp": -0.0175,
+          "abs_b_exposed": 55.6,
+          "abs_b_unexposed": 48.87,
+          "ebv_exposed": 0.0313,
+          "ebv_unexposed": 0.0417,
+          "cloud_exposed": 0.332,
+          "cloud_unexposed": 0.653,
+          "fwhm_exposed": 4.192,
+          "fwhm_unexposed": 3.762
+        }
+      ]
+    },
+    "fixed_effects_ols": {
+      "exact_ym_all633_unadjusted": {
+        "beta": 0.0523,
+        "se": 0.0301,
+        "t": 1.738,
+        "p_2sided": 0.0822,
+        "df": 564,
+        "n_obs_in_multi_groups": 623,
+        "shared_groups": 9
+      },
+      "exact_ym_all633_plus_galb_log1pebv": {
+        "beta": 0.0281,
+        "se": 0.0206,
+        "t": 1.368,
+        "p_2sided": 0.1713,
+        "df": 562,
+        "n_obs_in_multi_groups": 623,
+        "shared_groups": 9
+      },
+      "exact_ym_all633_plus_galb_logebv_fwhm_cloud": {
+        "beta": 0.0299,
+        "se": 0.019,
+        "t": 1.575,
+        "p_2sided": 0.1154,
+        "df": 560,
+        "n_obs_in_multi_groups": 623,
+        "shared_groups": 9
+      },
+      "exact_ym_excl_195503": {
+        "beta": 0.0234,
+        "se": 0.0354,
+        "t": 0.661,
+        "p_2sided": 0.5086,
+        "df": 533,
+        "n_obs_in_multi_groups": 591,
+        "shared_groups": 8
+      },
+      "exact_ym_excl_195503_and_195111": {
+        "beta": -0.0206,
+        "se": 0.0409,
+        "t": -0.502,
+        "p_2sided": 0.6153,
+        "df": 518,
+        "n_obs_in_multi_groups": 575,
+        "shared_groups": 7
+      },
+      "calendar_month_all633_unadjusted": {
+        "beta": 0.0306,
+        "se": 0.023,
+        "t": 1.331,
+        "p_2sided": 0.1833,
+        "df": 620,
+        "n_obs_in_multi_groups": 633,
+        "shared_groups": 6
+      },
+      "exact_ym_cloud_cover_all633": {
+        "beta": -0.054,
+        "se": 0.0572,
+        "t": -0.944,
+        "p_2sided": 0.3451,
+        "df": 564,
+        "n_obs_in_multi_groups": 623,
+        "shared_groups": 9
+      },
+      "exact_ym_cloud_cover_excl_195503": {
+        "beta": 0.007,
+        "se": 0.0664,
+        "t": 0.106,
+        "p_2sided": 0.9156,
+        "df": 533,
+        "n_obs_in_multi_groups": 591,
+        "shared_groups": 8
+      }
+    },
+    "survey_wide_completeness_correlations": {
+      "r_abs_b": 0.6274,
+      "r_log1p_ebv": -0.6934,
+      "r_fwhm": -0.4795,
+      "r_exp_min": -0.1047,
+      "r_san_diego_cloud": -0.0877
+    },
+    "night_breakdowns": {
+      "1951-11": [
+        {
+          "date": "1951-11-03",
+          "us_0_2": true,
+          "n_plates": 3,
+          "regions": [
+            "XE242",
+            "XE245",
+            "XE291"
+          ],
+          "mean_comp": 0.7689,
+          "min_comp": 0.69,
+          "mean_abs_b": 24.35,
+          "mean_ebv": 0.0704,
+          "mean_fwhm": 4.018,
+          "san_diego_cloud_pct": 1.6,
+          "mean_n_vasco": 111.7
+        },
+        {
+          "date": "1951-11-04",
+          "us_0_2": false,
+          "n_plates": 1,
+          "regions": [
+            "XE306"
+          ],
+          "mean_comp": 0.4973,
+          "min_comp": 0.4973,
+          "mean_abs_b": 5.65,
+          "mean_ebv": 0.5869,
+          "mean_fwhm": 3.754,
+          "san_diego_cloud_pct": 0.0,
+          "mean_n_vasco": 11.0
+        },
+        {
+          "date": "1951-11-05",
+          "us_0_2": true,
+          "n_plates": 2,
+          "regions": [
+            "XE296",
+            "XE478"
+          ],
+          "mean_comp": 0.6832,
+          "min_comp": 0.5304,
+          "mean_abs_b": 19.68,
+          "mean_ebv": 0.2435,
+          "mean_fwhm": 3.831,
+          "san_diego_cloud_pct": 59.4,
+          "mean_n_vasco": 455.5
+        },
+        {
+          "date": "1951-11-08",
+          "us_0_2": false,
+          "n_plates": 2,
+          "regions": [
+            "XE361",
+            "XE421"
+          ],
+          "mean_comp": 0.4729,
+          "min_comp": 0.4207,
+          "mean_abs_b": 5.72,
+          "mean_ebv": 0.6117,
+          "mean_fwhm": 3.849,
+          "san_diego_cloud_pct": 57.8,
+          "mean_n_vasco": 105.5
+        },
+        {
+          "date": "1951-11-28",
+          "us_0_2": false,
+          "n_plates": 4,
+          "regions": [
+            "XE411",
+            "XE418",
+            "XE481",
+            "XE607"
+          ],
+          "mean_comp": 0.6444,
+          "min_comp": 0.4953,
+          "mean_abs_b": 19.89,
+          "mean_ebv": 0.2471,
+          "mean_fwhm": 3.903,
+          "san_diego_cloud_pct": 1.0,
+          "mean_n_vasco": 52.0
+        },
+        {
+          "date": "1951-11-29",
+          "us_0_2": true,
+          "n_plates": 3,
+          "regions": [
+            "XE486",
+            "XE598",
+            "XE643"
+          ],
+          "mean_comp": 0.7417,
+          "min_comp": 0.6848,
+          "mean_abs_b": 35.18,
+          "mean_ebv": 0.2623,
+          "mean_fwhm": 3.755,
+          "san_diego_cloud_pct": 40.1,
+          "mean_n_vasco": 144.0
+        },
+        {
+          "date": "1951-11-30",
+          "us_0_2": true,
+          "n_plates": 1,
+          "regions": [
+            "XE356"
+          ],
+          "mean_comp": 0.6452,
+          "min_comp": 0.6452,
+          "mean_abs_b": 24.88,
+          "mean_ebv": 0.2117,
+          "mean_fwhm": 3.502,
+          "san_diego_cloud_pct": 87.0,
+          "mean_n_vasco": 102.0
+        }
+      ],
+      "1955-03": [
+        {
+          "date": "1955-03-01",
+          "us_0_2": true,
+          "n_plates": 3,
+          "regions": [
+            "XE007",
+            "XE020",
+            "XE170"
+          ],
+          "mean_comp": 0.8047,
+          "min_comp": 0.7692,
+          "mean_abs_b": 47.13,
+          "mean_ebv": 0.0695,
+          "mean_fwhm": 3.597,
+          "san_diego_cloud_pct": 1.6,
+          "mean_n_vasco": 156.0
+        },
+        {
+          "date": "1955-03-04",
+          "us_0_2": false,
+          "n_plates": 1,
+          "regions": [
+            "XE040"
+          ],
+          "mean_comp": 0.7213,
+          "min_comp": 0.7213,
+          "mean_abs_b": 45.4,
+          "mean_ebv": 0.0167,
+          "mean_fwhm": 3.98,
+          "san_diego_cloud_pct": 57.8,
+          "mean_n_vasco": 141.0
+        },
+        {
+          "date": "1955-03-13",
+          "us_0_2": true,
+          "n_plates": 1,
+          "regions": [
+            "XE259"
+          ],
+          "mean_comp": 0.8393,
+          "min_comp": 0.8393,
+          "mean_abs_b": 40.69,
+          "mean_ebv": 0.027,
+          "mean_fwhm": 3.632,
+          "san_diego_cloud_pct": 70.8,
+          "mean_n_vasco": 316.0
+        },
+        {
+          "date": "1955-03-14",
+          "us_0_2": true,
+          "n_plates": 2,
+          "regions": [
+            "XE261",
+            "XE310"
+          ],
+          "mean_comp": 0.825,
+          "min_comp": 0.7929,
+          "mean_abs_b": 39.15,
+          "mean_ebv": 0.029,
+          "mean_fwhm": 3.675,
+          "san_diego_cloud_pct": 74.5,
+          "mean_n_vasco": 257.5
+        },
+        {
+          "date": "1955-03-19",
+          "us_0_2": false,
+          "n_plates": 4,
+          "regions": [
+            "XE167",
+            "XE172",
+            "XE214",
+            "XE601"
+          ],
+          "mean_comp": 0.6873,
+          "min_comp": 0.3714,
+          "mean_abs_b": 47.35,
+          "mean_ebv": 0.211,
+          "mean_fwhm": 3.845,
+          "san_diego_cloud_pct": 6.8,
+          "mean_n_vasco": 143.5
+        },
+        {
+          "date": "1955-03-22",
+          "us_0_2": true,
+          "n_plates": 3,
+          "regions": [
+            "XE311",
+            "XE371",
+            "XE374"
+          ],
+          "mean_comp": 0.7585,
+          "min_comp": 0.68,
+          "mean_abs_b": 51.3,
+          "mean_ebv": 0.0294,
+          "mean_fwhm": 3.801,
+          "san_diego_cloud_pct": 0.0,
+          "mean_n_vasco": 148.3
+        },
+        {
+          "date": "1955-03-23",
+          "us_0_2": true,
+          "n_plates": 4,
+          "regions": [
+            "XE317",
+            "XE368",
+            "XE429",
+            "XE482"
+          ],
+          "mean_comp": 0.6784,
+          "min_comp": 0.54,
+          "mean_abs_b": 40.73,
+          "mean_ebv": 0.0438,
+          "mean_fwhm": 4.226,
+          "san_diego_cloud_pct": 0.0,
+          "mean_n_vasco": 381.8
+        },
+        {
+          "date": "1955-03-24",
+          "us_0_2": true,
+          "n_plates": 3,
+          "regions": [
+            "XE008",
+            "XE546",
+            "XE549"
+          ],
+          "mean_comp": 0.7581,
+          "min_comp": 0.7347,
+          "mean_abs_b": 36.03,
+          "mean_ebv": 0.0618,
+          "mean_fwhm": 3.673,
+          "san_diego_cloud_pct": 0.0,
+          "mean_n_vasco": 210.7
+        },
+        {
+          "date": "1955-03-25",
+          "us_0_2": true,
+          "n_plates": 7,
+          "regions": [
+            "XE175",
+            "XE179",
+            "XE216",
+            "XE224",
+            "XE313",
+            "XE367",
+            "XE373"
+          ],
+          "mean_comp": 0.8261,
+          "min_comp": 0.7604,
+          "mean_abs_b": 50.69,
+          "mean_ebv": 0.0234,
+          "mean_fwhm": 3.664,
+          "san_diego_cloud_pct": 1.6,
+          "mean_n_vasco": 190.0
+        },
+        {
+          "date": "1955-03-27",
+          "us_0_2": false,
+          "n_plates": 2,
+          "regions": [
+            "XE222",
+            "XE505"
+          ],
+          "mean_comp": 0.5403,
+          "min_comp": 0.5378,
+          "mean_abs_b": 47.84,
+          "mean_ebv": 0.0389,
+          "mean_fwhm": 4.278,
+          "san_diego_cloud_pct": 70.8,
+          "mean_n_vasco": 160.0
+        },
+        {
+          "date": "1955-03-31",
+          "us_0_2": true,
+          "n_plates": 2,
+          "regions": [
+            "XE021",
+            "XE178"
+          ],
+          "mean_comp": 0.8303,
+          "min_comp": 0.8173,
+          "mean_abs_b": 41.32,
+          "mean_ebv": 0.0236,
+          "mean_fwhm": 3.574,
+          "san_diego_cloud_pct": 3.1,
+          "mean_n_vasco": 185.5
+        }
+      ]
+    }
+  }
+}

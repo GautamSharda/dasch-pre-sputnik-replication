@@ -1,0 +1,37 @@
+window,outcome,spec_id,label,n_plates,n_exposed,nb2_irr,nb2_low,nb2_high,poisson_irr,poisson_low,poisson_high
+US_days_0_2,n_vasco,raw_no_offset,Raw per-plate (no offset),633,60,1.2621,1.0231,1.557,1.2621,1.0233,1.5568
+US_days_0_2,score_sum_ml_prob_weighted,raw_no_offset,Raw per-plate (no offset),633,60,,,,1.3486,1.0211,1.7811
+US_days_0_2,n_vasco,offset_only,Exposure offset only,633,60,1.1806,0.9425,1.4789,1.1783,0.9379,1.4804
+US_days_0_2,score_sum_ml_prob_weighted,offset_only,Exposure offset only,633,60,,,,1.2591,0.937,1.6918
+US_days_0_2,n_vasco,plus_completeness,+ Hill depth completeness alone,633,60,1.0079,0.787,1.2909,1.0311,0.841,1.2643
+US_days_0_2,score_sum_ml_prob_weighted,plus_completeness,+ Hill depth completeness alone,633,60,,,,1.076,0.812,1.426
+US_days_0_2,n_vasco,plus_abs_gal_b,+ Galactic latitude |b| alone,633,60,1.0279,0.8351,1.2654,1.051,0.8645,1.2777
+US_days_0_2,n_vasco,plus_log1p_ebv,+ Dust log(1 + E(B-V)) alone,633,60,1.0205,0.8307,1.2537,1.0278,0.85,1.2428
+US_days_0_2,n_vasco,plus_log_ebv,+ Dust log E(B-V) alone,633,60,0.9495,0.7695,1.1716,0.9769,0.8069,1.1827
+US_days_0_2,n_vasco,plus_log_fwhm,+ Seeing log(FWHM) alone,633,60,1.1785,0.9477,1.4654,1.1911,0.9355,1.5165
+US_days_0_2,n_vasco,plus_season,+ Season (sin/cos DOY) alone,633,60,1.0403,0.8521,1.2701,1.0321,0.8364,1.2735
+US_days_0_2,n_vasco,plus_year_factors_only,+ Year indicators alone,633,60,1.2177,0.859,1.7261,1.124,0.7946,1.59
+US_days_0_2,n_vasco,plus_4_phys_log1p_ebv,+ Completeness + |b| + log(1+E(B-V)) + log(FWHM),633,60,0.9481,0.7742,1.1611,1.0164,0.851,1.2139
+US_days_0_2,score_sum_ml_prob_weighted,plus_4_phys_log1p_ebv,+ Completeness + |b| + log(1+E(B-V)) + log(FWHM),633,60,,,,1.0445,0.8301,1.3142
+US_days_0_2,n_vasco,full_sky_dust,Full sky_dust specification (10 covariates),633,60,0.9775,0.7807,1.2241,1.0004,0.819,1.2221
+US_days_0_2,score_sum_ml_prob_weighted,full_sky_dust,Full sky_dust specification (10 covariates),633,60,,,,0.9615,0.7337,1.2599
+US_days_0_2,n_vasco,full_year_factors,Full year_factors specification (17 covariates),633,60,1.0091,0.748,1.3613,1.0357,0.7719,1.3897
+US_days_0_2,score_sum_ml_prob_weighted,full_year_factors,Full year_factors specification (17 covariates),633,60,,,,1.0631,0.7288,1.5508
+US_days_pm1,n_vasco,raw_no_offset,Raw per-plate (no offset),633,42,1.2701,0.9657,1.6706,1.2701,0.9659,1.6703
+US_days_pm1,score_sum_ml_prob_weighted,raw_no_offset,Raw per-plate (no offset),633,42,,,,1.3774,0.9187,2.0652
+US_days_pm1,n_vasco,offset_only,Exposure offset only,633,42,1.2031,0.8934,1.62,1.2012,0.8993,1.6043
+US_days_pm1,score_sum_ml_prob_weighted,offset_only,Exposure offset only,633,42,,,,1.3026,0.8568,1.9805
+US_days_pm1,n_vasco,plus_completeness,+ Hill depth completeness alone,633,42,1.0543,0.7718,1.4403,1.0892,0.836,1.419
+US_days_pm1,score_sum_ml_prob_weighted,plus_completeness,+ Hill depth completeness alone,633,42,,,,1.1593,0.7767,1.7302
+US_days_pm1,n_vasco,plus_abs_gal_b,+ Galactic latitude |b| alone,633,42,1.0284,0.8348,1.2669,1.0844,0.8835,1.3311
+US_days_pm1,n_vasco,plus_log1p_ebv,+ Dust log(1 + E(B-V)) alone,633,42,1.0631,0.827,1.3665,1.1028,0.8943,1.3599
+US_days_pm1,n_vasco,plus_log_ebv,+ Dust log E(B-V) alone,633,42,1.0059,0.7999,1.265,1.064,0.8578,1.3199
+US_days_pm1,n_vasco,plus_log_fwhm,+ Seeing log(FWHM) alone,633,42,1.185,0.905,1.5517,1.2066,0.9055,1.608
+US_days_pm1,n_vasco,plus_season,+ Season (sin/cos DOY) alone,633,42,1.0697,0.8559,1.3371,1.0749,0.8596,1.344
+US_days_pm1,n_vasco,plus_year_factors_only,+ Year indicators alone,633,42,1.2978,0.9953,1.6922,1.2367,0.9229,1.6573
+US_days_pm1,n_vasco,plus_4_phys_log1p_ebv,+ Completeness + |b| + log(1+E(B-V)) + log(FWHM),633,42,0.9561,0.793,1.1527,1.0551,0.8886,1.2528
+US_days_pm1,score_sum_ml_prob_weighted,plus_4_phys_log1p_ebv,+ Completeness + |b| + log(1+E(B-V)) + log(FWHM),633,42,,,,1.0754,0.8497,1.361
+US_days_pm1,n_vasco,full_sky_dust,Full sky_dust specification (10 covariates),633,42,1.0281,0.8559,1.2351,1.0659,0.8881,1.2793
+US_days_pm1,score_sum_ml_prob_weighted,full_sky_dust,Full sky_dust specification (10 covariates),633,42,,,,1.0197,0.7817,1.3303
+US_days_pm1,n_vasco,full_year_factors,Full year_factors specification (17 covariates),633,42,1.1363,0.918,1.4065,1.2469,1.0028,1.5503
+US_days_pm1,score_sum_ml_prob_weighted,full_year_factors,Full year_factors specification (17 covariates),633,42,,,,1.2354,0.9138,1.67
